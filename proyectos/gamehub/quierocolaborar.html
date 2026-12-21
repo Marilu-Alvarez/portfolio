@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Formulario Colaborativo</title>
+
+    <link rel="stylesheet" href="./css/bootstrap.min.css">
+
+    <link rel="stylesheet" href="./css/styles3.css">
+</head>
+
+<body>
+    <div class="fondo"></div>
+
+    <header>
+        <nav class="navbar">
+            <div class="logo">GameHub Solidario
+                <img src="./multimedia/photo.jpg/logoGame.png" alt="logoGame" class="logoGame" height="100">
+            </div>
+            <ul class="nav-links">
+                <li><a href="index.html">Inicio</a></li>
+                <li><a href="quierocolaborar.html" class="active">Quiero Colaborar</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="container my-5 p-4 bg-dark rounded shadow-lg text-white">
+
+        <h1 class="text-center">Sumate a GameHub Solidario
+            <img src="./multimedia/photo.jpg/solidaridad.png" alt="solidaridad" class="solidaridad-game">
+        </h1>
+        <p class="text-center">Elegí cómo querés colaborar con nuestra comunidad gamer solidaria.</p>
+
+        <form id="colaborarForm" class="formulario">
+
+            <div class="form-floating mb-5">
+                <input type="text" id="nombre" class="form-control" placeholder="Nombre y apellido" required>
+                <label for="nombre">Nombre y apellido</label>
+            </div>
+
+            <div class="form-floating mb-5">
+                <input type="email" id="email" class="form-control" placeholder="Correo electrónico" required>
+                <label for="email">Correo electrónico</label>
+            </div>
+
+            <div class="mb-4">
+                <label for="tipo" class="form-label">Tipo de colaboración</label>
+                <select id="tipo" class="form-select" required>
+                    <option value="">Seleccioná una opción</option>
+                    <option value="dinero">Dinero</option>
+                    <option value="trabajo">Trabajo</option>
+                    <option value="difusion">Difusión</option>
+                </select>
+            </div>
+
+            <div id="seccionExtra"></div>
+            <button type="submit" class="btn btn-success d-block mx-auto mb-4">Enviar colaboración</button>
+
+            <div class="row mb-4 text-dark">
+                <div class="col-md-4 mb-3">
+                    <div class="card card-neon h-100 shadow">
+
+                        <div class="card-body">
+                            <h5 class="h5-card">Apoyo a la Comunidad</h5>
+                            <p class="card-text text-white">Tu colaboración permitirá organizar torneos solidarios y
+                                actividades para jóvenes gamers.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-3">
+                    <div class="card card-neon h-100 shadow">
+
+                        <div class="card-body">
+                            <h5 class="h5-card">Beneficios Exclusivos</h5>
+                            <p class="card-text text-white">Accede a contenido especial y recompensas dentro de nuestra
+                                comunidad.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-3">
+                    <div class="card card-neon h-100 shadow">
+
+                        <div class="card-body">
+                            <h5 class="h5-card">Impacto Real</h5>
+                            <p class="card-text text-white">Cada aporte ayuda directamente a mejorar la experiencia de
+                                todos los participantes.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </form>
+
+        <div class="container my-5">
+            <div class="row justify-content-center">
+                <div class="col-12 col-lg-12 text-center mx-auto">
+
+                    <h2 class="titulo-neon">
+                        <img src="./multimedia/photo.jpg/unido.png" alt="solidaridad" class="solidaridad-game">
+                        Gracias por tu apoyo
+                        <img src="./multimedia/photo.jpg/unido.png" alt="solidaridad" class="solidaridad-game">
+                    </h2>
+                    <p class="subtitulo-neon">Detrás de cada donación hay cuidado y organización. Así transformamos cada
+                        aporte en solidaridad organizada y lista para entregar</p>
+
+                    <div class="ratio ratio-16x9 shadow rounded border border-success">
+                        <video src="./multimedia/video.mp4/donaciones.mp4" class="rounded" autoplay muted loop
+                            playsinline controls></video>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+    <footer class="text-center mt-5">
+        <p>2025 GameHub Solidario — Unidos por el gaming y la solidaridad</p>
+    </footer>
+    <script src="./js/scripts3.js"></script>
+    <script src="./js/bootstrap.bundle.min.js"></script>
+<a href="../../index.html" class="mp-back" style="position:fixed;left:14px;bottom:14px;z-index:9999;display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border-radius:999px;background:#1b1530;color:#fff;font:600 13px/1 system-ui,-apple-system,Segoe UI,sans-serif;text-decoration:none;box-shadow:0 6px 18px rgba(0,0,0,.3);cursor:pointer">&larr; Portfolio de Marilú</a>
+</body>
+
+</html>

@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Administrador - GameHub Solidario</title>
+    <link rel="stylesheet" href="./css/styles2.css">
+
+</head>
+
+<body>
+    <div class="fondo"></div>
+    <header>
+        <nav class="navbar">
+            <div class="logo">GameHub Solidario
+                <img src="./multimedia/photo.jpg/logoGame.png" alt="logoGame" class="logoGame" height="100">
+            </div>
+            <ul class="nav-links">
+                <li><a href="index.html">Inicio</a></li>
+                <li><a href="admin.html" class="active">Administrador</a></li>
+                <li><a href="quierocolaborar.html">Quiero Colaborar</a></li>
+            </ul>
+        </nav>
+    </header>
+    <main class="container">
+        <h1 class="titulo-principal" id="bienvenida">Bienvenido/a</h1>
+        <section class="panel">
+            <h2 class="subtitulo">Crear nuevo torneo / campaña</h2>
+            <form id="formTorneo">
+                <div class="form-grid">
+                    <label>Título <input type="text" id="titulo" required></label>
+                    <label>Juego <input type="text" id="juego" required></label>
+                    <label>Plataforma <input type="text" id="plataforma" required></label>
+                    <label>Fecha <input type="date" id="fecha" required></label>
+                    <label>Cupos <input type="number" id="cupos" min="0" required></label>
+                    <label>Objetivo solidario <input type="text" id="objetivo" required></label>
+                    <label>Reglamento (PDF) <input type="file" id="reglamento" accept=".pdf" required></label>
+                    <label>Link a Stream <input type="url" id="linkStream" placeholder="https://twitch.tv/usuario"
+                            required></label>
+                </div>
+                <button type="submit" class="btn">Agregar</button>
+            </form>
+        </section>
+        <section class="panel">
+            <h2 class="subtitulo">Listado de torneos / Campañas</h2>
+            <div id="listaTorneos" class="lista-torneos">
+                <!-- Los torneos aparecerán aca -->
+            </div>
+        </section>
+    </main>
+    <footer>
+        <p>2025 GameHub Solidario — Unidos por el gaming y la solidaridad</p>
+    </footer>
+    <script src="./js/scripts2.js"></script>
+<a href="../../index.html" class="mp-back" style="position:fixed;left:14px;bottom:14px;z-index:9999;display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border-radius:999px;background:#1b1530;color:#fff;font:600 13px/1 system-ui,-apple-system,Segoe UI,sans-serif;text-decoration:none;box-shadow:0 6px 18px rgba(0,0,0,.3);cursor:pointer">&larr; Portfolio de Marilú</a>
+</body>
+
+</html>

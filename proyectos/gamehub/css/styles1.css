@@ -1,0 +1,453 @@
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Lexend+Deca:wght@100..900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Anta&display=swap');
+
+:root {
+    --verde-neon: #00ff99;
+    --negro-fondo: #0b0b0f;
+    --gris-oscuro: #1a1a1f;
+    --blanco: #e6e6e6;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+.row::after {
+    content: "";
+    clear: both;
+    display: table;
+}
+
+body {
+    background: var(--negro-fondo);
+    color: var(--blanco);
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    font-family: 'Lexend Deca', sans-serif;
+}
+
+.torneo p,
+.objetivo p {
+    font-size: 0.9rem;
+    line-height: 1.3;
+}
+
+.panel p {
+    font-size: 1rem;
+    line-height: 1.4;
+}
+
+
+
+
+.logo {
+    font-size: 1.4rem;
+    color: var(--verde-neon);
+    text-shadow: 0 0 10px var(--verde-neon);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    font-family: 'Orbitron', sans-serif;
+}
+
+.logoGame {
+    display: inline-block;
+    /* Para que se comporte como elemento en línea */
+    vertical-align: middle;
+    /* Centra verticalmente con el texto si es necesario */
+    margin-right: 10px;
+    /* Separación entre imagen y texto */
+    height: 100px;
+    /* Mantener tamaño consistente */
+}
+
+/* HEADER */
+.navbar {
+    background: linear-gradient(90deg, #000, #101010);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.3rem 1.5rem;
+    border-bottom: 2px solid var(--verde-neon);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.nav-links {
+    list-style: none;
+    display: flex;
+    gap: 1.5rem;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: var(--blanco);
+    transition: 0.3s;
+    font-family: 'Orbitron', sans-serif;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+    color: var(--verde-neon);
+    text-shadow: 0 0 5px var(--verde-neon);
+}
+
+/* TITULOS Y BOTONES */
+.titulo-principal,
+.subtitulo {
+    color: var(--verde-neon);
+    text-shadow: 0 0 10px #00b3ff;
+    text-align: center;
+    margin-bottom: 1rem;
+    font-family: 'Orbitron', sans-serif;
+}
+
+.btn {
+    background-color: var(--verde-neon);
+    border: none;
+    color: #000;
+    padding: 0.6rem 1.2rem;
+    margin-top: 1rem;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: 0.3s;
+    text-decoration: none;
+    display: inline-block;
+}
+
+.btn:hover {
+    background: #fff;
+    color: #111;
+}
+
+/* PANEL */
+.panel {
+    background: #111;
+    border: 2px solid var(--verde-neon);
+    border-radius: 10px;
+    padding: 1rem;
+    margin-bottom: 1.5rem;
+    box-shadow: 0 0 10px var(--verde-neon);
+    cursor: pointer;
+    transition: box-shadow 0.3s ease;
+}
+
+.panel:hover {
+
+    box-shadow:
+        0 0 20px rgba(0, 255, 153, 0.5),
+        0 0 40px rgba(0, 255, 153, 0.3);
+}
+
+
+
+.objetivo-item:hover {
+    animation: shake 0.25s ease-in-out;
+    box-shadow:
+        0 0 20px rgba(0, 255, 153, 0.5),
+        0 0 40px rgba(0, 255, 153, 0.3);
+}
+
+
+/* TORNEOS / GALERÍA */
+.lista-torneos {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    justify-content: center;
+}
+
+.torneo {
+    background: #0f0f0f;
+    border: 2px solid #33ccff;
+    border-radius: 10px;
+    padding: 1rem;
+    width: 300px;
+    text-align: center;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    /* animación suave */
+    cursor: pointer;
+    /* cambia el cursor para indicar que es interactivo */
+}
+
+.torneo:hover {
+    transform: translateY(-10px) scale(1.05);
+    /* se mueve y se agranda un poco */
+    box-shadow: 0 15px 25px rgba(0, 255, 153, 0.5), 0 0 10px rgba(0, 255, 153, 0.3);
+    /* sombra verde neón */
+}
+
+.torneo img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+    border-radius: 5px;
+}
+
+/* RANKING */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 1rem;
+}
+
+th,
+td {
+    border: 1px solid #33ccff;
+    padding: 0.5rem;
+    text-align: center;
+}
+
+th {
+    background: #111;
+    color: var(--verde-neon);
+    font-family: 'Orbitron', sans-serif;
+}
+
+/* LOGIN */
+form {
+    display: flex;
+    flex-direction: column;
+    max-width: 400px;
+    margin: 0 auto;
+}
+
+input {
+    background: #000;
+    border: 1px solid var(--verde-neon);
+    color: var(--verde-neon);
+    padding: 0.5rem;
+    margin-bottom: 0.8rem;
+    border-radius: 5px;
+}
+
+#errorLogin {
+    color: #ff0066;
+    text-shadow: 0 0 8px #ff0066;
+    font-weight: bold;
+    margin-top: 0.5rem;
+    display: none;
+    text-align: center;
+}
+
+
+/* FOOTER */
+footer {
+    margin-top: auto;
+    text-align: center;
+    padding: 1.5rem;
+    background: #000;
+    border-top: 2px solid var(--verde-neon);
+    font-size: 0.8rem;
+    font-family: 'Orbitron', sans-serif;
+}
+
+.fondo {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: url(../multimedia/photo.jpg/fondo1.webp);
+    background-size: cover;
+    background-repeat: no-repeat;
+    filter: brightness(100%);
+    z-index: -1;
+}
+
+.fondo::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5);
+}
+
+
+/* Solo título de la sección */
+.objetivos-container {
+    margin-top: 40px;
+}
+
+/* Columna de recuadros */
+.objetivos-box {
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+    margin-top: 20px;
+}
+
+/* Recuadro individual con borde azul neon */
+.objetivo-item {
+    padding: 20px;
+    border-radius: 12px;
+    border: 2px solid #00eaff;
+    box-shadow: 0 0 10px #00eaff;
+    background: none;
+    cursor: pointer;
+    transition: box-shadow 0.3s ease;
+}
+
+/* Títulos */
+
+h3,
+.objetivo-item h3 {
+    font-family: "Anta", sans-serif;
+    color: #ff6600;
+    text-shadow: 2px 2px 4px rgba(243, 187, 119, 0.5);
+    margin-bottom: 25px;
+}
+
+/* Texto */
+.objetivo-item p {
+    margin: 0;
+    font-size: 0.95rem;
+    line-height: 1.4;
+}
+
+/* Grid de testimonios */
+.testimonios-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 20px;
+    margin-top: 20px;
+}
+
+/* Tarjeta individual */
+.testimonio-item {
+    background: #0b0b0f;
+    border: 2px solid #00eaff;
+    border-radius: 12px;
+    padding: 15px 18px;
+    box-shadow: 0 0 10px #00eaff60;
+    transition: 0.3s ease;
+}
+
+/* Efecto hover tipo gamer */
+.testimonio-item:hover {
+    transform: translateY(-6px) scale(1.03);
+    box-shadow:
+        0 0 20px rgba(0, 255, 153, 0.5),
+        0 0 40px rgba(0, 255, 153, 0.3);
+    border-color: var(--verde-neon);
+}
+
+/* Texto */
+.testimonio-item p {
+    font-size: 0.95rem;
+    line-height: 1.4;
+}
+
+.icono-medalla {
+    width: 20px;
+    height: 20px;
+    object-fit: contain;
+    margin-right: 5px;
+}
+
+.game {
+    width: 40px;
+    height: 40px;
+    object-fit: contain;
+    margin-right: 10px;
+    vertical-align: middle;
+    filter: brightness(0) invert(1) saturate(400%);
+}
+
+.mision-game {
+    width: 45px;
+    height: 45px;
+    object-fit: contain;
+    margin-right: 10px;
+    vertical-align: middle;
+
+}
+
+.galeria-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 15px;
+}
+
+.galeria-grid img {
+    width: 100%;
+    border-radius: 10px;
+    border: 2px solid var(--verde-neon);
+    box-shadow: 0 0 10px var(--verde-neon);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.galeria-grid img:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 20px var(--verde-neon);
+}
+
+/* Video responsive */
+.video-container {
+    margin-top: 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.video-container video {
+    border-radius: 15px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+    width: 100%;
+    /* ocupa 80% del contenedor */
+    max-width: 700px;
+    /* no más de 700px de ancho */
+
+}
+
+/* RESPONSIVO */
+@media(max-width:768px) {
+    .lista-torneos {
+        flex-direction: column;
+        align-items: center;
+    }
+}
+
+@media (max-width: 600px) {
+    .logoGame {
+        height: 60px;
+    }
+
+    .nav-links {
+        gap: 0.8rem;
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .navbar {
+        flex-direction: column;
+        gap: 1rem;
+    }
+
+    .logo {
+        font-size: 1.1rem;
+    }
+     .panel {
+    padding: 0.8rem;
+  }
+}
+
+@media(max-width: 500px) {
+  .titulo-principal, .subtitulo {
+    font-size: 1.2rem;
+  }
+}
+@media(max-width: 450px) {
+  p {
+    font-size: 0.85rem;
+  }
+}
+

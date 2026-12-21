@@ -1,0 +1,256 @@
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600&display=swap');
+
+:root {
+  --verde-neon: #00ff99;
+  --negro-fondo: #0b0b0f;
+  --gris-oscuro: #1a1a1f;
+  --blanco: #e6e6e6;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: 'Orbitron', sans-serif;
+}
+
+.row::after {
+  content: "";
+  clear: both;
+  display: table;
+}
+
+body {
+  background: var(--negro-fondo);
+  color: var(--blanco);
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.titulo-principal {
+  color: var(--verde-neon);
+  text-shadow: 0 0 10px #00b3ff;
+}
+
+.subtitulo {
+
+  text-shadow: 0 0 8px;
+  color: #ff6600;
+  text-shadow: 2px 2px 4px rgba(243, 187, 119, 0.5);
+}
+
+.logo {
+  font-size: 1.4rem;
+  color: var(--verde-neon);
+  text-shadow: 0 0 10px var(--verde-neon);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+.logoGame {
+  display: inline-block;
+  vertical-align: middle;
+  margin-right: 10px;
+  height: 100px;
+}
+
+/* HEADER */
+.navbar {
+  background: linear-gradient(90deg, #000, #101010);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.5rem 1.5rem;
+  border-bottom: 2px solid var(--verde-neon);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.nav-links {
+  list-style: none;
+  display: flex;
+  gap: 1.5rem;
+}
+
+.nav-links a {
+  text-decoration: none;
+  color: var(--blanco);
+  transition: 0.3s;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+  color: var(--verde-neon);
+  text-shadow: 0 0 5px var(--verde-neon);
+}
+
+.container {
+  max-width: 1100px;
+  margin: 2rem auto;
+  padding: 1rem;
+}
+
+main.container {
+  position: relative;
+}
+
+.panel {
+  background-color: #111;
+  border: 1px solid #00ff99;
+  border-radius: 10px;
+  padding: 1.5rem;
+  margin-bottom: 2rem;
+  box-shadow: 0 0 10px #00ff99;
+}
+
+/* Form */
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1rem;
+}
+
+label {
+  display: flex;
+  flex-direction: column;
+  font-size: 0.9rem;
+}
+
+input {
+  background-color: #000;
+  border: 1px solid #00ff99;
+  color: #00ff99;
+  border-radius: 5px;
+  padding: 0.4rem;
+}
+
+.btn {
+  background-color: #00ff99;
+  border: none;
+  color: #000;
+  padding: 0.6rem 1.2rem;
+  margin-top: 1rem;
+  border-radius: 5px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.btn:hover {
+  background-color: #fff;
+  color: #111;
+}
+
+/* LISTA TORNEOS */
+.lista-torneos {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.torneo {
+  background: #0f0f0f;
+  border: 2px solid #33ccff;
+  border-radius: 10px;
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.torneo h3 {
+  color: var(--verde-neon);
+}
+
+.torneo p {
+  font-size: 0.9rem;
+}
+
+.torneo .acciones {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.btn-editar,
+.btn-borrar {
+  padding: 0.4rem 0.8rem;
+  border: none;
+  border-radius: 5px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.btn-editar {
+  background-color: #33ccff;
+  ;
+  color: #fff;
+}
+
+.btn-borrar {
+  background-color: crimson;
+  color: #fff;
+}
+
+.btn-editar:hover {
+  background-color: #33ccff;
+}
+
+.btn-borrar:hover {
+  background-color: #ff3355;
+}
+
+/* FOOTER */
+footer {
+  margin-top: auto;
+  text-align: center;
+  padding: 1.5rem;
+  background: #000;
+  border-top: 2px solid var(--verde-neon);
+  font-size: 0.8rem;
+
+}
+
+.fondo {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-image: url(../multimedia/photo.jpg/fondo1.webp);
+  background-size: cover;
+  background-repeat: no-repeat;
+  filter: brightness(100%);
+  z-index: -1;
+}
+
+.fondo::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.5);
+}
+
+@media (max-width: 600px) {
+  .logoGame {
+    height: 60px;
+  }
+
+  .nav-links {
+    gap: 0.8rem;
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .navbar {
+    flex-direction: column;
+    gap: 1rem;
+  }
+}
