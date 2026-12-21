@@ -1,0 +1,1044 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ALEX MORA — Filmmaker</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Archivo:ital,wght@0,300;0,400;0,500;0,700;1,300;1,400&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --black:#0a0a0a;
+  --white:#f2ede8;
+  --red:#e03d2f;
+  --gray:#1c1c1c;
+  --gray2:#2e2e2e;
+  --muted:#6a6a6a;
+  --border:#252525;
+}
+html{scroll-behavior:smooth}
+body{
+  font-family:'Archivo',sans-serif;
+  background:var(--black);
+  color:var(--white);
+  overflow-x:hidden;
+  cursor:none;
+}
+
+/* CURSOR */
+#cursor{
+  position:fixed;width:10px;height:10px;
+  background:var(--red);border-radius:50%;
+  pointer-events:none;z-index:9999;
+  transform:translate(-50%,-50%);
+  transition:transform .1s,width .2s,height .2s;
+}
+#cursor-ring{
+  position:fixed;width:36px;height:36px;
+  border:1px solid rgba(224,61,47,.4);
+  border-radius:50%;pointer-events:none;z-index:9998;
+  transform:translate(-50%,-50%);
+  transition:transform .08s,width .3s,height .3s,opacity .3s;
+}
+body:hover #cursor{opacity:1}
+
+/* NAV */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:500;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:1.5rem 4%;
+  mix-blend-mode:normal;
+}
+nav::before{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(to bottom,rgba(10,10,10,.9) 0%,transparent 100%);
+  pointer-events:none;
+}
+.nav-logo{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:1.5rem;letter-spacing:.12em;
+  color:var(--white);text-decoration:none;
+  position:relative;z-index:1;
+}
+.nav-logo span{color:var(--red)}
+.nav-links{
+  display:flex;gap:2.5rem;list-style:none;
+  position:relative;z-index:1;
+}
+.nav-links a{
+  font-size:.75rem;font-weight:500;
+  letter-spacing:.15em;text-transform:uppercase;
+  color:rgba(242,237,232,.55);text-decoration:none;
+  transition:color .2s;
+}
+.nav-links a:hover{color:var(--white)}
+.nav-wa{
+  background:transparent;border:1px solid var(--red);
+  color:var(--red) !important;
+  padding:.45rem 1.1rem;font-size:.7rem !important;
+  letter-spacing:.12em !important;
+  transition:background .2s,color .2s !important;
+}
+.nav-wa:hover{background:var(--red);color:var(--white) !important}
+
+/* HERO */
+.hero{
+  position:relative;height:100vh;
+  display:flex;align-items:flex-end;
+  overflow:hidden;
+}
+.hero-reel{
+  position:absolute;inset:0;
+  background:#0a0a0a;
+  overflow:hidden;
+}
+/* Simulated film grain overlay */
+.hero-reel::after{
+  content:'';position:absolute;inset:0;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.08'/%3E%3C/svg%3E");
+  opacity:.55;pointer-events:none;z-index:3;
+  animation:grain 0.5s steps(1) infinite;
+}
+@keyframes grain{
+  0%{transform:translate(0,0)}10%{transform:translate(-2%,-3%)}20%{transform:translate(3%,1%)}
+  30%{transform:translate(-1%,4%)}40%{transform:translate(2%,-2%)}50%{transform:translate(-3%,2%)}
+  60%{transform:translate(1%,-4%)}70%{transform:translate(-2%,3%)}80%{transform:translate(3%,-1%)}
+  90%{transform:translate(-1%,2%)}100%{transform:translate(2%,-3%)}
+}
+.hero-video-bg{
+  position:absolute;inset:0;z-index:1;
+  display:grid;grid-template-columns:repeat(3,1fr);
+  grid-template-rows:repeat(2,1fr);gap:2px;opacity:.6;
+}
+.hero-cell{
+  overflow:hidden;position:relative;
+}
+.hero-cell img{
+  width:100%;height:100%;object-fit:cover;
+  filter:grayscale(60%) contrast(1.2);
+  transform:scale(1.05);
+  transition:transform 8s ease;
+}
+.hero-cell:hover img{transform:scale(1.12)}
+.hero-overlay{
+  position:absolute;inset:0;z-index:2;
+  background:linear-gradient(180deg,rgba(10,10,10,.2) 0%,rgba(10,10,10,.0) 40%,rgba(10,10,10,.95) 100%);
+}
+.hero-content{
+  position:relative;z-index:4;
+  padding:0 4% 5vh;
+  width:100%;
+  display:flex;align-items:flex-end;justify-content:space-between;
+  gap:2rem;
+}
+.hero-title{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:clamp(5rem,13vw,14rem);
+  line-height:.88;letter-spacing:.02em;
+  color:var(--white);
+}
+.hero-title span{
+  display:block;color:transparent;
+  -webkit-text-stroke:1px rgba(242,237,232,.25);
+}
+.hero-meta{
+  text-align:right;padding-bottom:.5rem;
+  flex-shrink:0;
+}
+.hero-meta p{
+  font-size:.75rem;letter-spacing:.15em;text-transform:uppercase;
+  color:rgba(242,237,232,.45);line-height:2;
+}
+.hero-meta strong{color:var(--red)}
+.scroll-hint{
+  position:absolute;bottom:2.5rem;left:50%;
+  transform:translateX(-50%);z-index:4;
+  display:flex;flex-direction:column;align-items:center;gap:.5rem;
+  opacity:.4;animation:bob 2s ease-in-out infinite;
+}
+.scroll-hint span{font-size:.65rem;letter-spacing:.2em;text-transform:uppercase}
+.scroll-line{width:1px;height:40px;background:var(--white)}
+@keyframes bob{0%,100%{transform:translateX(-50%) translateY(0)}50%{transform:translateX(-50%) translateY(6px)}}
+
+/* MARQUEE */
+.marquee-wrap{
+  border-top:1px solid var(--border);
+  border-bottom:1px solid var(--border);
+  padding:.7rem 0;overflow:hidden;
+  background:var(--gray);
+}
+.marquee-track{
+  display:flex;gap:0;white-space:nowrap;
+  animation:marquee 20s linear infinite;
+}
+.marquee-track span{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:1.1rem;letter-spacing:.2em;color:var(--muted);
+  padding:0 2rem;
+}
+.marquee-track span.accent{color:var(--red)}
+@keyframes marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+/* WORK / PORTFOLIO */
+#trabajos{padding:8rem 4% 6rem}
+.section-eyebrow{
+  display:flex;align-items:center;gap:1rem;margin-bottom:3rem;
+}
+.eyebrow-line{width:40px;height:1px;background:var(--red)}
+.eyebrow-text{
+  font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;
+  color:var(--red);font-weight:500;
+}
+h2.section-title{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:clamp(2.5rem,5vw,5rem);
+  letter-spacing:.04em;
+  line-height:1;margin-bottom:4rem;
+  color:var(--white);
+}
+h2.section-title em{
+  font-style:italic;font-family:'Archivo',sans-serif;
+  font-weight:300;font-size:60%;
+  color:rgba(242,237,232,.35);
+  display:block;letter-spacing:.06em;
+}
+
+/* FILTER TABS */
+.filter-tabs{
+  display:flex;gap:.5rem;margin-bottom:3rem;flex-wrap:wrap;
+}
+.filter-tab{
+  background:transparent;border:1px solid var(--border);
+  color:var(--muted);padding:.4rem 1rem;
+  font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;
+  font-family:'Archivo',sans-serif;cursor:none;
+  transition:all .2s;
+}
+.filter-tab:hover,.filter-tab.active{
+  background:var(--red);border-color:var(--red);color:var(--white);
+}
+
+/* GRID */
+.portfolio-grid{
+  display:grid;
+  grid-template-columns:repeat(12,1fr);
+  gap:4px;
+}
+.work-item{
+  position:relative;overflow:hidden;
+  cursor:none;
+}
+.work-item:nth-child(1){grid-column:span 7;aspect-ratio:16/9}
+.work-item:nth-child(2){grid-column:span 5;aspect-ratio:4/5}
+.work-item:nth-child(3){grid-column:span 4;aspect-ratio:1}
+.work-item:nth-child(4){grid-column:span 8;aspect-ratio:16/8}
+.work-item:nth-child(5){grid-column:span 6;aspect-ratio:4/3}
+.work-item:nth-child(6){grid-column:span 6;aspect-ratio:4/3}
+
+.work-img{
+  width:100%;height:100%;object-fit:cover;
+  filter:grayscale(40%) contrast(1.1);
+  transform:scale(1.04);
+  transition:transform .6s cubic-bezier(.25,.46,.45,.94),filter .5s;
+}
+.work-item:hover .work-img{
+  transform:scale(1.1);filter:grayscale(0%) contrast(1.15);
+}
+.work-overlay{
+  position:absolute;inset:0;
+  background:linear-gradient(to top,rgba(10,10,10,.92) 0%,transparent 55%);
+  opacity:0;transition:opacity .4s;
+  display:flex;align-items:flex-end;padding:1.5rem;
+}
+.work-item:hover .work-overlay{opacity:1}
+.work-info{}
+.work-cat{
+  font-size:.65rem;letter-spacing:.18em;text-transform:uppercase;
+  color:var(--red);margin-bottom:.3rem;
+}
+.work-name{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:1.4rem;letter-spacing:.06em;color:var(--white);
+  line-height:1;
+}
+.work-tag{
+  position:absolute;top:.8rem;left:.8rem;
+  background:var(--red);color:var(--white);
+  font-size:.6rem;letter-spacing:.15em;text-transform:uppercase;
+  padding:.2rem .6rem;
+}
+
+/* VIDEO EMBED */
+.video-section{
+  padding:0 4% 8rem;
+  display:grid;grid-template-columns:1fr 1fr;gap:4px;
+}
+.video-wrap{
+  position:relative;aspect-ratio:16/9;
+  overflow:hidden;background:var(--gray);
+}
+.video-wrap iframe,.video-wrap video{object-fit:cover;
+  position:absolute;inset:0;width:100%;height:100%;
+  border:none;
+}
+.video-placeholder{
+  position:absolute;inset:0;
+  display:flex;flex-direction:column;
+  align-items:center;justify-content:center;
+  gap:1rem;cursor:none;
+  background:var(--gray2);
+}
+.video-placeholder img{
+  width:100%;height:100%;object-fit:cover;
+  opacity:.5;filter:grayscale(60%);
+  position:absolute;inset:0;
+}
+.play-btn{
+  position:relative;z-index:2;
+  width:64px;height:64px;border-radius:50%;
+  background:rgba(224,61,47,.9);
+  display:flex;align-items:center;justify-content:center;
+  transition:transform .2s,background .2s;
+}
+.play-btn:hover{transform:scale(1.1);background:var(--red)}
+.play-btn svg{width:22px;height:22px;fill:white;margin-left:3px}
+.video-label{
+  position:absolute;bottom:1rem;left:1rem;z-index:2;
+}
+.video-label span{
+  display:block;font-size:.65rem;letter-spacing:.15em;
+  text-transform:uppercase;color:rgba(242,237,232,.5);
+}
+.video-label strong{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:1.3rem;letter-spacing:.06em;color:var(--white);
+}
+
+/* ABOUT */
+.about-section{
+  border-top:1px solid var(--border);
+  padding:8rem 4%;
+  display:grid;grid-template-columns:1fr 1fr;gap:6rem;align-items:center;
+}
+.about-img-wrap{position:relative}
+.about-img{
+  width:100%;aspect-ratio:3/4;object-fit:cover;
+  filter:grayscale(20%) contrast(1.15);
+}
+.about-year{
+  position:absolute;top:-1.5rem;right:-1.5rem;
+  font-family:'Bebas Neue',sans-serif;
+  font-size:8rem;letter-spacing:.02em;line-height:1;
+  color:transparent;-webkit-text-stroke:1px var(--border);
+  pointer-events:none;z-index:-1;
+}
+.about-badge{
+  position:absolute;bottom:2rem;right:-2rem;
+  background:var(--red);padding:1.25rem 1.5rem;
+  max-width:180px;
+}
+.about-badge p{
+  font-size:.8rem;line-height:1.5;color:var(--white);font-weight:300;
+}
+.about-badge strong{font-weight:700;display:block;font-size:.9rem}
+.about-content{}
+.about-content h2{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:clamp(2.5rem,4.5vw,4.5rem);
+  letter-spacing:.04em;line-height:1;
+  margin-bottom:1.5rem;color:var(--white);
+}
+.about-content h2 em{
+  font-style:italic;font-family:'Archivo',sans-serif;
+  font-weight:300;color:rgba(242,237,232,.3);
+  display:block;font-size:55%;letter-spacing:.08em;
+}
+.about-content p{
+  font-size:1rem;font-weight:300;line-height:1.85;
+  color:rgba(242,237,232,.6);margin-bottom:1.25rem;
+}
+.skills-list{
+  display:flex;flex-wrap:wrap;gap:.5rem;margin-top:2rem;
+}
+.skill-tag{
+  border:1px solid var(--border);
+  color:var(--muted);font-size:.7rem;letter-spacing:.12em;
+  text-transform:uppercase;padding:.35rem .8rem;
+  transition:all .2s;
+}
+.skill-tag:hover{border-color:var(--red);color:var(--red)}
+
+/* PRECIOS */
+#precios{
+  padding:8rem 4%;
+  background:var(--gray);
+  border-top:1px solid var(--border);
+}
+.precios-header{margin-bottom:4rem}
+.precios-grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:1px;
+  background:var(--border);
+  border:1px solid var(--border);
+}
+.precio-card{
+  background:var(--black);
+  padding:2.5rem 2rem;
+  position:relative;
+  transition:background .3s;
+}
+.precio-card:hover{background:#111}
+.precio-card.featured{
+  background:#111;
+  border-top:2px solid var(--red);
+}
+.precio-label{
+  font-size:.65rem;letter-spacing:.2em;text-transform:uppercase;
+  color:var(--muted);margin-bottom:.75rem;
+}
+.precio-featured-badge{
+  display:inline-block;
+  background:var(--red);color:var(--white);
+  font-size:.6rem;letter-spacing:.15em;text-transform:uppercase;
+  padding:.2rem .6rem;margin-bottom:.75rem;
+}
+.precio-name{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:2rem;letter-spacing:.06em;
+  color:var(--white);margin-bottom:.25rem;
+}
+.precio-amount{
+  display:flex;align-items:baseline;gap:.25rem;
+  margin-bottom:1.5rem;
+}
+.precio-currency{
+  font-size:.9rem;color:var(--muted);font-weight:300;
+  align-self:flex-start;margin-top:.4rem;
+}
+.precio-num{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:3.5rem;letter-spacing:.02em;
+  color:var(--white);line-height:1;
+}
+.precio-num.featured{color:var(--red)}
+.precio-period{font-size:.75rem;color:var(--muted)}
+.precio-divider{
+  width:100%;height:1px;
+  background:var(--border);margin-bottom:1.5rem;
+}
+.precio-features{
+  list-style:none;
+  display:flex;flex-direction:column;gap:.75rem;
+  margin-bottom:2rem;
+}
+.precio-features li{
+  display:flex;align-items:flex-start;gap:.75rem;
+  font-size:.875rem;font-weight:300;
+  color:rgba(242,237,232,.6);line-height:1.4;
+}
+.precio-features li::before{
+  content:'→';color:var(--red);
+  flex-shrink:0;font-size:.8rem;margin-top:.1rem;
+}
+.precio-features li.muted::before{color:var(--muted)}
+.precio-features li.muted{color:var(--muted);text-decoration:line-through}
+.btn-wa{
+  display:flex;align-items:center;justify-content:center;gap:.6rem;
+  width:100%;padding:.85rem;
+  border:1px solid var(--border);background:transparent;
+  color:var(--white);font-family:'Archivo',sans-serif;
+  font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;
+  text-decoration:none;cursor:none;
+  transition:all .25s;
+}
+.btn-wa:hover,.precio-card.featured .btn-wa{
+  background:var(--red);border-color:var(--red);
+}
+.btn-wa svg{width:16px;height:16px;fill:currentColor}
+.precio-note{
+  text-align:center;margin-top:2rem;
+  font-size:.8rem;color:var(--muted);font-weight:300;
+}
+
+/* TESTIMONIOS */
+.testimonios{
+  padding:8rem 4%;
+  border-top:1px solid var(--border);
+}
+.test-grid{
+  display:grid;grid-template-columns:repeat(3,1fr);
+  gap:1px;background:var(--border);
+  border:1px solid var(--border);
+  margin-top:4rem;
+}
+.test-card{
+  background:var(--black);
+  padding:2.5rem 2rem;
+}
+.test-quote{
+  font-size:1.05rem;font-weight:300;font-style:italic;
+  line-height:1.75;color:rgba(242,237,232,.7);
+  margin-bottom:1.5rem;
+}
+.test-quote::before{
+  content:'\201C';
+  font-family:'Bebas Neue',sans-serif;
+  font-size:3rem;color:var(--red);
+  line-height:.5;display:block;margin-bottom:.5rem;
+}
+.test-author{
+  display:flex;align-items:center;gap:.75rem;
+  border-top:1px solid var(--border);padding-top:1rem;
+}
+.test-avatar{
+  width:36px;height:36px;border-radius:50%;
+  background:var(--gray2);overflow:hidden;flex-shrink:0;
+  display:flex;align-items:center;justify-content:center;
+  font-family:'Bebas Neue',sans-serif;font-size:1rem;
+  color:var(--red);
+}
+.test-name{font-size:.85rem;font-weight:500;color:var(--white)}
+.test-role{font-size:.72rem;color:var(--muted);letter-spacing:.04em}
+
+/* CONTACTO */
+.contact-section{
+  padding:8rem 4%;
+  border-top:1px solid var(--border);
+  display:grid;grid-template-columns:1fr 1fr;
+  gap:6rem;align-items:center;
+}
+.contact-left h2{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:clamp(3rem,7vw,7rem);letter-spacing:.03em;
+  line-height:.95;color:var(--white);
+  margin-bottom:1.5rem;
+}
+.contact-left h2 span{color:var(--red)}
+.contact-left p{
+  font-size:1rem;font-weight:300;
+  color:rgba(242,237,232,.5);line-height:1.8;
+  max-width:400px;margin-bottom:2.5rem;
+}
+.wa-main{
+  display:inline-flex;align-items:center;gap:1rem;
+  background:var(--red);color:var(--white);
+  text-decoration:none;padding:1.1rem 2.5rem;
+  font-size:.8rem;letter-spacing:.15em;text-transform:uppercase;
+  font-weight:500;transition:background .2s,transform .2s;
+  cursor:none;
+}
+.wa-main:hover{background:#c5352a;transform:translateY(-2px)}
+.wa-main svg{width:20px;height:20px;fill:white}
+.contact-details{
+  border-top:1px solid var(--border);
+  padding-top:2rem;margin-top:2rem;
+  display:flex;flex-direction:column;gap:1rem;
+}
+.contact-row{
+  display:flex;justify-content:space-between;
+  font-size:.82rem;
+}
+.contact-row span:first-child{color:var(--muted);letter-spacing:.08em;text-transform:uppercase;font-size:.7rem}
+.contact-row span:last-child{color:var(--white);font-weight:300}
+.contact-right{
+  position:relative;
+}
+.contact-visual{
+  width:100%;aspect-ratio:3/4;
+  overflow:hidden;position:relative;
+}
+.contact-visual img{
+  width:100%;height:100%;object-fit:cover;
+  filter:grayscale(60%) contrast(1.2);
+}
+.contact-visual::after{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(135deg,rgba(224,61,47,.3),transparent 60%);
+}
+.contact-num{
+  position:absolute;top:-2rem;right:-1rem;
+  font-family:'Bebas Neue',sans-serif;
+  font-size:9rem;color:transparent;
+  -webkit-text-stroke:1px var(--border);
+  line-height:1;pointer-events:none;
+}
+
+/* FOOTER */
+footer{
+  background:var(--gray);
+  border-top:1px solid var(--border);
+  padding:2.5rem 4%;
+  display:flex;align-items:center;justify-content:space-between;
+  flex-wrap:wrap;gap:1rem;
+}
+.footer-logo{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:1.2rem;letter-spacing:.12em;
+  color:var(--white);text-decoration:none;
+}
+.footer-logo span{color:var(--red)}
+footer p{font-size:.75rem;color:var(--muted)}
+.footer-links{display:flex;gap:2rem}
+.footer-links a{
+  font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;
+  color:var(--muted);text-decoration:none;transition:color .2s;
+}
+.footer-links a:hover{color:var(--white)}
+
+/* ANIMATIONS */
+.reveal{
+  opacity:0;transform:translateY(30px);
+  transition:opacity .8s cubic-bezier(.25,.46,.45,.94),transform .8s cubic-bezier(.25,.46,.45,.94);
+}
+.reveal.visible{opacity:1;transform:translateY(0)}
+
+/* MOBILE */
+@media(max-width:860px){
+  .portfolio-grid{grid-template-columns:1fr 1fr}
+  .work-item:nth-child(n){grid-column:span 1;aspect-ratio:1}
+  .work-item:nth-child(1){grid-column:span 2;aspect-ratio:16/9}
+  .video-section,.about-section,.contact-section{grid-template-columns:1fr;gap:3rem}
+  .precios-grid,.test-grid{grid-template-columns:1fr}
+  nav .nav-links{display:none}
+  .hero-title{font-size:5rem}
+  .hero-meta{display:none}
+  .about-badge{right:0}
+}
+html,body{overflow-x:hidden}
+</style>
+</head>
+<body>
+
+<div id="cursor"></div>
+<div id="cursor-ring"></div>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">ALEX<span>.</span>MORA</a>
+  <ul class="nav-links">
+    <li><a href="#trabajos">Trabajos</a></li>
+    <li><a href="#sobre">About</a></li>
+    <li><a href="#precios">Precios</a></li>
+    <li><a href="#contacto">Contacto</a></li>
+    <li><a href="https://wa.me/5491100000000?text=Hola,%20vi%20tu%20portafolio%20y%20me%20gustar%C3%ADa%20consultar." class="nav-wa" target="_blank">WhatsApp</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-reel">
+    <div class="hero-video-bg">
+      <div class="hero-cell"><img src="img/h1.webp" alt=""></div>
+      <div class="hero-cell"><img src="img/h2.webp" alt=""></div>
+      <div class="hero-cell"><img src="img/h3.webp" alt=""></div>
+      <div class="hero-cell"><img src="img/h4.webp" alt=""></div>
+      <div class="hero-cell"><img src="img/evento.webp" alt=""></div>
+      <div class="hero-cell"><img src="img/pub.webp" alt=""></div>
+    </div>
+    <div class="hero-overlay"></div>
+  </div>
+  <div class="hero-content">
+    <h1 class="hero-title">
+      ALEX<br>
+      <span>MORA</span>
+    </h1>
+    <div class="hero-meta">
+      <p>Filmmaker &amp; Director</p>
+      <p>Buenos Aires, <strong>AR</strong></p>
+      <p>Disponible para proyectos</p>
+    </div>
+  </div>
+  <div class="scroll-hint">
+    <span>Scroll</span>
+    <div class="scroll-line"></div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-wrap">
+  <div class="marquee-track">
+    <span>BODAS</span><span class="accent">✦</span>
+    <span>PUBLICIDAD</span><span class="accent">✦</span>
+    <span>DOCUMENTALES</span><span class="accent">✦</span>
+    <span>RETRATOS</span><span class="accent">✦</span>
+    <span>VIDEOCLIPS</span><span class="accent">✦</span>
+    <span>CORPORATIVO</span><span class="accent">✦</span>
+    <span>EVENTOS</span><span class="accent">✦</span>
+    <span>CONTENIDO</span><span class="accent">✦</span>
+    <span>BODAS</span><span class="accent">✦</span>
+    <span>PUBLICIDAD</span><span class="accent">✦</span>
+    <span>DOCUMENTALES</span><span class="accent">✦</span>
+    <span>RETRATOS</span><span class="accent">✦</span>
+    <span>VIDEOCLIPS</span><span class="accent">✦</span>
+    <span>CORPORATIVO</span><span class="accent">✦</span>
+    <span>EVENTOS</span><span class="accent">✦</span>
+    <span>CONTENIDO</span><span class="accent">✦</span>
+  </div>
+</div>
+
+<!-- TRABAJOS -->
+<section id="trabajos">
+  <div class="section-eyebrow reveal">
+    <div class="eyebrow-line"></div>
+    <span class="eyebrow-text">Portafolio</span>
+  </div>
+  <h2 class="section-title reveal">
+    TRABAJOS
+    <em>seleccionados</em>
+  </h2>
+
+  <div class="filter-tabs reveal">
+    <button class="filter-tab active" onclick="filterWork('all',this)">Todos</button>
+    <button class="filter-tab" onclick="filterWork('boda',this)">Bodas</button>
+    <button class="filter-tab" onclick="filterWork('pub',this)">Publicidad</button>
+    <button class="filter-tab" onclick="filterWork('doc',this)">Documental</button>
+    <button class="filter-tab" onclick="filterWork('evento',this)">Eventos</button>
+  </div>
+
+  <div class="portfolio-grid reveal" id="portfolio-grid">
+    <div class="work-item" data-cat="boda">
+      <span class="work-tag">Boda</span>
+      <img class="work-img" src="img/boda1.webp" alt="Boda Valeria & Marcos">
+      <div class="work-overlay">
+        <div class="work-info">
+          <div class="work-cat">Cinematografía de bodas</div>
+          <div class="work-name">VALERIA & MARCOS</div>
+        </div>
+      </div>
+    </div>
+    <div class="work-item" data-cat="pub">
+      <span class="work-tag">Publicidad</span>
+      <img class="work-img" src="img/pub.webp" alt="Campaña marca">
+      <div class="work-overlay">
+        <div class="work-info">
+          <div class="work-cat">Campaña de marca</div>
+          <div class="work-name">LOFT STUDIO CO.</div>
+        </div>
+      </div>
+    </div>
+    <div class="work-item" data-cat="doc">
+      <span class="work-tag">Documental</span>
+      <img class="work-img" src="img/doc.webp" alt="Documental">
+      <div class="work-overlay">
+        <div class="work-info">
+          <div class="work-cat">Cortometraje documental</div>
+          <div class="work-name">RAÍCES</div>
+        </div>
+      </div>
+    </div>
+    <div class="work-item" data-cat="pub">
+      <img class="work-img" src="img/corp.webp" alt="Corporativo">
+      <div class="work-overlay">
+        <div class="work-info">
+          <div class="work-cat">Video corporativo</div>
+          <div class="work-name">BANCO NORTE</div>
+        </div>
+      </div>
+    </div>
+    <div class="work-item" data-cat="evento">
+      <span class="work-tag">Evento</span>
+      <img class="work-img" src="img/concierto.webp" alt="Evento">
+      <div class="work-overlay">
+        <div class="work-info">
+          <div class="work-cat">Cobertura de evento</div>
+          <div class="work-name">FESTIVAL PAMPA</div>
+        </div>
+      </div>
+    </div>
+    <div class="work-item" data-cat="boda">
+      <img class="work-img" src="img/boda2.webp" alt="Boda">
+      <div class="work-overlay">
+        <div class="work-info">
+          <div class="work-cat">Cinematografía de bodas</div>
+          <div class="work-name">LAURA & TOMÁS</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- VIDEOS -->
+<section class="video-section reveal">
+  <div class="video-wrap">
+    <video src="media/showreel.mp4" poster="media/showreel-poster.jpg" autoplay muted loop playsinline title="Showreel principal"></video>
+    <div class="video-label">
+      <span>Showreel</span>
+      <strong>2024 — REEL PRINCIPAL</strong>
+    </div>
+  </div>
+  <div class="video-wrap">
+    <video src="media/wedding.mp4" poster="media/wedding-poster.jpg" autoplay muted loop playsinline title="Wedding films"></video>
+    <div class="video-label">
+      <span>Destacado</span>
+      <strong>WEDDING FILMS 2024</strong>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="sobre" class="about-section">
+  <div class="about-img-wrap reveal">
+    <div class="about-year">10+</div>
+    <img class="about-img" src="img/about.webp" alt="Filmmaker">
+    <div class="about-badge">
+      <p><strong>Based in</strong>Buenos Aires, Argentina</p>
+    </div>
+  </div>
+  <div class="about-content reveal">
+    <div class="section-eyebrow" style="margin-bottom:1.25rem">
+      <div class="eyebrow-line"></div>
+      <span class="eyebrow-text">Sobre mí</span>
+    </div>
+    <h2>FILMMAKER<br><em>& director</em></h2>
+    <p>Soy Alex Mora, cineasta independiente con base en Buenos Aires. Trabajo en el cruce entre la narrativa visual, la emoción cruda y la belleza en lo cotidiano.</p>
+    <p>Con más de 10 años de experiencia en producción audiovisual, fui parte de proyectos que van desde cortos documentales premiados hasta campañas para marcas nacionales e internacionales.</p>
+    <p>Cada proyecto es una historia única. Mi trabajo es encontrar la manera más honesta y poderosa de contarla.</p>
+    <div class="skills-list">
+      <span class="skill-tag">Dirección</span>
+      <span class="skill-tag">Cinematografía</span>
+      <span class="skill-tag">Edición</span>
+      <span class="skill-tag">Color Grade</span>
+      <span class="skill-tag">Motion</span>
+      <span class="skill-tag">Bodas</span>
+      <span class="skill-tag">Documentales</span>
+      <span class="skill-tag">Publicidad</span>
+    </div>
+  </div>
+</section>
+
+<!-- PRECIOS -->
+<section id="precios">
+  <div class="precios-header reveal">
+    <div class="section-eyebrow" style="margin-bottom:1rem">
+      <div class="eyebrow-line"></div>
+      <span class="eyebrow-text">Combos &amp; Precios</span>
+    </div>
+    <h2 class="section-title" style="margin-bottom:.5rem">
+      INVERTÍ EN
+      <em>tu historia</em>
+    </h2>
+    <p style="font-size:.9rem;color:var(--muted);font-weight:300;max-width:480px">Todos los precios en USD. Consultas personalizadas para proyectos corporativos o fuera del rango estándar.</p>
+  </div>
+
+  <div class="precios-grid reveal">
+    <!-- BÁSICO -->
+    <div class="precio-card">
+      <div class="precio-label">Combo</div>
+      <div class="precio-name">BÁSICO</div>
+      <div class="precio-amount">
+        <span class="precio-currency">USD</span>
+        <span class="precio-num">350</span>
+      </div>
+      <div class="precio-divider"></div>
+      <ul class="precio-features">
+        <li>4 horas de cobertura</li>
+        <li>1 camarógrafo</li>
+        <li>Video editado de 3–5 min</li>
+        <li>Entrega en 15 días hábiles</li>
+        <li>Archivo digital en HD</li>
+        <li class="muted">Drone</li>
+        <li class="muted">Color grade cinematográfico</li>
+        <li class="muted">Highlight reel para RRSS</li>
+      </ul>
+      <a href="https://wa.me/5491100000000?text=Hola!%20Me%20interesa%20el%20combo%20B%C3%A1sico." class="btn-wa" target="_blank">
+        <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.112.549 4.1 1.508 5.831L0 24l6.334-1.498A11.954 11.954 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818a9.818 9.818 0 01-5.003-1.368l-.36-.213-3.72.879.896-3.642-.233-.375A9.792 9.792 0 012.182 12c0-5.418 4.4-9.818 9.818-9.818 5.419 0 9.818 4.4 9.818 9.818 0 5.419-4.399 9.818-9.818 9.818z"/></svg>
+        Consultar por WhatsApp
+      </a>
+    </div>
+
+    <!-- PRO (featured) -->
+    <div class="precio-card featured">
+      <div class="precio-featured-badge">★ Más elegido</div>
+      <div class="precio-name">PRO</div>
+      <div class="precio-amount">
+        <span class="precio-currency">USD</span>
+        <span class="precio-num featured">750</span>
+      </div>
+      <div class="precio-divider"></div>
+      <ul class="precio-features">
+        <li>8 horas de cobertura</li>
+        <li>2 camarógrafos</li>
+        <li>Video editado de 8–12 min</li>
+        <li>Entrega en 20 días hábiles</li>
+        <li>Archivo digital en 4K</li>
+        <li>Drone incluido</li>
+        <li>Color grade cinematográfico</li>
+        <li>Highlight reel para RRSS (60")</li>
+      </ul>
+      <a href="https://wa.me/5491100000000?text=Hola!%20Me%20interesa%20el%20combo%20Pro." class="btn-wa" target="_blank">
+        <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.112.549 4.1 1.508 5.831L0 24l6.334-1.498A11.954 11.954 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818a9.818 9.818 0 01-5.003-1.368l-.36-.213-3.72.879.896-3.642-.233-.375A9.792 9.792 0 012.182 12c0-5.418 4.4-9.818 9.818-9.818 5.419 0 9.818 4.4 9.818 9.818 0 5.419-4.399 9.818-9.818 9.818z"/></svg>
+        Consultar por WhatsApp
+      </a>
+    </div>
+
+    <!-- PREMIUM -->
+    <div class="precio-card">
+      <div class="precio-label">Combo</div>
+      <div class="precio-name">PREMIUM</div>
+      <div class="precio-amount">
+        <span class="precio-currency">USD</span>
+        <span class="precio-num">1.400</span>
+      </div>
+      <div class="precio-divider"></div>
+      <ul class="precio-features">
+        <li>Todo el día (hasta 12 hs)</li>
+        <li>3 camarógrafos + fotógrafo</li>
+        <li>Video editado full (15–25 min)</li>
+        <li>Entrega en 25 días hábiles</li>
+        <li>Archivo 4K + copia en USB</li>
+        <li>Drone + steadicam</li>
+        <li>Color grade de cine + LUT custom</li>
+        <li>Pack RRSS: 3 reels + teasers</li>
+      </ul>
+      <a href="https://wa.me/5491100000000?text=Hola!%20Me%20interesa%20el%20combo%20Premium." class="btn-wa" target="_blank">
+        <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.112.549 4.1 1.508 5.831L0 24l6.334-1.498A11.954 11.954 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818a9.818 9.818 0 01-5.003-1.368l-.36-.213-3.72.879.896-3.642-.233-.375A9.792 9.792 0 012.182 12c0-5.418 4.4-9.818 9.818-9.818 5.419 0 9.818 4.4 9.818 9.818 0 5.419-4.399 9.818-9.818 9.818z"/></svg>
+        Consultar por WhatsApp
+      </a>
+    </div>
+  </div>
+  <p class="precio-note">¿Tenés algo más específico en mente? Escribime y armamos un presupuesto a medida.</p>
+</section>
+
+<!-- TESTIMONIOS -->
+<section class="testimonios">
+  <div class="section-eyebrow reveal">
+    <div class="eyebrow-line"></div>
+    <span class="eyebrow-text">Clientes</span>
+  </div>
+  <h2 class="section-title reveal">LO QUE<br>DICEN</h2>
+  <div class="test-grid reveal">
+    <div class="test-card">
+      <p class="test-quote">El video de nuestra boda superó todo lo que imaginábamos. Alex capturó exactamente el espíritu del día, sin que nos diéramos cuenta. Pura magia.</p>
+      <div class="test-author">
+        <div class="test-avatar">V</div>
+        <div>
+          <div class="test-name">Valeria Romero</div>
+          <div class="test-role">Boda — Marzo 2024</div>
+        </div>
+      </div>
+    </div>
+    <div class="test-card">
+      <p class="test-quote">Trabajamos con Alex para la campaña de lanzamiento de nuestra nueva línea. El resultado fue cinematográfico, on-brand y entregado antes del deadline. 10/10.</p>
+      <div class="test-author">
+        <div class="test-avatar">F</div>
+        <div>
+          <div class="test-name">Federico Solari</div>
+          <div class="test-role">Director Creativo — Loft Studio</div>
+        </div>
+      </div>
+    </div>
+    <div class="test-card">
+      <p class="test-quote">El documental quedó increíble. Alex entendió la historia que queríamos contar desde el primer encuentro. Recomendado al 100%.</p>
+      <div class="test-author">
+        <div class="test-avatar">C</div>
+        <div>
+          <div class="test-name">Carolina Méndez</div>
+          <div class="test-role">Productora — Cine Pampa</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACTO -->
+<section id="contacto" class="contact-section">
+  <div class="contact-left reveal">
+    <div class="section-eyebrow" style="margin-bottom:1rem">
+      <div class="eyebrow-line"></div>
+      <span class="eyebrow-text">Contacto</span>
+    </div>
+    <h2>HAGAMOS<br>ALGO<br><span>GRANDE.</span></h2>
+    <p>Contame tu proyecto, tu historia, tu idea. Sin compromiso. Respondo en menos de 24 horas.</p>
+    <a href="https://wa.me/5491100000000?text=Hola%20Alex!%20Vi%20tu%20portafolio%20y%20me%20gustar%C3%ADa%20hablar%20sobre%20un%20proyecto." class="wa-main" target="_blank">
+      <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.112.549 4.1 1.508 5.831L0 24l6.334-1.498A11.954 11.954 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818a9.818 9.818 0 01-5.003-1.368l-.36-.213-3.72.879.896-3.642-.233-.375A9.792 9.792 0 012.182 12c0-5.418 4.4-9.818 9.818-9.818 5.419 0 9.818 4.4 9.818 9.818 0 5.419-4.399 9.818-9.818 9.818z"/></svg>
+      Escribir por WhatsApp
+    </a>
+    <div class="contact-details">
+      <div class="contact-row">
+        <span>Ubicación</span>
+        <span>Buenos Aires, Argentina</span>
+      </div>
+      <div class="contact-row">
+        <span>Disponibilidad</span>
+        <span>Abierto a proyectos 2025</span>
+      </div>
+      <div class="contact-row">
+        <span>Viajes</span>
+        <span>Disponible en todo el país</span>
+      </div>
+    </div>
+  </div>
+  <div class="contact-right reveal">
+    <div class="contact-num">AM</div>
+    <div class="contact-visual">
+      <img src="img/contacto.webp" alt="Filmmaker en acción">
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <a href="#" class="footer-logo">ALEX<span>.</span>MORA</a>
+  <p>© 2025 Alex Mora — Todos los derechos reservados</p>
+  <p style="font-size:.75rem;opacity:.65">Proyecto conceptual (marca ficticia) · Diseño y desarrollo: Marilú Alvarez con IA (Claude) · Fotos y videos ilustrativos de Pexels</p>
+  <div class="footer-links">
+    <a href="#trabajos">Trabajos</a>
+    <a href="#precios">Precios</a>
+    <a href="https://wa.me/5491100000000" target="_blank">WhatsApp</a>
+  </div>
+</footer>
+
+<script>
+// CURSOR
+const cursor = document.getElementById('cursor');
+const ring = document.getElementById('cursor-ring');
+let mx=0,my=0,rx=0,ry=0;
+document.addEventListener('mousemove',e=>{
+  mx=e.clientX;my=e.clientY;
+  cursor.style.left=mx+'px';cursor.style.top=my+'px';
+});
+function animRing(){
+  rx+=(mx-rx)*.12;ry+=(my-ry)*.12;
+  ring.style.left=rx+'px';ring.style.top=ry+'px';
+  requestAnimationFrame(animRing);
+}
+animRing();
+document.querySelectorAll('a,button,.work-item').forEach(el=>{
+  el.addEventListener('mouseenter',()=>{
+    cursor.style.width='16px';cursor.style.height='16px';
+    ring.style.width='52px';ring.style.height='52px';
+  });
+  el.addEventListener('mouseleave',()=>{
+    cursor.style.width='10px';cursor.style.height='10px';
+    ring.style.width='36px';ring.style.height='36px';
+  });
+});
+
+// REVEAL ON SCROLL
+const observer = new IntersectionObserver(entries=>{
+  entries.forEach((e,i)=>{
+    if(e.isIntersecting){
+      setTimeout(()=>e.target.classList.add('visible'),i*80);
+    }
+  });
+},{threshold:0.1});
+document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+
+// PORTFOLIO FILTER
+function filterWork(cat, btn){
+  document.querySelectorAll('.filter-tab').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('.work-item').forEach(item=>{
+    if(cat==='all'||item.dataset.cat===cat){
+      item.style.opacity='1';item.style.transform='scale(1)';
+      item.style.display='';
+    } else {
+      item.style.opacity='0.15';item.style.transform='scale(0.97)';
+    }
+  });
+}
+</script>
+<a href="../../index.html" class="mp-back" style="position:fixed;left:14px;bottom:14px;z-index:9999;display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border-radius:999px;background:#1b1530;color:#fff;font:600 13px/1 system-ui,-apple-system,Segoe UI,sans-serif;text-decoration:none;box-shadow:0 6px 18px rgba(0,0,0,.3);cursor:pointer">&larr; Portfolio de Marilú</a>
+</body>
+</html>
