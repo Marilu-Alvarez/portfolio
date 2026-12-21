@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Portfolio · Marilú Alvarez</title>
+<meta name="claude:search" content="Portfolio de una desarrolladora web que crea sitios y tiendas online con ayuda de inteligencia artificial. Muestra un sitio publicado para una clienta real, una tienda online funcional, un rediseño antes y después con venta de entradas y proyectos conceptuales. Diseño con un gran bloque azul cuadriculado, foto de perfil en arco y capturas de cada proyecto. También llamado CV web, porfolio o presentación profesional.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1124);--soft:light-dark(#f4f5fb,#171a33);--ink:light-dark(#15172b,#eef0ff);--mute:light-dark(#4d5170,#b6bad8);--line:light-dark(#e2e4f0,#2a2e52);--blue:light-dark(#1f3fd8,#2a45d6);--blue-ink:light-dark(#1a33b3,#9db0ff);--pink:light-dark(#f8c9d5,#4a2534);--pink-ink:light-dark(#7a2440,#ffd3de);--tang:light-dark(#ff6a3d,#ff8a63);--card:light-dark(#ffffff,#15182f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;line-height:1.08;margin:0;font-weight:700;letter-spacing:-.01em}
+h2{font-size:clamp(32px,4.4vw,50px)}h3{font-size:clamp(22px,2.4vw,28px)}
+p{margin:0 0 1em}a{color:inherit}img{display:block;max-width:100%}
+.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(16px,4vw,40px)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:12px 22px;border-radius:999px;font:600 15px/1.2 Inter,sans-serif;text-decoration:none;border:2px solid transparent;cursor:pointer;transition:transform .15s,background .15s}
+.btn:hover{transform:translateY(-2px)}.btn:focus-visible,a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--tang);outline-offset:3px}
+.btn.main{background:var(--tang);color:#1b0e08}.btn.line{border-color:currentColor;color:inherit;background:transparent}.btn.dark{background:var(--ink);color:var(--bg)}
+.tag{display:inline-block;font-size:13px;font-weight:600;padding:5px 12px;border-radius:999px;background:var(--pink);color:var(--pink-ink)}
+.note{font-size:13px;color:var(--mute)}
+section{padding:clamp(64px,9vw,112px) 0}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;height:64px}
+.logo{font:700 20px/1 Fraunces,serif;text-decoration:none;display:flex;align-items:center;gap:10px}
+.logo i{width:34px;height:34px;border-radius:50%;background:var(--blue);color:#fff;display:grid;place-items:center;font:700 15px Inter,sans-serif;font-style:normal}
+.top nav{display:flex;gap:4px;overflow-x:auto}
+.top nav a{text-decoration:none;font-weight:500;font-size:15px;padding:10px 12px;border-radius:999px;white-space:nowrap}
+.top nav a:hover{background:var(--soft)}
+.top nav a.cta{background:var(--ink);color:var(--bg)}
+@media(max-width:760px){.top nav a:not(.cta){display:none}}
+</style>
+<header class="top"><div class="wrap">
+  <a class="logo" href="#inicio"><i>MA</i>Marilú Alvarez</a>
+  <nav aria-label="Secciones">
+    <a href="#proyectos">Proyectos</a><a href="#ia">Cómo trabajo</a><a href="#sobre-mi">Sobre mí</a><a class="cta" href="#contacto">Contacto</a>
+  </nav>
+</div></header>
+
+<style>
+.hero{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);min-height:min(88vh,760px)}
+.hero-l{background-color:var(--blue);background-image:linear-gradient(rgba(255,255,255,.09) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.09) 1px,transparent 1px);background-size:28px 28px;color:#fff;display:flex;align-items:center;padding:clamp(48px,7vw,96px) clamp(20px,5vw,72px) clamp(48px,7vw,96px) max(clamp(20px,5vw,72px),calc((100vw - 1240px)/2 + 40px))}
+.hero-l h1{font-size:clamp(40px,5.6vw,68px);margin:18px 0 22px}
+.hero-l .lead{font-size:clamp(17px,1.5vw,19px);max-width:34em;color:#e8ecff}
+.hero-l .tag{background:#fff;color:var(--blue)}
+.hero-l .btns{display:flex;flex-wrap:wrap;gap:12px;margin:28px 0 18px}
+.hero-l .btn.line{color:#fff}
+.hero-l small{display:flex;align-items:center;gap:8px;font-size:14px;color:#dfe5ff}
+.hero-l small b{width:10px;height:10px;border-radius:50%;background:#7dffb0;box-shadow:0 0 0 4px rgba(125,255,176,.25)}
+.hero-r{background:var(--pink);position:relative;display:grid;place-items:center;padding:48px 28px;overflow:hidden}
+.arch{width:min(380px,82%);aspect-ratio:4/5;border-radius:999px 999px 28px 28px;overflow:hidden;border:10px solid #fff;box-shadow:0 30px 60px rgba(30,20,60,.22);position:relative;z-index:1}
+.arch img{width:100%;height:100%;object-fit:cover}
+@media(max-width:860px){.hero{grid-template-columns:1fr}.hero-r{order:-1;padding:36px 20px 44px}.arch{width:min(260px,70%)}}
+</style>
+<main id="inicio">
+<div class="hero">
+  <div class="hero-l"><div>
+    <span class="tag">Marilú Alvarez · Desarrollo web</span>
+    <h1>Diseño y desarrollo de sitios web y experiencias digitales que conectan negocios con sus clientes.</h1>
+    <p class="lead">Creo sitios web y tiendas online combinando diseño, lógica y tecnología. Trabajo con HTML, CSS y JavaScript, e incorporo herramientas de inteligencia artificial como apoyo en el proceso de desarrollo. Estudio la Tecnicatura Universitaria en Programación en la UNAHUR.</p>
+    <div class="btns">
+      <a class="btn main" href="#proyectos">Ver mis proyectos</a>
+      <a class="btn line" href="https://wa.me/5491150964522?text=Hola%20Maril%C3%BA%2C%20vi%20tu%20portfolio" target="_blank" rel="noopener">Escribime por WhatsApp</a>
+    </div>
+    <small><b></b>Abierta a oportunidades en desarrollo web</small>
+  </div></div>
+  <div class="hero-r">
+    <div class="arch"><img src="img/marilu.webp" alt="Foto de Marilú Alvarez sonriendo, con camisa blanca"></div>
+  </div>
+</div>
+
+<style>
+.skills{background:var(--ink);color:var(--bg);padding:18px 0}
+.skills .wrap{display:flex;flex-wrap:wrap;gap:10px 28px;justify-content:center;font-weight:500;font-size:15px}
+.skills span{display:flex;align-items:center;gap:10px}.skills span::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--tang)}
+</style>
+<div class="skills"><div class="wrap">
+  <span>Tiendas online (e-commerce)</span><span>Sitios web para negocios</span><span>Rediseño de páginas</span><span>HTML, CSS y JavaScript</span><span>Diseño adaptable</span><span>IA aplicada al desarrollo</span><span>Comunicación digital</span>
+</div></div>
+
+<style>
+.head{max-width:760px;margin-bottom:44px}.head p{font-size:18px;color:var(--mute);margin-top:16px}
+.kicker{font-weight:600;color:var(--blue-ink);margin-bottom:12px;display:block}
+.browser{border-radius:14px;overflow:hidden;border:1px solid var(--line);background:var(--card);box-shadow:0 24px 50px rgba(20,25,60,.13)}
+.browser .bar{display:flex;align-items:center;gap:6px;height:30px;padding:0 12px;background:var(--soft);border-bottom:1px solid var(--line);font-size:12px;color:var(--mute)}
+.browser .bar i{width:9px;height:9px;border-radius:50%;background:#d4d6e4}.browser .bar i:first-child{background:#ff8a7a}.browser .bar i:nth-child(2){background:#ffd36b}.browser .bar i:nth-child(3){background:#7fdc9a}
+.browser .bar em{margin-left:10px;font-style:normal;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.browser img{width:100%;aspect-ratio:16/10;object-fit:cover;object-position:top}
+.phone{width:150px;border-radius:24px;border:7px solid var(--ink);overflow:hidden;background:var(--ink);box-shadow:0 20px 40px rgba(20,25,60,.25)}
+.phone img{width:100%;aspect-ratio:9/18;object-fit:cover;object-position:top;border-radius:16px}
+.shots{position:relative;padding-bottom:40px;padding-right:40px}
+.shots .phone{position:absolute;right:0;bottom:0}
+@media(max-width:600px){.phone{width:110px;border-width:5px;border-radius:18px}.shots{padding-right:24px;padding-bottom:30px}}
+.list{list-style:none;padding:0;margin:0 0 24px;display:grid;gap:10px}
+.list li{position:relative;padding-left:28px}
+.list li::before{content:"";position:absolute;left:0;top:.45em;width:16px;height:16px;border-radius:50%;background:var(--pink);box-shadow:inset 0 0 0 5px var(--tang)}
+.links{display:flex;flex-wrap:wrap;gap:10px}
+</style>
+<section id="proyectos" style="padding-bottom:0"><div class="wrap">
+  <div class="head">
+    <span class="kicker">Experiencia con una clienta real</span>
+    <h2>Consciencia Akasha: sitio publicado y captación de clientes</h2>
+    <p>Salomé del Río acompaña procesos de autoconocimiento con Registros Akáshicos, Reiki y tarot. El objetivo comercial fue centralizar sus servicios en un solo enlace, transmitir profesionalismo y reducir la fricción al momento de reservar.</p>
+  </div>
+</div></section>
+
+<style>
+.stage{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(28px,5vw,64px);align-items:center}
+.stage .txt .tag{margin-bottom:14px}
+.stage h3{margin-bottom:14px}
+.result{background:var(--soft);border-radius:18px;padding:20px 22px;margin:0 0 22px}
+.result strong{display:block;font:700 19px/1.25 Fraunces,serif;margin-bottom:6px;color:var(--blue-ink)}
+.result p{margin:0;color:var(--mute)}
+.quote{background:var(--blue);color:#fff;border-radius:28px;padding:clamp(28px,4vw,48px);margin:56px 0 0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:24px;align-items:start}
+.quote::before{content:"“";font:700 110px/.7 Fraunces,serif;color:var(--pink)}
+.quote blockquote{margin:0;font:600 clamp(20px,2.2vw,26px)/1.4 Fraunces,serif}
+.quote cite{display:block;margin-top:16px;font:500 15px Inter,sans-serif;font-style:normal;color:#dfe5ff}
+@media(max-width:860px){.stage{grid-template-columns:1fr}.quote{grid-template-columns:1fr;gap:6px}}
+</style>
+<section style="padding-top:0;padding-bottom:56px"><div class="wrap">
+  <div class="stage">
+    <div class="shots">
+      <div class="browser"><div class="bar"><i></i><i></i><i></i><em>conscienciaakasha.host</em></div><img src="img/hostinger.webp" alt="Página de inicio del sitio de Consciencia Akasha" loading="lazy"></div>
+      <div class="phone"><img src="img/hostinger-cel.webp" alt="El mismo sitio visto en un celular" loading="lazy"></div>
+    </div>
+    <div class="txt">
+      <span class="tag">Etapa 1 · Sitio publicado con Hostinger AI Builder</span>
+      <h3>Un sitio para presentar sus servicios y facilitar las consultas</h3>
+      <ul class="list">
+        <li>Servicios explicados con precios: sesión integral, limpieza energética a distancia y la membresía mensual Habitarte</li>
+        <li>Botones de reserva que abren WhatsApp con el mensaje ya escrito</li>
+        <li>Presentación de su membresía y sus planes</li>
+        <li>Ventana de regalo que capta contactos para su lista de correo</li>
+        <li>Testimonios reales con la captura original, preguntas frecuentes, aviso de cookies y política de privacidad</li>
+      </ul>
+      <div class="result"><strong>Resultado</strong><p>Salomé tiene hoy un espacio propio y un único enlace para compartir sus servicios. Desde la publicación sumó clientas nuevas, y algunas reservaron directamente desde la página.</p></div>
+      <div class="links"><a class="btn dark" href="https://conscienciaakasha.host/" target="_blank" rel="noopener">Ver el sitio publicado ↗</a></div>
+    </div>
+  </div>
+  <figure class="quote">
+    <div><blockquote>Hacía tiempo que quería tener mi propia página web, pero no sabía por dónde empezar. Se ve muy profesional y ahora puedo compartir un solo enlace donde mis clientes encuentran toda la información. Siento que le dio otra imagen a mi emprendimiento. ¡Gracias por la paciencia y por entender lo que quería transmitir!</blockquote>
+    <cite>Salomé del Río · Consciencia Akasha</cite></div>
+  </figure>
+</div></section>
+
+<style>
+.feat{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:0 0 24px}
+.feat div{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px}
+.feat strong{display:block;font-size:15px;margin-bottom:4px}.feat span{font-size:14px;color:var(--mute);line-height:1.45;display:block}
+@media(max-width:600px){.feat{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.ecom{background:var(--soft)}
+</style>
+<section class="ecom" id="tienda"><div class="wrap">
+  <div class="head">
+    <span class="kicker">Proyecto destacado · E-commerce</span>
+    <h2>Tienda online Consciencia Akasha: experiencia de compra completa</h2>
+    <p>Desarrollé un prototipo funcional de e-commerce para la marca, tomando como referencia tiendas reales del rubro: catálogo con filtros, carrito persistente, cálculo de envío por código postal y checkout completo.</p>
+    <span class="tag" style="margin-top:6px">HTML · CSS · JavaScript · Lógica de e-commerce</span>
+  </div>
+  <div class="stage">
+    <div class="txt">
+      <span class="tag">Propuesta · tienda online para la marca</span>
+      <h3>El siguiente paso para la marca: vender sus productos online</h3>
+      <div class="feat">
+        <div><strong>Buscador y filtros</strong><span>Por categoría, energía, precio y stock</span></div>
+        <div><strong>Ficha de producto</strong><span>Fotos, descripción, uso y productos relacionados</span></div>
+        <div><strong>Carrito y checkout</strong><span>Cupón de descuento y datos de envío</span></div>
+        <div><strong>Envío por código postal</strong><span>Costo por zona y envío gratis desde un monto</span></div>
+        <div><strong>Gift cards</strong><span>Con vista previa en vivo del regalo</span></div>
+        <div><strong>Kits armados</strong><span>Precio especial frente a comprar por separado</span></div>
+      </div>
+      <div class="links"><a class="btn main" href="proyectos/tienda-akasha/index.html">Probar la tienda</a></div>
+      <p class="note" style="margin-top:12px">Demostración: precios de ejemplo, fotos ilustrativas y pagos simulados.</p>
+    </div>
+    <div class="shots">
+      <div class="browser"><div class="bar"><i></i><i></i><i></i><em>Tienda Consciencia Akasha</em></div><img src="img/akasha.webp" alt="Portada de la tienda online de Consciencia Akasha" loading="lazy"></div>
+      <div class="phone"><img src="img/akasha-cel.webp" alt="La tienda vista en un celular" loading="lazy"></div>
+    </div>
+  </div>
+</div></section>
+
+<style>
+.ba{position:relative;border-radius:14px;overflow:hidden;border:1px solid var(--line);box-shadow:0 24px 50px rgba(20,25,60,.13);aspect-ratio:16/10;background:#000;user-select:none}
+.ba img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top}
+.ba .after{clip-path:inset(0 0 0 var(--x,50%))}
+.ba .handle{position:absolute;top:0;bottom:0;left:var(--x,50%);width:4px;margin-left:-2px;background:#fff;box-shadow:0 0 0 1px rgba(0,0,0,.15);pointer-events:none}
+.ba .handle::after{content:"⟷";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:46px;height:46px;border-radius:50%;background:#fff;color:#15172b;display:grid;place-items:center;font-size:20px;box-shadow:0 6px 18px rgba(0,0,0,.25)}
+.ba .lbl{position:absolute;top:14px;padding:6px 12px;border-radius:999px;font-size:13px;font-weight:600;background:rgba(10,10,25,.75);color:#fff;pointer-events:none}
+.ba .l1{left:14px}.ba .l2{right:14px;background:var(--tang);color:#1b0e08}
+.ba input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
+.ba:has(input:focus-visible){outline:3px solid var(--tang);outline-offset:3px}
+.fest{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:clamp(28px,5vw,56px);align-items:start;margin-top:8px}
+.mini{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;margin-top:14px}
+.mini figure{margin:0}.mini img{border-radius:10px;border:1px solid var(--line);aspect-ratio:16/10;object-fit:cover;object-position:top;width:100%}
+.mini figcaption{font-size:13px;color:var(--mute);margin-top:6px}
+@media(max-width:860px){.fest{grid-template-columns:1fr}}
+</style>
+<section id="antes-despues"><div class="wrap">
+  <div class="head">
+    <span class="kicker">Proyecto académico · evolución y rediseño</span>
+    <h2>Festival Melodías al Aire: rediseño con venta de entradas</h2>
+    <p>Proyecto académico iniciado en 2025 con HTML, CSS y JavaScript, que retomé en 2026 para explorar un rediseño visual y nuevas interacciones con apoyo de herramientas de IA. Incluye una experiencia de compra de entradas simulada.</p>
+  </div>
+  <div class="fest">
+    <div>
+      <div class="ba" id="ba" style="--x:50%">
+        <img src="img/fest-orig.webp" alt="Versión original 2025 del sitio del festival">
+        <img class="after" src="img/fest-new.webp" alt="Rediseño 2026 del sitio del festival">
+        <span class="handle"></span><span class="lbl l1">Antes · 2025</span><span class="lbl l2">Después · 2026</span>
+        <input type="range" id="ba-range" min="0" max="100" value="50" aria-label="Comparar antes y después">
+      </div>
+      <div class="mini">
+        <figure><img src="img/fest-entradas.webp" alt="Tienda de entradas del festival" loading="lazy"><figcaption>Tienda de entradas con checkout en 3 pasos</figcaption></figure>
+        <figure><img src="img/fest-grilla.webp" alt="Line-up con favoritos para armar la grilla" loading="lazy"><figcaption>Line-up con favoritos para armar tu grilla</figcaption></figure>
+      </div>
+    </div>
+    <div>
+      <h3 style="margin-bottom:16px">Funcionalidades del rediseño</h3>
+      <ul class="list">
+        <li><b>Tienda de entradas:</b> selección de día y tipo de entrada con control de stock y límite por compra, extras, donación, cupón de descuento y checkout en 3 pasos</li>
+        <li><b>“Armá tu grilla”:</b> marcás tus artistas favoritos, quedan guardados y la página te avisa si dos shows se superponen</li>
+        <li><b>Line-up con filtros</b> por día y escenario</li>
+        <li><b>Pensado primero para el celular</b>, con menú claro y textos legibles</li>
+        <li><b>Contenido multimedia:</b> video del festival, entrevista en audio y mapa del predio</li>
+      </ul>
+      <div class="links">
+        <a class="btn main" href="proyectos/festival-2026/entradas.html">Probar la tienda de entradas</a>
+        <a class="btn line" href="proyectos/festival-2026/index.html">Ver el rediseño</a>
+        <a class="btn line" href="proyectos/festival-original/index.html">Ver el original</a>
+      </div>
+      <p class="note" style="margin-top:12px">El festival es ficticio. El flujo de compra es demostrativo y no procesa pagos reales.</p>
+    </div>
+  </div>
+</div></section>
+
+<style>
+.concept{background:var(--soft)}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(20px,3vw,32px)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:clamp(16px,2vw,22px);display:flex;flex-direction:column;gap:16px}
+.card .browser{box-shadow:none}
+.card p{color:var(--mute);margin:0}
+.card .links{margin-top:auto}
+.card.wide{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:clamp(20px,3vw,40px)}
+.card.wide .txt{display:flex;flex-direction:column;gap:14px}
+@media(max-width:760px){.cards,.card.wide{grid-template-columns:1fr}}
+</style>
+<section class="concept"><div class="wrap">
+  <div class="head">
+    <span class="kicker">Proyectos conceptuales y universitarios</span>
+    <h2>Más proyectos</h2>
+    <p>Sitios para marcas ficticias de rubros muy distintos y mi trabajo de la facultad.</p>
+  </div>
+  <div class="cards">
+    <article class="card">
+      <div class="browser"><div class="bar"><i></i><i></i><i></i><em>La Mesa Grande</em></div><img src="img/catering.webp" alt="Página de La Mesa Grande, catering y eventos" loading="lazy"></div>
+      <span class="tag" style="align-self:start">Proyecto conceptual · catering</span>
+      <h3>La Mesa Grande</h3>
+      <p>Página para un servicio de catering: portada con fotos que cambian solas, galería, servicios, menú y promociones que se consultan por WhatsApp con un mensaje listo.</p>
+      <div class="links"><a class="btn line" href="proyectos/la-mesa-grande/index.html">Ver proyecto</a></div>
+    </article>
+    <article class="card">
+      <div class="browser"><div class="bar"><i></i><i></i><i></i><em>Alex Mora · Filmmaker</em></div><img src="img/filmmaker.webp" alt="Portfolio de Alex Mora, filmmaker" loading="lazy"></div>
+      <span class="tag" style="align-self:start">Proyecto conceptual · audiovisual</span>
+      <h3>Alex Mora · Filmmaker</h3>
+      <p>Portfolio de un realizador audiovisual: trabajos filtrables por categoría (bodas, publicidad, eventos, documental), showreel, combos con precios y contacto directo.</p>
+      <div class="links"><a class="btn line" href="proyectos/alex-mora/index.html">Ver proyecto</a></div>
+    </article>
+    <article class="card wide">
+      <div class="browser"><div class="bar"><i></i><i></i><i></i><em>GameHub Solidario</em></div><img src="img/gamehub.webp" alt="Página de GameHub Solidario" loading="lazy"></div>
+      <div class="txt">
+        <span class="tag" style="align-self:start">Proyecto universitario · UNAHUR 2025</span>
+        <h3>GameHub Solidario</h3>
+        <p>Sitio para una comunidad gamer que organiza torneos solidarios para juntar donaciones: torneos, galería, videos, formulario para sumarse como colaborador y panel de administración de demostración.</p>
+        <p>Desarrollado con HTML, CSS, JavaScript y Bootstrap.</p>
+        <div class="links"><a class="btn line" href="proyectos/gamehub/index.html">Ver proyecto</a></div>
+      </div>
+    </article>
+  </div>
+  <p class="note" style="margin-top:20px">Fotos y videos de los proyectos conceptuales: Pexels, de uso libre.</p>
+</div></section>
+
+<style>
+.ia{background:var(--blue);color:#fff;background-image:linear-gradient(rgba(255,255,255,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.07) 1px,transparent 1px);background-size:28px 28px}
+.ia .kicker{color:var(--pink)}.ia .head p{color:#dfe5ff}
+.steps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;counter-reset:s}
+.steps div{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);border-radius:18px;padding:18px;position:relative}
+.steps div:not(:last-child)::after{content:"→";position:absolute;right:-12px;top:22px;width:24px;height:24px;border-radius:50%;background:var(--tang);color:#1b0e08;display:grid;place-items:center;font-size:14px;font-weight:700;z-index:1}
+.steps strong{display:block;font:700 20px/1.2 Fraunces,serif;margin-bottom:8px}
+.steps span{font-size:15px;color:#e6eaff;line-height:1.45;display:block}
+.stack{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:40px}
+.stack div{background:#fff;color:#15172b;border-radius:18px;padding:18px 20px}
+.stack small{display:block;font-size:13px;font-weight:600;color:#1a33b3;margin-bottom:4px}
+.stack p{margin:0;font-weight:600}
+@media(max-width:900px){.stack{grid-template-columns:1fr 1fr}}
+@media(max-width:900px){.steps{grid-template-columns:1fr 1fr}.steps div::after{display:none}}
+@media(max-width:480px){.steps{grid-template-columns:1fr}}
+</style>
+<section class="ia" id="ia"><div class="wrap">
+  <div class="head">
+    <span class="kicker">Cómo trabajo</span>
+    <h2>Del objetivo comercial a la página publicada</h2>
+    <p>Un proceso ordenado para que cada sitio funcione como una herramienta de negocio: vender, recibir consultas o posicionar una marca. Uso inteligencia artificial para agilizar el desarrollo, y reviso y pruebo el código y cada recorrido del usuario antes de entregar.</p>
+  </div>
+  <div class="steps">
+    <div><strong>Relevamiento</strong><span>Qué ofrece el negocio, a quién le habla y qué resultado tiene que lograr la página.</span></div>
+    <div><strong>Estructura</strong><span>Secciones, jerarquía de contenidos y recorrido del usuario hasta la compra o consulta.</span></div>
+    <div><strong>Desarrollo</strong><span>Código claro y adaptable a cada dispositivo, priorizando la usabilidad y la velocidad de carga.</span></div>
+    <div><strong>Pruebas</strong><span>Control de calidad en computadora y celular: navegación, carrito, cálculos de envío, stock y formularios.</span></div>
+    <div><strong>Publicación</strong><span>Ajustes finales con el cliente y puesta en línea.</span></div>
+  </div>
+  <div class="stack">
+    <div><small>Lenguajes</small><p>HTML · CSS · JavaScript</p></div>
+    <div><small>Frameworks</small><p>Bootstrap</p></div>
+    <div><small>Entorno y publicación</small><p>Visual Studio Code · GitHub · Hostinger</p></div>
+    <div><small>Diseño e inteligencia artificial</small><p>Canva · Claude · Hostinger AI Builder</p></div>
+  </div>
+</div></section>
+
+<style>
+.about{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(32px,6vw,80px);align-items:start}
+.about .story p{font-size:18px}
+.strong{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.strong span{background:var(--pink);color:var(--pink-ink);border-radius:999px;padding:8px 14px;font-weight:600;font-size:14px}
+.extra{background:var(--blue);color:#fff;border-radius:20px;padding:20px 22px;margin:8px 0 18px}
+.extra strong{display:block;font:700 20px/1.2 Fraunces,serif;margin-bottom:6px}
+.extra p{margin:0;font-size:16px;color:#e8ecff}
+.cv{background:var(--soft);border-radius:24px;padding:clamp(22px,3vw,34px)}
+.cv h3{margin:0 0 14px}.cv dl+h3{margin-top:28px}
+.cv dl{margin:0;display:grid;gap:14px}
+.cv dl div{padding-left:18px;border-left:2px solid var(--line)}
+.cv dt{font-weight:700}.cv dd{margin:2px 0 0;color:var(--mute);font-size:15px}
+@media(max-width:860px){.about{grid-template-columns:1fr}}
+</style>
+<section id="sobre-mi"><div class="wrap">
+  <div class="about">
+    <div class="story">
+      <span class="kicker">Sobre mí</span>
+      <h2 style="margin-bottom:24px">Una trayectoria que une lógica y creatividad</h2>
+      <p>Estudio la Tecnicatura Universitaria en Programación en la UNAHUR. Lo que más me atrae del desarrollo web es crear páginas: pensar su estructura, diseñar cada sección y transformar una idea en una experiencia clara y fácil de usar.</p>
+      <p>La programación me fascinó en el último año de la secundaria, pero elegí el Profesorado de Matemática. Después de 11 años en la docencia decidí retomar ese interés: en 2025 empecé la carrera y hoy enfoco mi desarrollo profesional en la tecnología. De la enseñanza traigo pensamiento lógico, organización y la capacidad de explicar ideas con claridad.</p>
+      <p>También me interesa el análisis de datos. Uso la inteligencia artificial de manera crítica, como apoyo para investigar, desarrollar y mejorar cada trabajo. Busco sumarme a un equipo donde aportar compromiso, criterio comercial y capacidad de ejecución.</p>
+      <div class="extra">
+        <strong>Comunicación digital</strong>
+        <p>Creé y gestioné contenido de Instagram para dos comercios locales. Esa experiencia me enseñó a entender qué necesita vender cada negocio y cómo hablarle a sus clientes, algo que hoy aplico al pensar la estructura y los textos de cada sitio.</p>
+      </div>
+      <div class="strong">
+        <span>Resolución de problemas</span><span>Comunicación con clientes</span><span>Contenido para redes</span><span>Visión comercial</span><span>Organización</span><span>Aprendizaje constante</span>
+      </div>
+    </div>
+    <div class="cv">
+      <h3>Formación</h3>
+      <dl>
+        <div><dt>Tecnicatura Universitaria en Programación</dt><dd>Universidad Nacional de Hurlingham (UNAHUR) · 2025 – en curso</dd></div>
+        <div><dt>Profesorado de Matemática</dt><dd>Instituto Superior de Formación y Capacitación UPCN · Merlo, Buenos Aires · Egresada en 2015</dd></div>
+      </dl>
+      <h3>Experiencia</h3>
+      <dl>
+        <div><dt>Proyectos de desarrollo web</dt><dd>Creación de un sitio publicado para Consciencia Akasha y desarrollo de un prototipo conceptual de tienda online</dd></div>
+        <div><dt>Colaboración en redes sociales</dt><dd>Creación y gestión de contenido para las cuentas de Instagram de dos comercios locales</dd></div>
+        <div><dt>Docente de matemática</dt><dd>11 años de experiencia</dd></div>
+      </dl>
+    </div>
+  </div>
+</div></section>
+
+<style>
+.contact{background:var(--ink);color:var(--bg)}
+.contact .grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,64px);align-items:center}
+.contact h2{font-size:clamp(38px,5.6vw,64px)}
+.contact .grid > div > p{font-size:18px;opacity:.85;margin-top:18px}
+.ways{display:grid;gap:14px}
+.way{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;background:color-mix(in srgb,var(--bg) 8%,transparent);border:1px solid color-mix(in srgb,var(--bg) 22%,transparent);border-radius:20px;padding:18px 20px}
+.way small{display:block;font-size:13px;opacity:.75}
+.way a.v{font:700 clamp(18px,2vw,22px)/1.3 Fraunces,serif;text-decoration:none;overflow-wrap:anywhere}
+.way .act{display:flex;gap:8px}
+.way button,.way .go{min-height:44px;padding:10px 16px;border-radius:999px;border:0;font:600 14px Inter,sans-serif;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
+.way button{background:color-mix(in srgb,var(--bg) 16%,transparent);color:inherit}
+.way .go{background:var(--tang);color:#1b0e08}
+@media(max-width:860px){.contact .grid{grid-template-columns:1fr}}
+</style>
+<section class="contact" id="contacto"><div class="wrap"><div class="grid">
+  <div>
+    <h2>¿Hablamos?</h2>
+    <p>Me interesa incorporarme a un equipo donde pueda participar en el desarrollo de sitios web y experiencias de e-commerce, aportar lo que ya aprendí y seguir creciendo profesionalmente. Gracias por visitar mi portfolio.</p>
+  </div>
+  <div class="ways">
+    <div class="way"><div><small>Correo</small><a class="v" href="mailto:marilualvarez107@gmail.com">marilualvarez107@gmail.com</a></div>
+      <div class="act"><button type="button" data-copy="marilualvarez107@gmail.com">Copiar</button></div></div>
+    <div class="way"><div><small>WhatsApp</small><a class="v" href="https://wa.me/5491150964522" target="_blank" rel="noopener">11 5096-4522</a></div>
+      <div class="act"><button type="button" data-copy="1150964522">Copiar</button><a class="go" href="https://wa.me/5491150964522?text=Hola%20Maril%C3%BA%2C%20vi%20tu%20portfolio" target="_blank" rel="noopener">Escribir</a></div></div>
+    <div class="way"><div><small>GitHub</small><a class="v" href="https://github.com/Marilu-Alvarez" target="_blank" rel="noopener">github.com/Marilu-Alvarez</a></div>
+      <div class="act"><a class="go" href="https://github.com/Marilu-Alvarez" target="_blank" rel="noopener">Ver perfil</a></div></div>
+  </div>
+</div></div></section>
+</main>
+
+<style>
+footer{background:var(--ink);color:var(--bg);border-top:1px solid color-mix(in srgb,var(--bg) 15%,transparent);padding:22px 0;font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;opacity:.75}
+</style>
+<footer><div class="wrap"><span>© 2026 Marilú Alvarez</span><span>Diseño y desarrollo de Marilú Alvarez · con apoyo de herramientas de IA</span></div></footer>
+
+<script>
+{
+  const ba=document.getElementById('ba'),r=document.getElementById('ba-range');
+  const set=v=>ba.style.setProperty('--x',v+'%');
+  r.addEventListener('input',()=>set(r.value));
+  document.querySelectorAll('[data-copy]').forEach(b=>b.addEventListener('click',async()=>{
+    const t=b.textContent;
+    try{await navigator.clipboard.writeText(b.dataset.copy);b.textContent='¡Copiado!'}catch(e){b.textContent='Seleccioná y copiá'}
+    setTimeout(()=>b.textContent=t,1600);
+  }));
+}
+</script>
+</body>
+</html>
