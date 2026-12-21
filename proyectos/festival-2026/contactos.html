@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contacto · Melodías al Aire</title>
+<meta name="description" content="Escribile al Festival Melodías al Aire: dudas, accesibilidad, grupos y prensa.">
+<link rel="icon" href="img/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@700;800;900&family=Figtree:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/festival.css">
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="index.html"><img src="img/logo.png" alt="" width="52" height="52">Melodías al Aire</a>
+    <button class="menu-btn" aria-label="Abrir menú" aria-expanded="false" aria-controls="nav">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+    <nav class="nav" id="nav" aria-label="Principal">
+      <a href="index.html">Inicio</a>
+      <a href="programacion.html">Line-up</a>
+      <a href="contactos.html" aria-current="page">Contacto</a>
+      <a class="btn btn-y" href="entradas.html">Entradas <span class="cart-count" hidden></span></a>
+    </nav>
+  </div>
+</header>
+
+<style>
+.phead{background:var(--green);color:var(--night);padding:64px 0 120px;position:relative;overflow:hidden}
+.phead::after{content:"";position:absolute;width:340px;height:340px;border-radius:50%;background:var(--yellow);right:-100px;bottom:-200px}
+.phead .wrap{position:relative;z-index:1}
+.phead h1{font-size:clamp(48px,8.5vw,104px);font-weight:900;line-height:.92;margin-bottom:16px}
+.phead p{font-size:20px;max-width:48ch;margin:0}
+</style>
+<section class="phead">
+  <div class="wrap">
+    <h1>Hablemos</h1>
+    <p>¿Tenés dudas sobre el festival, accesibilidad o venís en grupo? Escribinos. Para comprar entradas, entrá a la <a href="entradas.html" style="font-weight:800">tienda de entradas</a>.</p>
+  </div>
+</section>
+
+<style>
+.layout{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:28px;margin-top:-72px;position:relative;z-index:2;align-items:start}
+.formcard{background:var(--card);border:3px solid var(--night);border-radius:28px;padding:32px;box-shadow:12px 12px 0 var(--pink)}
+fieldset{border:0;margin:0 0 28px;padding:0}
+legend{font:900 24px var(--display);margin-bottom:14px;padding:0}
+.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.full{grid-column:1/-1}
+label{font-weight:700;display:block;margin-bottom:6px}
+input[type=text],input[type=email],input[list],textarea{width:100%;font:16px 'Figtree',sans-serif;color:var(--ink);background:var(--bg);border:2px solid var(--line);border-radius:14px;padding:12px 14px;min-height:50px}
+input:focus,textarea:focus{border-color:var(--violet);outline:none;box-shadow:0 0 0 3px rgba(90,31,184,.25)}
+textarea{min-height:130px;resize:vertical}
+.choices{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.choice{position:relative}
+.choice input{position:absolute;opacity:0}
+.choice span{display:flex;flex-direction:column;gap:2px;min-height:64px;justify-content:center;padding:12px 16px;border:2px solid var(--line);border-radius:16px;cursor:pointer;font-weight:700}
+.choice small{font-weight:600;color:var(--soft)}
+.choice input:checked+span{border-color:var(--night);background:var(--yellow);color:var(--night)}
+.choice input:checked+span small{color:var(--night)}
+.choice input:focus-visible+span{outline:3px solid var(--violet);outline-offset:2px}
+.send{display:flex;flex-wrap:wrap;gap:16px;align-items:center}
+.msg{margin:0;font-weight:700}
+.msg.ok{color:var(--green-ink)}
+.msg.err{color:var(--pink)}
+.side{display:grid;gap:18px}
+.box{border-radius:24px;padding:26px}
+.box h2{font-size:24px;margin-bottom:12px}
+.box p{margin:0 0 6px}
+.box ul{margin:0;padding-left:20px}
+.box.v{background:var(--violet);color:#fff}
+.box.o{background:var(--orange);color:var(--night)}
+.box.n{background:var(--night);color:#fff}
+.box a{font-weight:700}
+@media(max-width:900px){.layout{grid-template-columns:1fr}.fields{grid-template-columns:1fr}.formcard{padding:22px;box-shadow:8px 8px 0 var(--pink)}}
+</style>
+<section class="band" style="padding-top:0">
+  <div class="wrap layout">
+    <form class="formcard" id="form" action="https://formspree.io/f/xyznjadq" method="post">
+      <fieldset>
+        <legend>Tus datos</legend>
+        <div class="fields">
+          <div><label for="nombre">Nombre completo</label><input id="nombre" name="nombre" type="text" autocomplete="name" required></div>
+          <div><label for="correo">Correo electrónico</label><input id="correo" name="correo" type="email" autocomplete="email" required></div>
+          <div><label for="artista">Artista favorito</label><input id="artista" name="artista" list="artistas"></div>
+          <div><label for="genero">Género musical favorito</label><input id="genero" name="genero" list="generos"></div>
+        </div>
+        <datalist id="artistas"><option value="Banda Los Chinos"><option value="Benjamín Amadeo"><option value="Nahuel Pennisi"><option value="Luciano Pereyra"><option value="La Delio Valdez"><option value="Luck Ra"><option value="Miranda!"><option value="Nicki Nicole"><option value="El Plan de la Mariposa"><option value="Q' Lokura"><option value="Turf"><option value="La Vela Puerca"><option value="Milo J"><option value="Los Auténticos Decadentes"><option value="Roze"><option value="Kapanga"></datalist>
+        <datalist id="generos"><option value="Rock"><option value="Pop"><option value="Pop rock"><option value="Rock psicodélico"><option value="Rock alternativo"><option value="Cumbia"><option value="Folklore"><option value="Trap"><option value="Cuarteto"><option value="Electropop"></datalist>
+      </fieldset>
+
+      <fieldset>
+        <label for="comentarios" style="font:900 24px var(--display);margin-bottom:14px">Tu mensaje</label>
+        <textarea id="comentarios" name="comentarios" placeholder="Contanos lo que quieras: dudas, accesibilidad, grupo de amigos…"></textarea>
+      </fieldset>
+
+      <div class="send">
+        <button class="btn btn-p" type="submit" id="enviar">Enviar mensaje</button>
+        <p class="msg" id="msg" role="status"></p>
+      </div>
+    </form>
+
+    <aside class="side">
+      <div class="box v">
+        <h2>Dirección</h2>
+        <p>Av. Márquez 700, San Isidro (1642)<br>Buenos Aires, Argentina</p>
+      </div>
+      <div class="box o">
+        <h2>Horarios de boletería</h2>
+        <ul>
+          <li>Lunes a viernes: 10 a 18 h</li>
+          <li>Sábados: 12 a 16 h</li>
+          <li>Domingos y feriados: cerrado</li>
+        </ul>
+      </div>
+      <div class="box n">
+        <h2>Consultas</h2>
+        <p>Teléfono: <a href="tel:+541140062800">+54 11 4006-2800</a></p>
+        <p>Correo: <a href="mailto:info@festivalmelodias.ar">info@festivalmelodias.ar</a></p>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<footer class="foot">
+  <div class="wrap">
+    <div><img src="img/logo.png" alt="Festival Melodías al Aire"></div>
+    <div>
+      <h3>Festival</h3>
+      <ul><li><a href="index.html">Inicio</a></li><li><a href="programacion.html">Line-up y horarios</a></li><li><a href="entradas.html">Entradas</a></li><li><a href="contactos.html">Contacto</a></li></ul>
+    </div>
+    <div>
+      <h3>Seguinos</h3>
+      <ul><li><a href="https://www.instagram.com/lu__alvarez/" target="_blank" rel="noopener">Instagram ↗</a></li><li><a href="https://hipodromosanisidro.com/programas/" target="_blank" rel="noopener">Hipódromo de San Isidro ↗</a></li></ul>
+    </div>
+    <p class="credit">Diseño y desarrollo: Marilú Alvarez. Proyecto universitario (2025) rediseñado con IA (2026). El festival es ficticio.</p>
+  </div>
+</footer>
+
+<script src="js/festival.js"></script>
+<script>
+{
+  // Envío del formulario sin salir de la página (Formspree)
+  const form = document.getElementById('form');
+  const msg = document.getElementById('msg');
+  const btn = document.getElementById('enviar');
+  form.addEventListener('submit', async e => {
+    e.preventDefault();
+    btn.disabled = true;
+    msg.className = 'msg';
+    msg.textContent = 'Enviando…';
+    try {
+      const res = await fetch(form.action, { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' } });
+      if (!res.ok) throw new Error(res.status);
+      msg.className = 'msg ok';
+      msg.textContent = '¡Listo! Recibimos tu mensaje y te respondemos por correo.';
+      form.reset();
+    } catch (err) {
+      msg.className = 'msg err';
+      msg.textContent = 'No se pudo enviar. Revisá tu conexión y probá de nuevo.';
+    } finally {
+      btn.disabled = false;
+    }
+  });
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+<style>@media(max-width:700px){.mp-back{bottom:86px!important}}</style><a href="../../index.html" class="mp-back" style="position:fixed;left:14px;bottom:14px;z-index:9999;display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border-radius:999px;background:#1b1530;color:#fff;font:600 13px/1 system-ui,-apple-system,Segoe UI,sans-serif;text-decoration:none;box-shadow:0 6px 18px rgba(0,0,0,.3);cursor:pointer">&larr; Portfolio de Marilú</a>
+</body>
+</html>

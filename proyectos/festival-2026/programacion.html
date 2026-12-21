@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Line-up y horarios · Melodías al Aire</title>
+<meta name="description" content="Line-up, horarios y escenarios del Festival Melodías al Aire.">
+<link rel="icon" href="img/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@700;800;900&family=Figtree:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/festival.css">
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="index.html"><img src="img/logo.png" alt="" width="52" height="52">Melodías al Aire</a>
+    <button class="menu-btn" aria-label="Abrir menú" aria-expanded="false" aria-controls="nav">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+    <nav class="nav" id="nav" aria-label="Principal">
+      <a href="index.html">Inicio</a>
+      <a href="programacion.html" aria-current="page">Line-up</a>
+      <a href="contactos.html">Contacto</a>
+      <a class="btn btn-y" href="entradas.html">Entradas <span class="cart-count" hidden></span></a>
+    </nav>
+  </div>
+</header>
+
+<style>
+.phead{background:var(--orange);color:var(--night);padding:64px 0 56px;position:relative;overflow:hidden}
+.phead::after{content:"";position:absolute;width:380px;height:380px;border-radius:50%;background:var(--yellow);right:-120px;top:-140px}
+.phead .wrap{position:relative;z-index:1}
+.phead h1{font-size:clamp(52px,9vw,110px);font-weight:900;line-height:.92;margin-bottom:16px}
+.phead p{font-size:20px;max-width:46ch;margin:0}
+.filters{display:flex;flex-wrap:wrap;gap:10px;margin-top:30px}
+.filters button{min-height:46px;padding:0 20px;border-radius:999px;border:2.5px solid var(--night);background:transparent;color:var(--night);font:800 16px var(--display);cursor:pointer}
+.filters button[aria-pressed=true]{background:var(--night);color:var(--yellow)}
+</style>
+<section class="phead">
+  <div class="wrap">
+    <h1>Line-up 2025</h1>
+    <p>16 artistas, 2 escenarios y 2 días. Tocá el corazón de los artistas que querés ver y armamos tu grilla personal.</p>
+    <div class="filters" role="group" aria-label="Filtrar artistas">
+      <button type="button" data-f="todos" aria-pressed="true">Todos</button>
+      <button type="button" data-f="vie" aria-pressed="false">Viernes 3</button>
+      <button type="button" data-f="sab" aria-pressed="false">Sábado 4</button>
+      <button type="button" data-f="Principal" aria-pressed="false">Escenario Principal</button>
+      <button type="button" data-f="Alternativo" aria-pressed="false">Escenario Alternativo</button>
+      <button type="button" data-f="favs" aria-pressed="false">♥ Mis favoritos</button>
+    </div>
+  </div>
+</section>
+
+<style>
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:20px}
+.card{background:var(--card);border:2px solid var(--line);border-radius:24px;overflow:hidden;display:flex;flex-direction:column}
+.card img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.card .body{padding:16px 18px 20px;display:grid;gap:10px}
+.card h3{font-size:24px}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tag{font-size:14px;font-weight:700;padding:4px 10px;border-radius:999px;background:var(--bg);border:1.5px solid var(--line)}
+.tag.time{background:var(--night);color:var(--yellow);border-color:var(--night)}
+.tag.main{background:var(--pink);color:#fff;border-color:var(--pink)}
+.tag.alt{background:var(--green);color:var(--night);border-color:var(--green)}
+.count{margin:0 0 20px;color:var(--soft);font-weight:600}
+.pic{position:relative}
+.fav{position:absolute;top:12px;right:12px;width:52px;height:52px;border-radius:50%;border:3px solid var(--night);background:#fff;color:var(--night);display:grid;place-items:center;cursor:pointer;transition:transform .15s}
+.fav:hover{transform:scale(1.08)}
+.fav svg{width:24px;height:24px}
+.fav[aria-pressed=true]{background:var(--pink);color:#fff}
+.fav[aria-pressed=true] svg{fill:currentColor}
+.card.on{border-color:var(--pink);box-shadow:6px 6px 0 var(--pink)}
+</style>
+<section class="band" style="padding-top:56px">
+  <div class="wrap">
+    <p class="count" id="count" aria-live="polite">Mostrando 16 artistas</p>
+    <div class="cards" id="cards"></div>
+  </div>
+</section>
+
+<style>
+.sched{background:var(--night);color:#fff}
+.sched h2{margin-bottom:28px}
+.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.col h3{font-size:28px;margin-bottom:14px;color:var(--yellow)}
+.slot{display:grid;grid-template-columns:80px minmax(0,1fr);gap:14px;align-items:start;padding:14px 0;border-top:1px solid #3A2760}
+.slot time{font:900 22px var(--display);color:var(--yellow)}
+.slot .acts{display:grid;gap:6px}
+.act{display:flex;justify-content:space-between;gap:10px;align-items:center;font-weight:700;font-size:18px}
+.act small{font-size:13px;font-weight:800;padding:3px 10px;border-radius:999px;white-space:nowrap}
+.act small.main{background:var(--pink);color:#fff}
+.act small.alt{background:var(--green);color:var(--night)}
+@media(max-width:760px){.cols{grid-template-columns:1fr}}
+</style>
+<style>
+.mine{background:var(--pink);color:#fff}
+.mine .head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:16px;margin-bottom:28px}
+.mine .head p{margin:8px 0 0;font-size:19px}
+.mine .empty{background:rgba(255,255,255,.15);border-radius:24px;padding:28px;font-size:19px;margin:0}
+.mcols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.mday{background:#fff;color:var(--night);border-radius:24px;padding:24px}
+.mday h3{font-size:26px;margin-bottom:8px}
+.mday .none{color:#6B5A7E;margin:6px 0 0}
+.mslot{display:grid;grid-template-columns:72px minmax(0,1fr);gap:12px;padding:12px 0;border-top:2px dashed #EADFF2}
+.mslot time{font:900 20px var(--display);color:var(--violet)}
+.mslot .act{font-size:18px}
+.clash{background:#FFF3C4;border-radius:16px;padding:12px;border-top:0;margin:6px 0}
+.warn{grid-column:1/-1;display:flex;gap:8px;align-items:flex-start;font-weight:700;font-size:15px;color:#7A2E00;margin:2px 0 0}
+.warn svg{flex:none;width:20px;height:20px;margin-top:1px}
+.alerts{background:var(--yellow);color:var(--night);border-radius:18px;padding:14px 18px;font-weight:700;margin:0 0 20px}
+.clear{background:transparent;color:#fff;border:2.5px solid #fff}
+.floater{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:40;background:var(--night);color:#fff;box-shadow:0 8px 24px rgba(0,0,0,.3)}
+.floater[hidden]{display:none}
+.floater b{background:var(--pink);border-radius:999px;padding:2px 10px}
+@media(max-width:760px){.mcols{grid-template-columns:1fr}}
+</style>
+<section class="band mine" id="mi-grilla">
+  <div class="wrap">
+    <div class="head">
+      <div>
+        <h2>Tu grilla</h2>
+        <p id="mine-sub">Elegí tus artistas y te armamos el recorrido de cada noche.</p>
+      </div>
+      <button type="button" class="btn clear" id="clear" hidden>Borrar mi grilla</button>
+    </div>
+    <div id="mine"></div>
+  </div>
+</section>
+
+<a class="btn floater" id="floater" href="#mi-grilla" hidden>Ver mi grilla <b id="fcount">0</b></a>
+
+<section class="band sched">
+  <div class="wrap">
+    <h2 class="reveal">Grilla horaria</h2>
+    <div class="cols" id="grid"></div>
+  </div>
+</section>
+
+<style>
+.info h2{margin-bottom:28px}
+.faq{display:grid;gap:14px;max-width:880px}
+.faq details{background:var(--card);border:2px solid var(--line);border-radius:20px;padding:0 22px}
+.faq summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:64px;font:800 20px var(--display)}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font-size:30px;color:var(--pink);transition:transform .2s}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq ul,.faq ol{margin:0 0 20px;padding-left:22px;display:grid;gap:6px}
+</style>
+<section class="band info" id="info">
+  <div class="wrap">
+    <h2 class="reveal">Antes de venir</h2>
+    <div class="faq">
+      <details class="reveal" open>
+        <summary>¿Qué incluye la entrada?</summary>
+        <ul>
+          <li>Acceso a todos los escenarios durante los dos días</li>
+          <li>Zona de food trucks y bebidas</li>
+          <li>Espacio de relax y áreas verdes</li>
+          <li>Kit de bienvenida: pulsera y mapa del predio</li>
+        </ul>
+      </details>
+      <details class="reveal">
+        <summary>Objetos permitidos</summary>
+        <ul>
+          <li>Gorras, sombreros y anteojos de sol</li>
+          <li>Protector solar y capa impermeable</li>
+          <li>Cámaras fotográficas no profesionales</li>
+          <li>Celulares y cargadores portátiles</li>
+          <li>Termo reutilizable de plástico, de hasta 600 cm³ y vacío</li>
+          <li>Riñoneras o mochilas de hasta 30 × 30 cm</li>
+          <li>Medicamentos y alimentos especiales con receta médica y DNI</li>
+        </ul>
+      </details>
+      <details class="reveal">
+        <summary>Recomendaciones</summary>
+        <ol>
+          <li>Llegá temprano para elegir tu mejor lugar</li>
+          <li>Respetá las indicaciones del staff y la señalización</li>
+          <li>Usá ropa cómoda y adecuada al clima</li>
+          <li>Hidratate seguido</li>
+          <li>No olvides tu documento y tu entrada</li>
+          <li>Cuidá tus pertenencias</li>
+        </ol>
+      </details>
+    </div>
+  </div>
+</section>
+
+<footer class="foot">
+  <div class="wrap">
+    <div><img src="img/logo.png" alt="Festival Melodías al Aire"></div>
+    <div>
+      <h3>Festival</h3>
+      <ul><li><a href="index.html">Inicio</a></li><li><a href="programacion.html">Line-up y horarios</a></li><li><a href="entradas.html">Entradas</a></li><li><a href="contactos.html">Contacto</a></li></ul>
+    </div>
+    <div>
+      <h3>Seguinos</h3>
+      <ul><li><a href="https://www.instagram.com/lu__alvarez/" target="_blank" rel="noopener">Instagram ↗</a></li><li><a href="https://hipodromosanisidro.com/programas/" target="_blank" rel="noopener">Hipódromo de San Isidro ↗</a></li></ul>
+    </div>
+    <p class="credit">Diseño y desarrollo: Marilú Alvarez. Proyecto universitario (2025) rediseñado con IA (2026). El festival es ficticio.</p>
+  </div>
+</footer>
+
+<script src="js/festival.js"></script>
+<script>
+{
+  // Datos del line-up: una sola lista alimenta las tarjetas y la grilla
+  const artists = [
+    { n: 'Benjamín Amadeo', img: 'benjamin-amadeo', g: 'Pop', p: 'Argentina', d: 'vie', h: '18:00', s: 'Alternativo' },
+    { n: 'Banda Los Chinos', img: 'banda-los-chinos', g: 'Pop rock', p: 'Argentina', d: 'vie', h: '19:30', s: 'Alternativo' },
+    { n: 'Luciano Pereyra', img: 'luciano-pereyra', g: 'Folklore pop', p: 'Argentina', d: 'vie', h: '19:30', s: 'Principal' },
+    { n: 'Luck Ra', img: 'luck-ra', g: 'Cuarteto', p: 'Argentina', d: 'vie', h: '21:00', s: 'Alternativo' },
+    { n: 'La Vela Puerca', img: 'la-vela-puerca', g: 'Rock', p: 'Uruguay', d: 'vie', h: '21:00', s: 'Principal' },
+    { n: 'Roze', img: 'roze', g: 'Cumbia', p: 'Argentina', d: 'vie', h: '22:30', s: 'Alternativo' },
+    { n: 'Kapanga', img: 'kapanga', g: 'Rock', p: 'Argentina', d: 'vie', h: '22:30', s: 'Principal' },
+    { n: 'Miranda!', img: 'miranda', g: 'Electropop', p: 'Argentina', d: 'vie', h: '00:30', s: 'Principal' },
+    { n: 'El Plan de la Mariposa', img: 'plan-de-la-mariposa', g: 'Rock psicodélico', p: 'Argentina', d: 'sab', h: '18:00', s: 'Alternativo' },
+    { n: "Q' Lokura", img: 'q-lokura', g: 'Cuarteto', p: 'Argentina', d: 'sab', h: '19:30', s: 'Alternativo' },
+    { n: 'Nahuel Pennisi', img: 'nahuel-pennisi', g: 'Folklore', p: 'Argentina', d: 'sab', h: '19:30', s: 'Principal' },
+    { n: 'Los Auténticos Decadentes', img: 'autenticos-decadentes', g: 'Rock', p: 'Argentina', d: 'sab', h: '21:00', s: 'Alternativo' },
+    { n: 'Milo J', img: 'milo-j', g: 'Trap', p: 'Argentina', d: 'sab', h: '21:00', s: 'Principal' },
+    { n: 'Nicki Nicole', img: 'nicki-nicole', g: 'Trap', p: 'Argentina', d: 'sab', h: '22:30', s: 'Alternativo' },
+    { n: 'Turf', img: 'turf', g: 'Rock alternativo', p: 'Argentina', d: 'sab', h: '22:30', s: 'Alternativo' },
+    { n: 'La Delio Valdez', img: 'delio-valdez', g: 'Cumbia', p: 'Argentina', d: 'sab', h: '00:30', s: 'Principal' }
+  ];
+  const dayName = { vie: 'Viernes 3', sab: 'Sábado 4' };
+  const stageCls = s => s === 'Principal' ? 'main' : 'alt';
+
+  artists.forEach((a, i) => { a.id = i; });
+  const order = h => (h.startsWith('00') ? 24 : 0) + parseFloat(h.replace(':', '.'));
+  const heart = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-9.3-9.4C1.4 7.6 3.6 4 7.2 4c2.1 0 3.6 1.1 4.8 2.8C13.2 5.1 14.7 4 16.8 4c3.6 0 5.8 3.6 4.5 7.1-1.8 4.8-9.3 9.4-9.3 9.4z"/></svg>';
+  const warnIcon = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 2 21h20L12 3z"/><path d="M12 10v5M12 18h.01"/></svg>';
+
+  // Favoritos guardados en este navegador (si no se puede guardar, igual funciona)
+  let favs = new Set();
+  try { favs = new Set(JSON.parse(localStorage.getItem('melodias-favs') || '[]')); } catch (e) {}
+  const save = () => { try { localStorage.setItem('melodias-favs', JSON.stringify([...favs])); } catch (e) {} };
+
+  const cards = document.getElementById('cards');
+  const count = document.getElementById('count');
+  let current = 'todos';
+  function render() {
+    const f = current;
+    const list = artists.filter(a => f === 'todos' || (f === 'favs' ? favs.has(a.id) : (a.d === f || a.s === f)));
+    cards.innerHTML = list.map(a => {
+      const on = favs.has(a.id);
+      return `
+      <article class="card${on ? ' on' : ''}">
+        <div class="pic">
+          <img src="img/${a.img}.webp" alt="${a.n}" loading="lazy">
+          <button type="button" class="fav" data-id="${a.id}" aria-pressed="${on}" aria-label="${on ? 'Quitar a' : 'Agregar a'} ${a.n} ${on ? 'de' : 'a'} mi grilla">${heart}</button>
+        </div>
+        <div class="body">
+          <h3>${a.n}</h3>
+          <div class="tags">
+            <span class="tag time">${dayName[a.d]} · ${a.h} h</span>
+            <span class="tag ${stageCls(a.s)}">Escenario ${a.s}</span>
+            <span class="tag">${a.g}</span>
+            <span class="tag">${a.p}</span>
+          </div>
+        </div>
+      </article>`;
+    }).join('') || '<p>Todavía no marcaste favoritos. Tocá el corazón de un artista para sumarlo.</p>';
+    count.textContent = f === 'favs' ? `Tus favoritos: ${list.length}` : `Mostrando ${list.length} artistas`;
+  }
+
+  // La grilla personal: ordena por horario y avisa cuando dos shows se pisan
+  const mine = document.getElementById('mine');
+  const sub = document.getElementById('mine-sub');
+  const clear = document.getElementById('clear');
+  const floater = document.getElementById('floater');
+  function renderMine() {
+    const chosen = artists.filter(a => favs.has(a.id));
+    floater.hidden = chosen.length === 0;
+    document.getElementById('fcount').textContent = chosen.length;
+    clear.hidden = chosen.length === 0;
+    if (!chosen.length) {
+      sub.textContent = 'Elegí tus artistas y te armamos el recorrido de cada noche.';
+      mine.innerHTML = '<p class="empty">Tocá el corazón ♥ en las tarjetas de arriba. Tu grilla aparece acá, ordenada por horario, y te avisamos si dos shows que elegiste se superponen.</p>';
+      return;
+    }
+    let clashes = 0;
+    const cols = ['vie', 'sab'].map(d => {
+      const acts = chosen.filter(a => a.d === d);
+      const hours = [...new Set(acts.map(a => a.h))].sort((x, y) => order(x) - order(y));
+      const slots = hours.map(h => {
+        const at = acts.filter(a => a.h === h);
+        const clash = at.length > 1;
+        if (clash) clashes++;
+        return `<div class="mslot${clash ? ' clash' : ''}"><time>${h}</time><div class="acts">${at.map(a =>
+          `<div class="act">${a.n}<small class="${stageCls(a.s)}">${a.s}</small></div>`).join('')}</div>${clash ?
+          `<p class="warn">${warnIcon}Se superponen: ${at.map(a => a.n).join(' y ')} tocan a la misma hora en distintos escenarios. Elegí uno o repartí el show.</p>` : ''}</div>`;
+      }).join('');
+      return `<div class="mday"><h3>${dayName[d]}</h3>${slots || '<p class="none">Nada elegido para este día.</p>'}</div>`;
+    }).join('');
+    sub.textContent = `Elegiste ${chosen.length} ${chosen.length === 1 ? 'artista' : 'artistas'}.`;
+    mine.innerHTML = (clashes ? `<p class="alerts" role="status">Atención: tenés ${clashes} ${clashes === 1 ? 'superposición' : 'superposiciones'} en tu grilla.</p>` : '') + `<div class="mcols">${cols}</div>`;
+  }
+
+  cards.addEventListener('click', e => {
+    const b = e.target.closest('.fav');
+    if (!b) return;
+    const id = Number(b.dataset.id);
+    favs.has(id) ? favs.delete(id) : favs.add(id);
+    save();
+    render();
+    renderMine();
+    const again = cards.querySelector(`.fav[data-id="${id}"]`);
+    if (again) again.focus();
+  });
+  clear.addEventListener('click', () => { favs.clear(); save(); render(); renderMine(); });
+
+  document.querySelectorAll('.filters button').forEach(b => {
+    b.addEventListener('click', () => {
+      document.querySelectorAll('.filters button').forEach(x => x.setAttribute('aria-pressed', x === b));
+      current = b.dataset.f;
+      render();
+    });
+  });
+  render();
+  renderMine();
+
+  // Grilla horaria por día (las 00:30 van al final de la noche)
+  document.getElementById('grid').innerHTML = ['vie', 'sab'].map(d => {
+    const acts = artists.filter(a => a.d === d);
+    const hours = [...new Set(acts.map(a => a.h))].sort((x, y) => order(x) - order(y));
+    return `<div class="col reveal seen"><h3>${dayName[d]}</h3>${hours.map(h => `
+      <div class="slot"><time>${h}</time><div class="acts">${acts.filter(a => a.h === h).map(a =>
+        `<div class="act">${a.n}<small class="${stageCls(a.s)}">${a.s}</small></div>`).join('')}</div></div>`).join('')}</div>`;
+  }).join('');
+}
+</script>
+<style>@media(max-width:700px){.mp-back{bottom:86px!important}}</style><a href="../../index.html" class="mp-back" style="position:fixed;left:14px;bottom:14px;z-index:9999;display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border-radius:999px;background:#1b1530;color:#fff;font:600 13px/1 system-ui,-apple-system,Segoe UI,sans-serif;text-decoration:none;box-shadow:0 6px 18px rgba(0,0,0,.3);cursor:pointer">&larr; Portfolio de Marilú</a>
+</body>
+</html>

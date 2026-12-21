@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Festival Melodías al Aire</title>
+<meta name="claude:search" content="Sitio web de un festival de música solidario, rediseñado con colores vivos de festival al aire libre. Muestra el line-up, fotos y videos de ediciones anteriores, la ubicación y la compra de entradas. Parecido a la web de un festival grande de verano.">
+<meta name="description" content="Festival Melodías al Aire: dos días de música y solidaridad en el Hipódromo de San Isidro.">
+<link rel="icon" href="img/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@700;800;900&family=Figtree:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/festival.css">
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="index.html"><img src="img/logo.png" alt="" width="52" height="52">Melodías al Aire</a>
+    <button class="menu-btn" aria-label="Abrir menú" aria-expanded="false" aria-controls="nav">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+    <nav class="nav" id="nav" aria-label="Principal">
+      <a href="index.html" aria-current="page">Inicio</a>
+      <a href="programacion.html">Line-up</a>
+      <a href="contactos.html">Contacto</a>
+      <a class="btn btn-y" href="entradas.html">Entradas <span class="cart-count" hidden></span></a>
+    </nav>
+  </div>
+</header>
+
+<style>
+.hero{background:var(--pink);color:#fff;position:relative;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:40px;align-items:center;padding-top:56px;padding-bottom:64px}
+.hero .sun{position:absolute;border-radius:50%;pointer-events:none}
+.hero .s1{width:520px;height:520px;background:var(--orange);right:-160px;top:-180px}
+.hero .s2{width:220px;height:220px;background:var(--yellow);left:-80px;bottom:-110px}
+.hero-txt{position:relative}
+.edition{display:inline-block;background:var(--night);color:var(--yellow);font:800 16px var(--display);padding:8px 16px;border-radius:999px}
+.hero h1{font-size:clamp(56px,9.5vw,124px);font-weight:900;line-height:.92;margin:20px 0 18px;letter-spacing:-.01em}
+.hero p{font-size:20px;max-width:30ch;margin:0 0 28px}
+.facts{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:30px;padding:0;list-style:none}
+.facts li{background:#fff;color:var(--night);font-weight:700;padding:9px 16px;border-radius:12px}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.hero-pic{position:relative;aspect-ratio:4/5;border-radius:220px 220px 32px 32px;overflow:hidden;border:6px solid var(--night);box-shadow:16px 16px 0 var(--night)}
+.hero-pic img{width:100%;height:100%;object-fit:cover}
+.hero-pic .badge{position:absolute;left:16px;bottom:16px;width:120px;height:120px;background:var(--night);border-radius:50%;padding:8px}
+@media(max-width:860px){
+  .hero .wrap{grid-template-columns:1fr;padding-top:36px}
+  .hero .s1{width:300px;height:300px;top:auto;bottom:220px;right:-150px}
+  .hero-pic{aspect-ratio:4/3;border-radius:160px 160px 28px 28px;box-shadow:10px 10px 0 var(--night);margin-right:10px}
+  .hero-pic .badge{width:88px;height:88px}
+}
+</style>
+<section class="hero">
+  <span class="sun s1" aria-hidden="true"></span>
+  <span class="sun s2" aria-hidden="true"></span>
+  <div class="wrap">
+    <div class="hero-txt">
+      <span class="edition">Edición 2025 · 4.° edición</span>
+      <h1>Melodías al Aire</h1>
+      <p>El festival que une música y solidaridad. Dos días, dos escenarios y 16 artistas para ayudar a quienes más lo necesitan.</p>
+      <ul class="facts">
+        <li>3 y 4 de noviembre</li>
+        <li>Hipódromo de San Isidro</li>
+        <li>Entradas desde el 1/10</li>
+      </ul>
+      <div class="cta">
+        <a class="btn btn-y" href="entradas.html">Quiero mi entrada</a>
+        <a class="btn btn-o" href="programacion.html">Ver line-up</a>
+      </div>
+    </div>
+    <div class="hero-pic">
+      <img src="img/festival-4.webp" alt="Público frente al escenario principal al atardecer" width="1400" height="933">
+      <img class="badge" src="img/logo.png" alt="Logo del Festival Melodías al Aire">
+    </div>
+  </div>
+</section>
+
+<div class="ticker" aria-label="Artistas confirmados">
+  <div>
+    <span>Benjamín Amadeo</span><span>Banda Los Chinos</span><span>Luciano Pereyra</span><span>Luck Ra</span><span>La Vela Puerca</span><span>Roze</span><span>Kapanga</span><span>Miranda!</span><span>El Plan de la Mariposa</span><span>Q' Lokura</span><span>Nahuel Pennisi</span><span>Los Auténticos Decadentes</span><span>Milo J</span><span>Nicki Nicole</span><span>Turf</span><span>La Delio Valdez</span>
+    <span aria-hidden="true">Benjamín Amadeo</span><span aria-hidden="true">Banda Los Chinos</span><span aria-hidden="true">Luciano Pereyra</span><span aria-hidden="true">Luck Ra</span><span aria-hidden="true">La Vela Puerca</span><span aria-hidden="true">Roze</span><span aria-hidden="true">Kapanga</span><span aria-hidden="true">Miranda!</span><span aria-hidden="true">El Plan de la Mariposa</span><span aria-hidden="true">Q' Lokura</span><span aria-hidden="true">Nahuel Pennisi</span><span aria-hidden="true">Los Auténticos Decadentes</span><span aria-hidden="true">Milo J</span><span aria-hidden="true">Nicki Nicole</span><span aria-hidden="true">Turf</span><span aria-hidden="true">La Delio Valdez</span>
+  </div>
+</div>
+
+<style>
+.cause .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:56px;align-items:center}
+.cause h2{margin:0 0 20px}
+.cause p{margin:0 0 16px}
+.cause strong{background:var(--yellow);color:var(--night);padding:0 6px;border-radius:4px}
+.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.stat{border-radius:24px;padding:24px;color:#fff}
+.stat b{display:block;font:900 clamp(32px,3.6vw,46px)/1 var(--display);margin-bottom:6px;white-space:nowrap}
+.stat:nth-child(1){background:var(--violet)}
+.stat:nth-child(2){background:var(--green);color:var(--night)}
+.stat:nth-child(3){background:var(--orange);color:var(--night)}
+.stat:nth-child(4){background:var(--night);color:var(--yellow)}
+@media(max-width:860px){.cause .wrap{grid-template-columns:1fr;gap:32px}}
+@media(max-width:480px){.stats{grid-template-columns:1fr}}
+</style>
+<section class="band cause">
+  <div class="wrap">
+    <div class="reveal">
+      <h2>Donde la música vibra, la solidaridad también</h2>
+      <p class="lead">Melodías al Aire nació con un propósito claro: demostrar que la música no solo une corazones, también puede transformar realidades.</p>
+      <p>Desde su primera edición en 2022 reúne a artistas de distintos géneros en un ambiente festivo y solidario. Cada año, lo recaudado se destina a proyectos comunitarios. En 2025 los fondos van a <strong>comedores y programas de asistencia</strong> para personas en situación de vulnerabilidad.</p>
+    </div>
+    <div class="stats reveal">
+      <div class="stat"><b>2022</b>Primera edición</div>
+      <div class="stat"><b>16</b>Artistas en 2 escenarios</div>
+      <div class="stat"><b>148 ha</b>De parque al aire libre</div>
+      <div class="stat"><b>+100.000</b>Personas de capacidad</div>
+    </div>
+  </div>
+</section>
+
+<style>
+.lineup{background:var(--night);color:#fff}
+.head{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:20px;margin-bottom:36px}
+.head p{margin:10px 0 0;color:#D9CCE8;font-size:19px}
+.days{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.day{border-radius:28px;padding:30px}
+.day.fri{background:var(--orange);color:var(--night)}
+.day.sat{background:var(--green);color:var(--night)}
+.day h3{font-size:30px;margin-bottom:14px}
+.day ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:4px 14px}
+.day li{font:800 clamp(20px,2.4vw,26px)/1.25 var(--display)}
+.day li:first-child{font-size:clamp(26px,3.4vw,38px);width:100%}
+@media(max-width:760px){.days{grid-template-columns:1fr}}
+</style>
+<section class="band lineup" id="lineup">
+  <div class="wrap">
+    <div class="head reveal">
+      <div>
+        <h2>Line-up 2025</h2>
+        <p>Rock, pop, cumbia, folklore, trap y cuarteto en dos escenarios.</p>
+      </div>
+      <a class="btn btn-y" href="programacion.html">Horarios y escenarios</a>
+    </div>
+    <div class="days">
+      <div class="day fri reveal">
+        <h3>Viernes 3</h3>
+        <ul><li>La Vela Puerca</li><li>Luciano Pereyra</li><li>Miranda!</li><li>Kapanga</li><li>Luck Ra</li><li>Roze</li><li>Banda Los Chinos</li><li>Benjamín Amadeo</li></ul>
+      </div>
+      <div class="day sat reveal">
+        <h3>Sábado 4</h3>
+        <ul><li>Los Auténticos Decadentes</li><li>Milo J</li><li>Nicki Nicole</li><li>La Delio Valdez</li><li>Turf</li><li>Nahuel Pennisi</li><li>Q' Lokura</li><li>El Plan de la Mariposa</li></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+.past h2{margin-bottom:10px}
+.grid4{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:18px;margin-top:32px}
+.artist{display:block;text-decoration:none;background:var(--card);border-radius:24px;overflow:hidden;border:2px solid var(--line);transition:transform .25s}
+.artist:hover{transform:translateY(-4px) rotate(-.6deg)}
+.artist img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.artist div{padding:16px 18px 18px;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.artist span{font-size:15px;font-weight:700;color:var(--pink);white-space:nowrap}
+</style>
+<section class="band past">
+  <div class="wrap">
+    <div class="reveal">
+      <h2>Pasaron por nuestro escenario</h2>
+      <p class="lead">Algunos de los artistas que ya formaron parte del festival. Tocá una tarjeta para ver su video.</p>
+    </div>
+    <div class="grid4">
+      <a class="artist reveal" href="https://www.youtube.com/watch?v=--kCD9UyhuE" target="_blank" rel="noopener"><img src="img/airbag.webp" alt="Airbag en vivo" loading="lazy"><div><h3>Airbag</h3><span>Ver video ↗</span></div></a>
+      <a class="artist reveal" href="https://www.youtube.com/watch?v=_ekAZ5-KW0c" target="_blank" rel="noopener"><img src="img/maria-becerra.webp" alt="María Becerra" loading="lazy"><div><h3>María Becerra</h3><span>Ver video ↗</span></div></a>
+      <a class="artist reveal" href="https://www.youtube.com/watch?v=yGUsicLN_Dg" target="_blank" rel="noopener"><img src="img/los-caligaris.webp" alt="Los Caligaris" loading="lazy"><div><h3>Los Caligaris</h3><span>Ver video ↗</span></div></a>
+      <a class="artist reveal" href="https://www.youtube.com/watch?v=d7oSuJPUEbE" target="_blank" rel="noopener"><img src="img/angela-leiva.webp" alt="Ángela Leiva" loading="lazy"><div><h3>Ángela Leiva</h3><span>Ver video ↗</span></div></a>
+    </div>
+  </div>
+</section>
+
+<style>
+.live{background:var(--violet);color:#fff}
+.live .grid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:24px;margin-top:32px}
+.live video{width:100%;border-radius:24px;background:#000;aspect-ratio:16/9;object-fit:cover}
+.panel{background:rgba(255,255,255,.1);border-radius:24px;padding:26px;display:flex;flex-direction:column;gap:14px}
+.panel h3{color:var(--yellow)}
+.panel audio{width:100%}
+.gallery{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;margin-top:24px;padding-bottom:10px}
+.gallery img{flex:0 0 min(78%,420px);aspect-ratio:3/2;object-fit:cover;border-radius:20px;scroll-snap-align:start}
+.gal-nav{display:flex;gap:10px;margin-top:8px}
+.gal-nav button{width:48px;height:48px;border-radius:50%;border:0;background:var(--yellow);color:var(--night);font:900 20px var(--display);cursor:pointer}
+@media(max-width:860px){.live .grid{grid-template-columns:1fr}}
+</style>
+<section class="band live" id="multimedia">
+  <div class="wrap">
+    <div class="reveal">
+      <h2>Viví el último festival</h2>
+      <p class="lead" style="color:#E9DDF7">Lo que pasó en la edición 2024, en video, audio y fotos.</p>
+    </div>
+    <div class="grid">
+      <video class="reveal" controls preload="metadata" poster="img/festival-1.webp">
+        <source src="media/video-festival.mp4" type="video/mp4">
+        Tu navegador no puede reproducir este video.
+      </video>
+      <div class="panel reveal">
+        <h3>Entrevista a Luciano Pereyra</h3>
+        <p style="margin:0">En su primera presentación en el festival. Dos años después, vuelve a decir presente.</p>
+        <audio controls preload="none" src="media/entrevista-luciano-pereyra.mp3"></audio>
+        <h3 style="margin-top:10px">Mapa y line-up para llevar</h3>
+        <div class="cta">
+          <a class="btn btn-y" href="img/plano.jpg" target="_blank" rel="noopener">Plano del predio</a>
+          <a class="btn btn-o" href="img/flyer.jpg" target="_blank" rel="noopener">Flyer</a>
+        </div>
+      </div>
+    </div>
+    <div class="gallery" id="gallery" tabindex="0" aria-label="Fotos del último festival">
+      <img src="img/festival-4.webp" alt="Escenario principal al atardecer con el público" loading="lazy">
+      <img src="img/festival-1.webp" alt="Multitud frente al escenario iluminado" loading="lazy">
+      <img src="img/festival-3.webp" alt="Artista en el escenario y globos sobre el público" loading="lazy">
+      <img src="img/festival-2.webp" alt="Público descansando en el césped frente al escenario" loading="lazy">
+    </div>
+    <div class="gal-nav">
+      <button type="button" data-dir="-1" aria-label="Foto anterior">←</button>
+      <button type="button" data-dir="1" aria-label="Foto siguiente">→</button>
+    </div>
+  </div>
+</section>
+
+<style>
+.where .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:center}
+.where h2{margin-bottom:18px}
+.where ul{padding:0;margin:24px 0;list-style:none;display:grid;gap:12px}
+.where li{display:flex;gap:12px;align-items:flex-start}
+.where li svg{flex:none;width:26px;height:26px;color:var(--pink);margin-top:2px}
+.map{border-radius:28px;overflow:hidden;border:6px solid var(--night);box-shadow:14px 14px 0 var(--green)}
+.map img{width:100%;aspect-ratio:1;object-fit:cover}
+@media(max-width:860px){.where .wrap{grid-template-columns:1fr}}
+</style>
+<section class="band where" id="ubicacion">
+  <div class="wrap">
+    <div class="reveal">
+      <h2>¿Dónde nos encontramos?</h2>
+      <p class="lead">En el Hipódromo de San Isidro: 148 hectáreas de parque al aire libre, accesos cómodos y espacio para que disfrutes sin límites.</p>
+      <ul>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>Av. Márquez 700, San Isidro (1642), Buenos Aires</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>Viernes 3 y sábado 4 de noviembre, desde las 18 h</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9a3 3 0 0 0 0 6v3a1 1 0 0 0 1 1h16a1 1 0 0 0 1-1v-3a3 3 0 0 0 0-6V6a1 1 0 0 0-1-1H4a1 1 0 0 0-1 1z"/><path d="M13 5v14" stroke-dasharray="2 2"/></svg>Boletería a partir del 1 de octubre</li>
+      </ul>
+      <div class="cta">
+        <a class="btn btn-p" href="https://www.google.com/maps/search/?api=1&amp;query=Hip%C3%B3dromo+de+San+Isidro" target="_blank" rel="noopener">Abrir en Google Maps ↗</a>
+        <a class="btn btn-o" href="programacion.html#info">Qué llevar</a>
+      </div>
+    </div>
+    <div class="map reveal">
+      <img src="img/plano.jpg" alt="Plano ilustrado del predio del festival con escenarios, accesos y servicios" loading="lazy">
+    </div>
+  </div>
+</section>
+
+<style>
+.final{background:var(--yellow);color:var(--night);text-align:center}
+.final h2{font-size:clamp(40px,7vw,84px);margin-bottom:16px}
+.final p{font-size:20px;margin:0 auto 28px;max-width:46ch}
+</style>
+<section class="band final">
+  <div class="wrap reveal">
+    <h2>¿Nos vemos en noviembre?</h2>
+    <p>Reservá tu entrada, elegí tu día favorito y sumate a la causa.</p>
+    <a class="btn btn-p" href="entradas.html">Quiero mi entrada</a>
+  </div>
+</section>
+
+<footer class="foot">
+  <div class="wrap">
+    <div><img src="img/logo.png" alt="Festival Melodías al Aire"></div>
+    <div>
+      <h3>Festival</h3>
+      <ul><li><a href="index.html">Inicio</a></li><li><a href="programacion.html">Line-up y horarios</a></li><li><a href="entradas.html">Entradas</a></li><li><a href="contactos.html">Contacto</a></li></ul>
+    </div>
+    <div>
+      <h3>Seguinos</h3>
+      <ul><li><a href="https://www.instagram.com/lu__alvarez/" target="_blank" rel="noopener">Instagram ↗</a></li><li><a href="https://hipodromosanisidro.com/programas/" target="_blank" rel="noopener">Hipódromo de San Isidro ↗</a></li></ul>
+    </div>
+    <p class="credit">Diseño y desarrollo: Marilú Alvarez. Proyecto universitario (2025) rediseñado con IA (2026). El festival es ficticio.</p>
+  </div>
+</footer>
+
+<script src="js/festival.js"></script>
+<script>
+{
+  const g = document.getElementById('gallery');
+  document.querySelectorAll('.gal-nav button').forEach(b => {
+    b.addEventListener('click', () => g.scrollBy({ left: Number(b.dataset.dir) * g.clientWidth * 0.8, behavior: 'smooth' }));
+  });
+  g.addEventListener('keydown', e => {
+    if (e.key === 'ArrowRight') g.scrollBy({ left: g.clientWidth * 0.8, behavior: 'smooth' });
+    if (e.key === 'ArrowLeft') g.scrollBy({ left: -g.clientWidth * 0.8, behavior: 'smooth' });
+  });
+}
+</script>
+<style>@media(max-width:700px){.mp-back{bottom:86px!important}}</style><a href="../../index.html" class="mp-back" style="position:fixed;left:14px;bottom:14px;z-index:9999;display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border-radius:999px;background:#1b1530;color:#fff;font:600 13px/1 system-ui,-apple-system,Segoe UI,sans-serif;text-decoration:none;box-shadow:0 6px 18px rgba(0,0,0,.3);cursor:pointer">&larr; Portfolio de Marilú</a>
+</body>
+</html>

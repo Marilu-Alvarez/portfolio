@@ -1,0 +1,85 @@
+/* Festival Melodías al Aire — rediseño 2026
+   Paleta tomada del logo: rosa, naranja, amarillo, verde y violeta. */
+:root{
+  color-scheme:light dark;
+  --bg:light-dark(#FFF8EC,#170B2B);
+  --card:light-dark(#FFFFFF,#22123D);
+  --ink:light-dark(#1A0B2E,#FFF4E2);
+  --soft:light-dark(#4B3A5E,#D9CCE8);
+  --line:light-dark(#E9DCCB,#3A2760);
+  --pink:#FF2E7E;
+  --orange:#FF7A1A;
+  --yellow:#FFD23F;
+  --green:#21C26B;
+  --green-ink:light-dark(#0B7A3B,#5BE39A);
+  --violet:#5A1FB8;
+  --night:#1A0B2E;
+  --display:'Rubik',system-ui,sans-serif;
+}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 'Figtree',system-ui,sans-serif;overflow-x:clip}
+img{max-width:100%;display:block}
+a{color:inherit}
+h1,h2,h3{font-family:var(--display);line-height:1.05;margin:0}
+h2{font-size:clamp(32px,5vw,52px);font-weight:900}
+h3{font-size:22px;font-weight:800}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+.band{padding:88px 0}
+.lead{font-size:19px;color:var(--soft);max-width:62ch}
+:focus-visible{outline:3px solid var(--yellow);outline-offset:3px;border-radius:6px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+
+/* Botones */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:50px;padding:0 26px;border-radius:999px;border:0;font:800 17px var(--display);text-decoration:none;cursor:pointer;transition:transform .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn-y{background:var(--yellow);color:var(--night)}
+.btn-p{background:var(--pink);color:#fff}
+.btn-o{background:transparent;color:inherit;box-shadow:inset 0 0 0 2.5px currentColor}
+
+/* Encabezado */
+.top{position:sticky;top:0;z-index:50;background:var(--night);color:#fff}
+.top .wrap{display:flex;align-items:center;gap:16px;min-height:72px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font:900 20px var(--display);margin-right:auto}
+.brand img{width:52px;height:52px}
+.nav{display:flex;gap:6px;align-items:center}
+.nav a{padding:10px 14px;border-radius:999px;text-decoration:none;font-weight:700}
+.nav a:hover{background:rgba(255,255,255,.12)}
+.nav a[aria-current=page]{background:var(--pink)}
+.nav .btn{margin-left:8px;min-height:44px;padding:0 20px}
+.cart-count{background:var(--pink);color:#fff;border-radius:999px;padding:1px 9px;font-size:14px}
+.nav a[aria-current=page] .cart-count{background:var(--night);color:var(--yellow)}
+.menu-btn{display:none;background:none;border:2px solid rgba(255,255,255,.5);color:#fff;border-radius:12px;width:48px;height:44px;cursor:pointer}
+.menu-btn svg{width:24px;height:24px}
+@media(max-width:860px){
+  .menu-btn{display:grid;place-items:center}
+  .nav{display:none;position:absolute;top:72px;left:0;right:0;flex-direction:column;align-items:stretch;background:var(--night);padding:12px 20px 20px;border-bottom:4px solid var(--pink)}
+  .nav.open{display:flex}
+  .nav a{padding:14px 16px;font-size:18px}
+  .nav .btn{margin:8px 0 0}
+}
+
+/* Cinta de artistas */
+.ticker{background:var(--yellow);color:var(--night);overflow:hidden;border-block:3px solid var(--night)}
+.ticker div{display:flex;width:max-content;animation:tick 40s linear infinite}
+.ticker span{font:900 22px var(--display);padding:14px 22px;white-space:nowrap}
+.ticker span:nth-child(3n+2){color:var(--pink)}
+.ticker span:nth-child(3n){color:var(--violet)}
+@keyframes tick{to{transform:translateX(-50%)}}
+
+/* Pie */
+.foot{background:var(--night);color:#E9DDF7;padding:56px 0 32px}
+.foot .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:32px}
+.foot img{width:96px}
+.foot h3{color:var(--yellow);font-size:18px;margin-bottom:10px}
+.foot ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.foot a{text-decoration:none}
+.foot a:hover{color:var(--yellow)}
+.credit{grid-column:1/-1;border-top:1px solid #3A2760;padding-top:20px;font-size:14px;color:#BFAED6}
+
+/* Aparición suave al hacer scroll (solo si el navegador lo permite) */
+.js .reveal{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s ease}
+.js .reveal.seen{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.js .reveal{opacity:1;transform:none}}

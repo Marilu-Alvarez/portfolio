@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Entradas · Melodías al Aire</title>
+<meta name="description" content="Comprá tus entradas para el Festival Melodías al Aire: elegí día, tipo de entrada y extras.">
+<link rel="icon" href="img/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@700;800;900&family=Figtree:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/festival.css">
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="index.html"><img src="img/logo.png" alt="" width="52" height="52">Melodías al Aire</a>
+    <button class="menu-btn" aria-label="Abrir menú" aria-expanded="false" aria-controls="nav">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+    <nav class="nav" id="nav" aria-label="Principal">
+      <a href="index.html">Inicio</a>
+      <a href="programacion.html">Line-up</a>
+      <a href="contactos.html">Contacto</a>
+      <a class="btn btn-y" href="entradas.html" aria-current="page">Entradas <span class="cart-count" hidden></span></a>
+    </nav>
+  </div>
+</header>
+
+<style>
+.phead{background:var(--violet);color:#fff;padding:56px 0 52px;position:relative;overflow:hidden}
+.phead::after{content:"";position:absolute;width:360px;height:360px;border-radius:50%;background:var(--pink);right:-120px;top:-150px}
+.phead .wrap{position:relative;z-index:1}
+.phead h1{font-size:clamp(48px,8.5vw,104px);font-weight:900;line-height:.92;margin-bottom:14px}
+.phead p{font-size:20px;max-width:52ch;margin:0}
+.steps{display:flex;flex-wrap:wrap;gap:8px;margin:26px 0 0;padding:0;list-style:none}
+.steps li{padding:8px 16px;border-radius:999px;background:rgba(255,255,255,.14);font-weight:700}
+.steps li.now{background:var(--yellow);color:var(--night)}
+</style>
+<section class="phead">
+  <div class="wrap">
+    <h1>Entradas</h1>
+    <p>Elegí tu día, tu tipo de entrada y sumá extras. Una parte de cada compra va a comedores comunitarios.</p>
+    <ol class="steps" id="steps">
+      <li class="now">1. Elegí</li>
+      <li>2. Tus datos</li>
+      <li>3. Confirmación</li>
+    </ol>
+  </div>
+</section>
+
+<style>
+.shop{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:28px;align-items:start}
+.blk{margin-bottom:40px}
+.blk h2{font-size:clamp(28px,3.6vw,38px);margin-bottom:6px}
+.blk>p{margin:0 0 18px;color:var(--soft)}
+.days{display:flex;flex-wrap:wrap;gap:10px}
+.days button{min-height:52px;padding:0 22px;border-radius:999px;border:2.5px solid var(--ink);background:transparent;color:var(--ink);font:800 17px var(--display);cursor:pointer}
+.days button[aria-pressed=true]{background:var(--night);color:var(--yellow);border-color:var(--night)}
+.items{display:grid;gap:14px}
+.item{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;align-items:center;background:var(--card);border:2px solid var(--line);border-radius:22px;padding:20px 22px}
+.item h3{font-size:22px;margin-bottom:4px}
+.item p{margin:0;color:var(--soft);font-size:15px}
+.item .price{font:900 24px var(--display);margin-top:8px}
+.item .price small{font:600 14px 'Figtree',sans-serif;color:var(--soft)}
+.item .tag{display:inline-block;font-size:13px;font-weight:800;padding:3px 10px;border-radius:999px;background:var(--yellow);color:var(--night);margin-left:6px;vertical-align:3px}
+.item.soldout{opacity:.55}
+.add{min-height:48px;padding:0 20px;border-radius:999px;border:0;background:var(--pink);color:#fff;font:800 16px var(--display);cursor:pointer;white-space:nowrap}
+.add:disabled{background:#9C8FAE;cursor:not-allowed}
+.add.done{background:var(--green);color:var(--night)}
+.note{font-size:14px;color:var(--soft);margin:0}
+
+.cart{position:sticky;top:92px;background:var(--card);border:3px solid var(--night);border-radius:26px;padding:24px;box-shadow:10px 10px 0 var(--pink)}
+.cart h2{font-size:28px;display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+.cart h2 span{font:800 15px 'Figtree',sans-serif;background:var(--pink);color:#fff;border-radius:999px;padding:3px 12px}
+.empty{color:var(--soft);margin:0 0 8px}
+.line{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 10px;padding:12px 0;border-bottom:2px dashed var(--line)}
+.line b{font-size:16px}
+.line .sub{grid-column:1;color:var(--soft);font-size:14px}
+.line .amt{font-weight:800;text-align:right}
+.qty{display:flex;align-items:center;gap:6px;grid-column:1/-1}
+.qty button{width:44px;height:44px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font:900 20px var(--display);cursor:pointer}
+.qty output{min-width:30px;text-align:center;font-weight:800}
+.qty .rm{width:auto;padding:0 12px;font:700 14px 'Figtree',sans-serif;margin-left:auto;color:var(--pink);border-color:transparent;background:transparent}
+.donate{margin:16px 0 4px}
+.donate p{margin:0 0 8px;font-weight:700}
+.donate div{display:flex;flex-wrap:wrap;gap:8px}
+.donate button{min-height:44px;padding:0 14px;border-radius:999px;border:2px solid var(--line);background:transparent;color:var(--ink);font-weight:800;cursor:pointer}
+.donate button[aria-pressed=true]{background:var(--green);border-color:var(--green);color:var(--night)}
+.code{display:flex;gap:8px;margin:16px 0 4px}
+.code input{flex:1;min-height:46px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink);padding:0 12px;font:16px 'Figtree',sans-serif;text-transform:uppercase}
+.code button{min-height:46px;padding:0 16px;border-radius:12px;border:0;background:var(--night);color:#fff;font-weight:800;cursor:pointer}
+.codemsg{font-size:14px;margin:4px 0 0;font-weight:700}
+.codemsg.ok{color:var(--green-ink)}.codemsg.err{color:var(--pink)}
+.totals{margin:16px 0;display:grid;gap:6px}
+.totals div{display:flex;justify-content:space-between}
+.totals .grand{font:900 26px var(--display);border-top:3px solid var(--night);padding-top:10px;margin-top:6px}
+.totals .off{color:var(--green-ink);font-weight:700}
+.cart .btn{width:100%}
+.cartbar{display:none}
+@media(max-width:960px){.shop{grid-template-columns:1fr}.cart{position:static}.cartbar{display:flex;position:fixed;left:12px;right:12px;bottom:12px;z-index:40;justify-content:space-between;background:var(--night);color:#fff;box-shadow:0 8px 24px rgba(0,0,0,.3)}.cartbar[hidden]{display:none}}
+@media(max-width:560px){.item{grid-template-columns:1fr}.add{width:100%}}
+</style>
+<section class="band" id="view-shop" style="padding-top:56px">
+  <div class="wrap shop">
+    <div>
+      <div class="blk">
+        <h2>1. ¿Qué día venís?</h2>
+        <p>El abono te da acceso a los dos días con descuento.</p>
+        <div class="days" id="days"></div>
+      </div>
+      <div class="blk">
+        <h2>2. Tipo de entrada</h2>
+        <p>Máximo 6 entradas por compra.</p>
+        <div class="items" id="tickets"></div>
+      </div>
+      <div class="blk">
+        <h2>3. Sumá extras</h2>
+        <p>Se retiran en el predio con el código de tu compra.</p>
+        <div class="items" id="extras"></div>
+      </div>
+      <p class="note">Precios de ejemplo en pesos argentinos. Es una tienda de práctica: no se realizan cobros.</p>
+    </div>
+
+    <aside class="cart" id="cart" aria-labelledby="cart-title">
+      <h2 id="cart-title">Tu carrito <span id="cart-n">0</span></h2>
+      <div id="lines"></div>
+      <div class="donate">
+        <p>Sumá un aporte para los comedores</p>
+        <div id="donate"></div>
+      </div>
+      <form class="code" id="code-form">
+        <label for="code" class="sr" style="position:absolute;left:-9999px">Código de descuento</label>
+        <input id="code" placeholder="Código de descuento" autocomplete="off">
+        <button type="submit">Aplicar</button>
+      </form>
+      <p class="codemsg" id="codemsg" role="status">Probá con SOLIDARIO para un 10% de descuento.</p>
+      <div class="totals" id="totals"></div>
+      <button class="btn btn-p" type="button" id="to-checkout" disabled>Continuar con la compra</button>
+    </aside>
+    <a class="btn cartbar" id="cartbar" href="#cart" hidden><span>Ver carrito (<span id="bar-n">0</span>)</span><span id="bar-total"></span></a>
+  </div>
+</section>
+
+<style>
+.co{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:28px;align-items:start}
+.card2{background:var(--card);border:3px solid var(--night);border-radius:26px;padding:28px}
+.card2 h2{font-size:30px;margin-bottom:18px}
+.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-bottom:22px}
+.full{grid-column:1/-1}
+.card2 label{font-weight:700;display:block;margin-bottom:6px}
+.card2 input[type=text],.card2 input[type=email],.card2 input[type=tel]{width:100%;min-height:50px;border-radius:14px;border:2px solid var(--line);background:var(--bg);color:var(--ink);padding:0 14px;font:16px 'Figtree',sans-serif}
+.card2 input:focus{border-color:var(--violet);outline:none;box-shadow:0 0 0 3px rgba(90,31,184,.25)}
+.pay{display:grid;gap:10px;margin-bottom:22px}
+.pay label{display:flex;gap:12px;align-items:center;border:2px solid var(--line);border-radius:16px;padding:14px 16px;cursor:pointer;margin:0}
+.pay input{width:20px;height:20px;accent-color:var(--pink)}
+.pay small{display:block;font-weight:600;color:var(--soft)}
+.pay label:has(input:checked){border-color:var(--night);background:var(--yellow);color:var(--night)}
+.pay label:has(input:checked) small{color:var(--night)}
+.terms{display:flex;gap:10px;align-items:flex-start;font-weight:600;margin-bottom:20px}
+.terms input{width:20px;height:20px;margin-top:3px;accent-color:var(--pink)}
+.err{color:var(--pink);font-weight:700;margin:0 0 12px}
+.row{display:flex;flex-wrap:wrap;gap:12px}
+.mini .line{grid-template-columns:minmax(0,1fr) auto}
+@media(max-width:900px){.co{grid-template-columns:1fr}.fields{grid-template-columns:1fr}}
+</style>
+<section class="band" id="view-checkout" hidden style="padding-top:56px">
+  <div class="wrap co">
+    <form class="card2" id="checkout" novalidate>
+      <h2>Tus datos</h2>
+      <div class="fields">
+        <div><label for="nombre">Nombre y apellido</label><input id="nombre" name="nombre" type="text" autocomplete="name" required></div>
+        <div><label for="email">Correo electrónico</label><input id="email" name="email" type="email" autocomplete="email" required></div>
+        <div class="full"><label for="tel">Teléfono (opcional)</label><input id="tel" name="tel" type="tel" autocomplete="tel" inputmode="tel"></div>
+      </div>
+      <h2>Medio de pago</h2>
+      <div class="pay">
+        <label><input type="radio" name="pago" id="p1" value="Tarjeta de crédito o débito" checked><span>Tarjeta de crédito o débito<small>Hasta 3 cuotas sin interés</small></span></label>
+        <label><input type="radio" name="pago" id="p2" value="Mercado Pago"><span>Mercado Pago<small>Pagás desde la app</small></span></label>
+        <label><input type="radio" name="pago" id="p3" value="Transferencia bancaria"><span>Transferencia bancaria<small>Te enviamos los datos por correo</small></span></label>
+      </div>
+      <label class="terms"><input type="checkbox" id="acepto" required>Acepto las condiciones de compra: entradas personales, sin cambios ni devoluciones salvo suspensión del evento.</label>
+      <p class="err" id="co-err" role="alert"></p>
+      <div class="row">
+        <button class="btn btn-p" type="submit">Confirmar compra</button>
+        <button class="btn btn-o" type="button" id="back">Volver al carrito</button>
+      </div>
+    </form>
+    <aside class="card2 mini">
+      <h2>Resumen</h2>
+      <div id="summary"></div>
+    </aside>
+  </div>
+</section>
+
+<style>
+.done-box{max-width:760px;margin:0 auto;text-align:center}
+.done-box .ok{width:96px;height:96px;border-radius:50%;background:var(--green);color:var(--night);display:grid;place-items:center;margin:0 auto 20px}
+.done-box .ok svg{width:52px;height:52px}
+.done-box h2{margin-bottom:12px}
+.ticket{margin:28px 0;text-align:left;background:var(--card);border:3px solid var(--night);border-radius:26px;padding:26px;box-shadow:10px 10px 0 var(--yellow)}
+.ticket .num{font:900 28px var(--display);color:var(--pink)}
+</style>
+<section class="band" id="view-done" hidden style="padding-top:56px">
+  <div class="wrap done-box">
+    <div class="ok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+    <h2 tabindex="-1" id="done-title">¡Compra confirmada!</h2>
+    <p class="lead" style="margin:0 auto" id="done-msg"></p>
+    <div class="ticket" id="ticket"></div>
+    <p class="note">Compra simulada: es un proyecto de práctica y no se realizó ningún cobro.</p>
+    <p style="margin-top:24px"><a class="btn btn-y" href="programacion.html">Armá tu grilla del festival</a></p>
+  </div>
+</section>
+
+<footer class="foot">
+  <div class="wrap">
+    <div><img src="img/logo.png" alt="Festival Melodías al Aire"></div>
+    <div>
+      <h3>Festival</h3>
+      <ul><li><a href="index.html">Inicio</a></li><li><a href="programacion.html">Line-up y horarios</a></li><li><a href="entradas.html">Entradas</a></li><li><a href="contactos.html">Contacto</a></li></ul>
+    </div>
+    <div>
+      <h3>Seguinos</h3>
+      <ul><li><a href="https://www.instagram.com/lu__alvarez/" target="_blank" rel="noopener">Instagram ↗</a></li><li><a href="https://hipodromosanisidro.com/programas/" target="_blank" rel="noopener">Hipódromo de San Isidro ↗</a></li></ul>
+    </div>
+    <p class="credit">Diseño y desarrollo: Marilú Alvarez. Proyecto universitario (2025) rediseñado con IA (2026). El festival es ficticio.</p>
+  </div>
+</footer>
+
+<script src="js/festival.js"></script>
+<script>
+{
+  // ---------- Catálogo (precios de ejemplo) ----------
+  const DAYS = [
+    { id: 'vie', name: 'Viernes 3' },
+    { id: 'sab', name: 'Sábado 4' },
+    { id: 'abono', name: 'Abono 2 días' }
+  ];
+  const TICKETS = [
+    { id: 'general', name: 'General', desc: 'Acceso a todo el predio y a los dos escenarios.', price: { vie: 45000, sab: 45000, abono: 80000 }, stock: { vie: 40, sab: 40, abono: 40 } },
+    { id: 'campo', name: 'Campo delantero', desc: 'Sector frente a los escenarios, con ingreso preferencial.', price: { vie: 65000, sab: 65000, abono: 115000 }, stock: { vie: 12, sab: 4, abono: 10 }, tag: 'Pocas' },
+    { id: 'vip', name: 'VIP', desc: 'Zona exclusiva con barra, baños propios y vista elevada.', price: { vie: 120000, sab: 120000, abono: 210000 }, stock: { vie: 0, sab: 6, abono: 3 } }
+  ];
+  const EXTRAS = [
+    { id: 'camping', name: 'Camping', desc: 'Lugar para carpa con duchas y seguridad, por noche.', price: 25000 },
+    { id: 'remera', name: 'Remera oficial', desc: 'Algodón, con el line-up en la espalda.', price: 18000 },
+    { id: 'vaso', name: 'Vaso reutilizable', desc: 'Para recargar agua gratis en los puntos de hidratación.', price: 6000 },
+    { id: 'estac', name: 'Estacionamiento', desc: 'Un vehículo, por día.', price: 12000 }
+  ];
+  const DONATIONS = [0, 2000, 5000, 10000];
+  const MAX_TICKETS = 6;
+  const SERVICE = 0.08;           // cargo por servicio
+  const CODES = { SOLIDARIO: 0.10 };
+
+  const $ = id => document.getElementById(id);
+  const money = n => new Intl.NumberFormat('es-AR', { style: 'currency', currency: 'ARS', maximumFractionDigits: 0 }).format(n);
+  const esc = t => String(t).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+  // ---------- Estado (se guarda en este navegador) ----------
+  let state = { day: 'vie', cart: [], donation: 0, code: '' };
+  try { state = { ...state, ...JSON.parse(localStorage.getItem('melodias-cart') || '{}') }; } catch (e) {}
+  const save = () => { try { localStorage.setItem('melodias-cart', JSON.stringify(state)); } catch (e) {} window.dispatchEvent(new Event('cart-change')); };
+
+  const ticketCount = () => state.cart.filter(l => l.kind === 'ticket').reduce((s, l) => s + l.qty, 0);
+  const lineInfo = l => {
+    if (l.kind === 'ticket') {
+      const t = TICKETS.find(x => x.id === l.id), d = DAYS.find(x => x.id === l.day);
+      return { name: `Entrada ${t.name}`, sub: d.name, unit: t.price[l.day], stock: t.stock[l.day] };
+    }
+    const x = EXTRAS.find(e => e.id === l.id);
+    return { name: x.name, sub: 'Extra', unit: x.price, stock: 20 };
+  };
+  function totals() {
+    const sub = state.cart.reduce((s, l) => s + lineInfo(l).unit * l.qty, 0);
+    const off = Math.round(sub * (CODES[state.code] || 0));
+    const fee = Math.round((sub - off) * SERVICE);
+    const total = sub - off + fee + (state.cart.length ? state.donation : 0);
+    return { sub, off, fee, total };
+  }
+
+  // ---------- Catálogo ----------
+  function renderDays() {
+    $('days').innerHTML = DAYS.map(d => `<button type="button" data-day="${d.id}" aria-pressed="${state.day === d.id}">${d.name}</button>`).join('');
+  }
+  function renderTickets() {
+    const full = ticketCount() >= MAX_TICKETS;
+    $('tickets').innerHTML = TICKETS.map(t => {
+      const stock = t.stock[state.day], out = stock === 0;
+      const inCart = state.cart.find(l => l.kind === 'ticket' && l.id === t.id && l.day === state.day);
+      const label = out ? 'Agotada' : full ? 'Máximo alcanzado' : inCart ? `En el carrito (${inCart.qty}) · sumar otra` : 'Agregar';
+      return `<div class="item${out ? ' soldout' : ''}">
+        <div><h3>${t.name}${t.tag && !out && stock <= 12 ? `<span class="tag">Quedan ${stock}</span>` : ''}</h3><p>${t.desc}</p>
+        <div class="price">${money(t.price[state.day])} <small>por persona</small></div></div>
+        <button type="button" class="add${inCart ? ' done' : ''}" data-ticket="${t.id}" ${out || full ? 'disabled' : ''}>${label}</button>
+      </div>`;
+    }).join('');
+  }
+  function renderExtras() {
+    $('extras').innerHTML = EXTRAS.map(x => {
+      const inCart = state.cart.find(l => l.kind === 'extra' && l.id === x.id);
+      return `<div class="item"><div><h3>${x.name}</h3><p>${x.desc}</p><div class="price">${money(x.price)}</div></div>
+        <button type="button" class="add${inCart ? ' done' : ''}" data-extra="${x.id}">${inCart ? `En el carrito (${inCart.qty}) · sumar` : 'Agregar'}</button></div>`;
+    }).join('');
+  }
+
+  // ---------- Carrito ----------
+  function renderCart() {
+    const n = state.cart.reduce((s, l) => s + l.qty, 0);
+    $('cart-n').textContent = n;
+    $('lines').innerHTML = state.cart.length ? state.cart.map((l, i) => {
+      const info = lineInfo(l);
+      const maxed = l.kind === 'ticket' ? (ticketCount() >= MAX_TICKETS || l.qty >= info.stock) : l.qty >= info.stock;
+      return `<div class="line"><b>${info.name}</b><span class="amt">${money(info.unit * l.qty)}</span><span class="sub">${info.sub} · ${money(info.unit)} c/u</span>
+        <div class="qty"><button type="button" data-dec="${i}" aria-label="Quitar uno de ${info.name}">−</button><output aria-live="polite">${l.qty}</output>
+        <button type="button" data-inc="${i}" aria-label="Sumar uno de ${info.name}" ${maxed ? 'disabled' : ''}>+</button>
+        <button type="button" class="rm" data-rm="${i}">Eliminar</button></div></div>`;
+    }).join('') : '<p class="empty">Todavía no agregaste nada. Elegí tu entrada para empezar.</p>';
+    $('donate').innerHTML = DONATIONS.map(v => `<button type="button" data-don="${v}" aria-pressed="${state.donation === v}">${v ? money(v) : 'Sin aporte'}</button>`).join('');
+    const t = totals();
+    $('totals').innerHTML = `<div><span>Subtotal</span><span>${money(t.sub)}</span></div>
+      ${t.off ? `<div class="off"><span>Descuento ${esc(state.code)}</span><span>−${money(t.off)}</span></div>` : ''}
+      <div><span>Cargo por servicio (8%)</span><span>${money(t.fee)}</span></div>
+      ${state.donation && state.cart.length ? `<div><span>Aporte solidario</span><span>${money(state.donation)}</span></div>` : ''}
+      <div class="grand"><span>Total</span><span>${money(t.total)}</span></div>`;
+    $('bar-n').textContent = n;
+    $('bar-total').textContent = money(t.total);
+    $('cartbar').hidden = n === 0;
+    $('to-checkout').disabled = ticketCount() === 0;
+    $('to-checkout').textContent = state.cart.length && !ticketCount() ? 'Sumá al menos una entrada' : 'Continuar con la compra';
+  }
+  const renderAll = () => { renderDays(); renderTickets(); renderExtras(); renderCart(); };
+
+  function addTicket(id) {
+    if (ticketCount() >= MAX_TICKETS) return;
+    const t = TICKETS.find(x => x.id === id);
+    const line = state.cart.find(l => l.kind === 'ticket' && l.id === id && l.day === state.day);
+    if (line) { if (line.qty < t.stock[state.day]) line.qty++; }
+    else state.cart.push({ kind: 'ticket', id, day: state.day, qty: 1 });
+  }
+  function addExtra(id) {
+    const line = state.cart.find(l => l.kind === 'extra' && l.id === id);
+    if (line) line.qty = Math.min(20, line.qty + 1); else state.cart.push({ kind: 'extra', id, qty: 1 });
+  }
+
+  $('view-shop').addEventListener('click', e => {
+    const b = e.target.closest('button');
+    if (!b || b.disabled) return;
+    const d = b.dataset;
+    if (d.day) state.day = d.day;
+    else if (d.ticket) addTicket(d.ticket);
+    else if (d.extra) addExtra(d.extra);
+    else if (d.inc) { const l = state.cart[d.inc]; if (l.kind === 'ticket') { if (ticketCount() < MAX_TICKETS && l.qty < lineInfo(l).stock) l.qty++; } else l.qty = Math.min(20, l.qty + 1); }
+    else if (d.dec) { const l = state.cart[d.dec]; l.qty--; if (l.qty <= 0) state.cart.splice(d.dec, 1); }
+    else if (d.rm) state.cart.splice(d.rm, 1);
+    else if (d.don !== undefined) state.donation = Number(d.don);
+    else return;
+    save(); renderAll();
+  });
+
+  $('code-form').addEventListener('submit', e => {
+    e.preventDefault();
+    const c = $('code').value.trim().toUpperCase();
+    const msg = $('codemsg');
+    if (CODES[c]) { state.code = c; msg.className = 'codemsg ok'; msg.textContent = `Código ${c} aplicado: ${CODES[c] * 100}% de descuento.`; }
+    else { state.code = ''; msg.className = 'codemsg err'; msg.textContent = c ? 'Ese código no existe o ya venció.' : 'Escribí un código.'; }
+    save(); renderCart();
+  });
+
+  // ---------- Pasos: carrito → datos → confirmación ----------
+  function show(view) {
+    ['shop', 'checkout', 'done'].forEach((v, i) => {
+      $('view-' + v).hidden = v !== view;
+      $('steps').children[i].className = v === view ? 'now' : '';
+    });
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+  function summaryHTML() {
+    const t = totals();
+    return state.cart.map(l => { const i = lineInfo(l); return `<div class="line"><b>${l.qty} × ${i.name}</b><span class="amt">${money(i.unit * l.qty)}</span><span class="sub">${i.sub}</span></div>`; }).join('') +
+      `<div class="totals">${t.off ? `<div class="off"><span>Descuento</span><span>−${money(t.off)}</span></div>` : ''}
+      <div><span>Cargo por servicio</span><span>${money(t.fee)}</span></div>
+      ${state.donation ? `<div><span>Aporte solidario</span><span>${money(state.donation)}</span></div>` : ''}
+      <div class="grand"><span>Total</span><span>${money(t.total)}</span></div></div>`;
+  }
+  $('to-checkout').addEventListener('click', () => { $('summary').innerHTML = summaryHTML(); show('checkout'); });
+  $('back').addEventListener('click', () => show('shop'));
+
+  $('checkout').addEventListener('submit', e => {
+    e.preventDefault();
+    const nombre = $('nombre').value.trim(), email = $('email').value.trim();
+    const err = $('co-err');
+    if (nombre.length < 3) { err.textContent = 'Escribí tu nombre y apellido.'; $('nombre').focus(); return; }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { err.textContent = 'Revisá tu correo: ahí te mandamos las entradas.'; $('email').focus(); return; }
+    if (!$('acepto').checked) { err.textContent = 'Para seguir, aceptá las condiciones de compra.'; $('acepto').focus(); return; }
+    err.textContent = '';
+    const pago = document.querySelector('input[name=pago]:checked').value;
+    const order = 'MDA-' + String(Date.now()).slice(-6);
+    $('done-msg').textContent = `Gracias, ${nombre.split(' ')[0]}. Te enviamos las entradas a ${email}.`;
+    $('ticket').innerHTML = `<div class="num">Pedido ${order}</div><p style="margin:6px 0 14px">Medio de pago: ${esc(pago)}</p>${summaryHTML()}`;
+    state.cart = []; state.code = ''; state.donation = 0; save();
+    $('checkout').reset();
+    renderAll();
+    show('done');
+    $('done-title').focus();
+  });
+
+  renderAll();
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+<style>@media(max-width:700px){.mp-back{bottom:86px!important}}</style><a href="../../index.html" class="mp-back" style="position:fixed;left:14px;bottom:14px;z-index:9999;display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border-radius:999px;background:#1b1530;color:#fff;font:600 13px/1 system-ui,-apple-system,Segoe UI,sans-serif;text-decoration:none;box-shadow:0 6px 18px rgba(0,0,0,.3);cursor:pointer">&larr; Portfolio de Marilú</a>
+</body>
+</html>
