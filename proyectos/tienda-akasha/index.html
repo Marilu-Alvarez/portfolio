@@ -1,0 +1,1076 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tienda Consciencia Akasha</title>
+<meta name="claude:search" content="Prototipo de tienda online holística con banner rotativo, video de marca, carruseles de productos, cristales, sahumerios, velas, sprays áuricos, kits armados y gift cards. Se busca, se filtra por categoría, energía y precio, se abre la ficha de cada producto, se arma el carrito y se calcula el envío. Estética de tienda esotérica en rosa empolvado y lila, al estilo de una tienda de Tiendanube.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Paleta del sitio de Consciencia Akasha: rosa empolvado, lila y salvia, títulos serif */
+:root{color-scheme:light dark;--bg:light-dark(#FFFAF7,#1E1724);--blush:light-dark(#F7E7E0,#2A2032);--card:light-dark(#FFFFFF,#2B2234);--ink:light-dark(#2E2236,#F5ECF2);--soft:light-dark(#6A5A72,#CDBFD4);--line:light-dark(#EADCD6,#43364C);--lila:#A585BE;--lila-d:light-dark(#6F4E8C,#CDB2E4);--plum:#3A2848;--sage:#5D7B5A;--sage-d:light-dark(#3F6040,#9CC59A);--serif:'Cormorant Garamond',Georgia,serif;--on-lila:light-dark(#fff,#1E1724)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:130px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 'Jost',system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:var(--serif);font-weight:600;line-height:1.08;margin:0}
+h2{font-size:clamp(32px,4.2vw,46px)}
+em{font-family:var(--serif);font-style:italic}
+a{color:inherit}
+button,input,select,textarea{font:inherit;color:inherit}
+img{display:block;max-width:100%}
+.wrap{max-width:1280px;margin:0 auto;padding:0 20px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 26px;border-radius:999px;border:0;background:var(--lila-d);color:var(--on-lila);font-weight:500;letter-spacing:.06em;text-transform:uppercase;font-size:14px;text-decoration:none;cursor:pointer}
+.btn.ghost{background:transparent;color:inherit;box-shadow:inset 0 0 0 1.5px currentColor}
+.btn.light{background:#fff;color:#2E2236}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.sh{text-align:center;margin:0 auto 34px;max-width:680px}
+.sh p{margin:10px 0 0;color:var(--soft)}
+.band{padding:76px 0}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+:focus-visible{outline:3px solid var(--lila);outline-offset:3px;border-radius:8px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+.proto{background:var(--sage);color:#fff;text-align:center;font-size:13px;padding:6px 16px}
+.announce{background:var(--plum);color:#F3E8F7;text-align:center;font-size:14px;letter-spacing:.04em;height:38px;overflow:hidden;position:relative}
+.announce p{margin:0;position:absolute;inset:0;display:grid;place-items:center;opacity:0;transition:opacity .6s}
+.announce p.on{opacity:1;transition-delay:.5s}
+.top{position:sticky;top:0;z-index:30;background:var(--bg);border-bottom:1px solid var(--line)}
+.bar1{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:16px;min-height:84px}
+.hsearch{position:relative;max-width:300px}
+.hsearch input{width:100%;min-height:44px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);padding:0 16px 0 42px;font-size:15px}
+.hsearch svg{position:absolute;left:14px;top:50%;transform:translateY(-50%);width:18px;height:18px;color:var(--soft)}
+.logo{display:flex;flex-direction:column;align-items:center;text-decoration:none;gap:2px}
+.logo svg{width:40px;height:40px}
+.logo b{font:600 26px/1 var(--serif);letter-spacing:.02em}
+.logo small{font-size:11px;letter-spacing:.3em;color:var(--soft)}
+.icons{display:flex;justify-content:flex-end;gap:10px}
+.ib{position:relative;width:46px;height:46px;border-radius:50%;border:1.5px solid var(--line);background:var(--card);display:grid;place-items:center;cursor:pointer;text-decoration:none}
+.ib svg{width:21px;height:21px}
+.ib span{position:absolute;top:-4px;right:-4px;min-width:21px;height:21px;border-radius:999px;background:var(--lila-d);color:var(--on-lila);font-size:12px;font-weight:600;display:grid;place-items:center;padding:0 6px}
+.ib span[hidden]{display:none}
+.nav{display:flex;justify-content:center;flex-wrap:wrap;gap:2px 6px;padding:0 0 10px}
+.nav a{padding:8px 12px;text-decoration:none;font-size:14px;letter-spacing:.08em;text-transform:uppercase;border-radius:999px}
+.nav a:hover{background:var(--blush)}
+.mtoggle{display:none}
+@media(max-width:860px){
+  .bar1{grid-template-columns:auto 1fr auto;min-height:70px}
+  .logo{align-items:flex-start}.logo svg{display:none}.logo b{font-size:20px;white-space:nowrap}
+  .hsearch{display:none}.mtoggle{display:grid}
+  .nav{display:none;flex-direction:column;align-items:stretch;padding:8px 0 14px}
+  .nav.open{display:flex}
+}
+</style>
+<div class="proto">Prototipo de tienda online para Consciencia Akasha · precios de ejemplo · no se realizan cobros</div>
+<div class="announce" aria-live="polite" id="announce">
+  <p class="on">Envío gratis en compras desde $60.000</p>
+  <p>3 cuotas sin interés con tarjeta de crédito</p>
+  <p>10% de descuento pagando por transferencia</p>
+  <p>Retiro gratis en Merlo, Buenos Aires</p>
+</div>
+<header class="top">
+  <div class="wrap bar1">
+    <div>
+      <button class="ib mtoggle" id="mtoggle" aria-label="Abrir menú" aria-expanded="false" aria-controls="nav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+      <form class="hsearch" id="hsearch" role="search"><label class="sr" for="hq">Buscar productos</label><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="hq" type="search" placeholder="¿Qué estás buscando?" autocomplete="off"></form>
+    </div>
+    <a class="logo" href="#inicio" aria-label="Consciencia Akasha, tienda">
+      <svg viewBox="0 0 48 48" fill="none" stroke="#A585BE" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M24 10c5 5 5 14 0 22-5-8-5-17 0-22z"/><path d="M24 32c-6-1-11-6-12-14 6 0 11 5 12 14z"/><path d="M24 32c6-1 11-6 12-14-6 0-11 5-12 14z"/><path d="M10 36c8 3 20 3 28 0" stroke="#E7B4A0"/></svg>
+      <b>Consciencia Akasha</b><small>TIENDA</small>
+    </a>
+    <div class="icons">
+      <a class="ib" href="https://wa.me/5491151359848" target="_blank" rel="noopener" aria-label="Consultar por WhatsApp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 19z"/><path d="M9 9.5c0 3 2.5 5.5 5.5 5.5l1-1.5-2-1-1 .8a4 4 0 0 1-1.8-1.8l.8-1-1-2z"/></svg></a>
+      <button class="ib" id="open-cart" aria-label="Abrir carrito"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1.2 11.1a2 2 0 0 1-2 1.9H8.2a2 2 0 0 1-2-1.9z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><span id="cart-count" hidden>0</span></button>
+    </div>
+  </div>
+  <nav class="wrap nav" id="nav" aria-label="Secciones">
+    <a href="#inicio">Inicio</a>
+    <a href="#tienda">Tienda</a>
+    <a href="#energias">Energías</a>
+    <a href="#kits">Kits</a>
+    <a href="#giftcards">Gift cards</a>
+    <a href="#guia">Guía de cristales</a>
+    <a href="#ayuda">Ayuda</a>
+  </nav>
+</header>
+
+<main id="view-shop">
+
+<style>
+.hero{position:relative;background:#2E2236;overflow:hidden}
+.slides{display:flex;transition:transform .8s ease}
+.slide{flex:0 0 100%;position:relative;height:clamp(420px,58vw,620px)}
+.slide img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.slide::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(40,22,52,.78) 0%,rgba(40,22,52,.45) 45%,rgba(40,22,52,0) 75%)}
+.slide .txt{position:relative;z-index:1;height:100%;display:flex;flex-direction:column;justify-content:center;color:#fff;max-width:560px}
+.slide .eb{font-size:13px;letter-spacing:.22em;text-transform:uppercase;margin:0 0 14px;opacity:.9}
+.slide h1,.slide h2{font-size:clamp(42px,6vw,74px);margin:0 0 16px}
+.slide p{font-size:18px;margin:0 0 26px;max-width:44ch;opacity:.95}
+.slide .row{display:flex;flex-wrap:wrap;gap:12px}
+.hctl{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);z-index:2;display:flex;align-items:center;gap:14px;color:#fff;background:rgba(40,22,52,.45);backdrop-filter:blur(6px);border-radius:999px;padding:4px 6px}
+.hctl button{width:40px;height:40px;border-radius:50%;border:0;background:transparent;color:#fff;font-size:20px;cursor:pointer}
+.hctl output{font-size:14px;letter-spacing:.1em;min-width:44px;text-align:center}
+@media(max-width:700px){.slide{height:560px}.slide::after{background:linear-gradient(0deg,rgba(40,22,52,.88) 0%,rgba(40,22,52,.35) 75%)}.slide .txt{justify-content:flex-end;padding-bottom:86px}.slide h1,.slide h2{font-size:40px}.slide p{font-size:16px;margin-bottom:20px}}
+</style>
+<section class="hero" id="inicio" aria-roledescription="carrusel" aria-label="Novedades">
+  <div class="slides" id="slides">
+    <div class="slide" role="group" aria-roledescription="diapositiva" aria-label="1 de 3">
+      <img src="img/banner-altar.webp" alt="Altar con vela encendida, cuarzos y un sahumerio">
+      <div class="wrap txt"><p class="eb">Nueva tienda online</p><h1>Rituales para <em>volver a vos</em></h1><p>Cristales, sahumerios, velas y sprays áuricos para crear tu propio espacio sagrado.</p><div class="row"><a class="btn light" href="#tienda">Comprar ahora</a><a class="btn ghost" href="#energias">Encontrá tu energía</a></div></div>
+    </div>
+    <div class="slide" role="group" aria-roledescription="diapositiva" aria-label="2 de 3">
+      <img src="img/banner-limpieza.webp" alt="Atado de salvia, palo santo y una piedra sobre tela blanca" loading="lazy">
+      <div class="wrap txt"><p class="eb">Kits armados · ahorrás 15%</p><h2>Limpieza energética <em>en un solo paso</em></h2><p>Salvia, palo santo, turmalina y spray, con una guía de uso escrita por Salomé.</p><div class="row"><a class="btn light" href="#kits">Quiero mi kit</a></div></div>
+    </div>
+    <div class="slide" role="group" aria-roledescription="diapositiva" aria-label="3 de 3">
+      <img src="img/banner-gift.webp" alt="Florero de cerámica con una espiga seca sobre seda lila" loading="lazy">
+      <div class="wrap txt"><p class="eb">Gift cards</p><h2>Regalá una <em>pausa</em></h2><p>Una Sesión Integral, un mes de Habitarte o el monto que elijas, con tu mensaje.</p><div class="row"><a class="btn light" href="#giftcards">Elegir gift card</a></div></div>
+    </div>
+  </div>
+  <div class="hctl"><button type="button" id="hprev" aria-label="Diapositiva anterior">←</button><output id="hcount">1 / 3</output><button type="button" id="hnext" aria-label="Diapositiva siguiente">→</button></div>
+</section>
+
+<style>
+.intro{padding:56px 0 8px;text-align:center}
+.intro p{font:italic 500 clamp(22px,2.6vw,30px)/1.35 var(--serif);max-width:900px;margin:0 auto;color:var(--ink)}
+.intro p::before,.intro p::after{content:"✦";color:var(--lila);font-style:normal;font-size:.6em;margin:0 14px;vertical-align:middle}
+</style>
+<section class="intro"><div class="wrap"><p>Cada pieza fue elegida para acompañarte a soltar, limpiar y volver a tu centro. Una extensión del espacio de Consciencia Akasha, para que el ritual siga en tu casa.</p></div></section>
+
+<style>
+.rail{position:relative}
+.track{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:4px 2px 10px}
+.track::-webkit-scrollbar{display:none}
+.track>*{flex:0 0 clamp(220px,23%,290px);scroll-snap-align:start}
+.rbtn{position:absolute;top:36%;width:46px;height:46px;border-radius:50%;border:1px solid var(--line);background:var(--card);box-shadow:0 8px 20px rgba(46,34,54,.12);cursor:pointer;font-size:18px;z-index:2}
+.rbtn.l{left:-14px}.rbtn.r{right:-14px}
+@media(max-width:700px){.rbtn{display:none}.track>*{flex-basis:72%}}
+.pcard{background:var(--card);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;position:relative;border:1px solid var(--line)}
+.pcard .art{display:block;width:100%;border:0;padding:0;cursor:pointer;background:var(--blush);overflow:hidden}
+.pcard .art img{width:100%;aspect-ratio:1;object-fit:cover;transition:transform .6s}
+.pcard:hover .art img{transform:scale(1.05)}
+.pcard .info{padding:14px 16px 16px;display:grid;gap:4px;flex:1;text-align:center}
+.pcard h3{font-size:21px}
+.pcard h3 button{all:unset;cursor:pointer}
+.pcard h3 button:focus-visible{outline:3px solid var(--lila);outline-offset:2px}
+.meta{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--soft)}
+.price{font-weight:600;font-size:18px}
+.price s{color:var(--soft);font-weight:400;font-size:14px;margin-left:6px}
+.cuo{font-size:13px;color:var(--soft)}
+.cuo b{color:var(--sage-d);font-weight:600}
+.pcard .act{margin-top:auto;padding-top:10px}
+.pcard .act .btn{width:100%;min-height:44px;font-size:13px}
+.badges{position:absolute;top:12px;left:12px;display:flex;flex-direction:column;gap:6px;align-items:flex-start;z-index:1}
+.badge{background:var(--plum);color:#fff;font-size:12px;font-weight:600;letter-spacing:.06em;padding:4px 10px;border-radius:999px}
+.badge.off{background:var(--lila-d);color:var(--on-lila)}
+.badge.low{background:#F2D3C5;color:#2E2236}
+.badge.out{background:#E8E0E8;color:#2E2236}
+</style>
+<section class="band" style="padding-top:48px">
+  <div class="wrap">
+    <div class="sh"><h2>Lo más <em>elegido</em></h2><p>Los favoritos de la comunidad de Consciencia Akasha.</p></div>
+    <div class="rail"><button class="rbtn l" type="button" data-rail="best" data-dir="-1" aria-label="Anterior">←</button><div class="track" id="best" tabindex="0" aria-label="Productos más elegidos"></div><button class="rbtn r" type="button" data-rail="best" data-dir="1" aria-label="Siguiente">→</button></div>
+  </div>
+</section>
+
+<style>
+.cats{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}
+.cat{position:relative;border:0;padding:0;border-radius:18px;overflow:hidden;cursor:pointer;aspect-ratio:3/4;background:var(--plum);color:#fff;text-align:left}
+.cat img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.cat:hover img{transform:scale(1.06)}
+.cat::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(40,22,52,.8),rgba(40,22,52,0) 55%)}
+.cat span{position:absolute;left:16px;right:16px;bottom:16px;z-index:1;display:grid;gap:2px}
+.cat b{font:600 26px/1 var(--serif)}
+.cat small{font-size:13px;letter-spacing:.12em;text-transform:uppercase;opacity:.9}
+@media(max-width:900px){.cats{grid-template-columns:repeat(3,minmax(0,1fr))}.cat:nth-child(4),.cat:nth-child(5){aspect-ratio:4/3}}
+@media(max-width:560px){.cats{grid-template-columns:repeat(2,minmax(0,1fr))}.cat:nth-child(4){aspect-ratio:3/4}.cat:nth-child(5){grid-column:1/-1;aspect-ratio:16/9}.cat b{font-size:22px}}
+</style>
+<section class="band" style="padding-top:20px">
+  <div class="wrap">
+    <div class="sh"><h2>Comprá por <em>categoría</em></h2></div>
+    <div class="cats" id="cats"></div>
+  </div>
+</section>
+
+<style>
+.video{position:relative;min-height:clamp(420px,52vw,600px);display:grid;place-items:center;text-align:center;color:#fff;overflow:hidden;background:#2E2236}
+.video video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.video::after{content:"";position:absolute;inset:0;background:rgba(40,22,52,.5)}
+.video .txt{position:relative;z-index:1;max-width:720px;padding:0 20px}
+.video .eb{font-size:13px;letter-spacing:.24em;text-transform:uppercase;margin:0 0 14px}
+.video h2{font-size:clamp(40px,5.4vw,66px);margin:0 0 16px}
+.video p{font-size:18px;margin:0 0 26px}
+.vplay{position:absolute;right:18px;bottom:18px;z-index:2;width:46px;height:46px;border-radius:50%;border:1.5px solid rgba(255,255,255,.7);background:rgba(40,22,52,.4);color:#fff;cursor:pointer;display:grid;place-items:center}
+.vplay svg{width:18px;height:18px}
+</style>
+<section class="video" aria-label="Video de la marca">
+  <video id="brandvid" src="img/ritual.mp4" poster="img/ritual-poster.jpg" muted loop playsinline preload="metadata" aria-hidden="true"></video>
+  <div class="txt">
+    <p class="eb">El ritual de cada día</p>
+    <h2>Un momento para <em>escucharte</em></h2>
+    <p>Encendé una vela, elegí tu cristal y dejá que el humo se lleve lo que ya no necesitás sostener.</p>
+    <a class="btn light" href="#kits">Armá tu ritual</a>
+  </div>
+  <button class="vplay" type="button" id="vplay" aria-label="Pausar video"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg></button>
+</section>
+
+<style>
+.ens{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px}
+.en{border:0;border-radius:999px 999px 18px 18px;padding:0;cursor:pointer;color:var(--ink);background:none;text-align:center;display:grid;gap:10px}
+.en img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:999px 999px 18px 18px;transition:transform .5s}
+.en:hover img{transform:translateY(-4px)}
+.en b{font:600 24px/1 var(--serif)}
+.en span{font-size:14px;color:var(--soft);margin-top:-6px}
+@media(max-width:900px){.ens{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:560px){.en b{font-size:19px}.en span{font-size:12.5px}}
+</style>
+<section class="band" id="energias" style="background:var(--blush)">
+  <div class="wrap">
+    <div class="sh"><h2>¿Qué energía <em>necesitás</em> hoy?</h2><p>Elegí cómo te querés sentir y te mostramos lo que te acompaña.</p></div>
+    <div class="ens" id="ens"></div>
+  </div>
+</section>
+
+<style>
+.layout{display:grid;grid-template-columns:250px minmax(0,1fr);gap:28px;align-items:start}
+.filters{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px;position:sticky;top:150px;display:grid;gap:20px}
+.filters h3{font-size:22px}
+.filters fieldset{border:0;margin:0;padding:0}
+.filters legend{font-weight:600;margin-bottom:6px;padding:0;font-size:14px;letter-spacing:.1em;text-transform:uppercase}
+.chk{display:flex;align-items:center;gap:10px;min-height:34px;cursor:pointer}
+.chk input{width:18px;height:18px;accent-color:var(--lila-d)}
+.chk small{margin-left:auto;color:var(--soft)}
+.range input{width:100%;accent-color:var(--lila-d)}
+.clearf{background:none;border:0;color:var(--lila-d);font-weight:600;cursor:pointer;padding:0;min-height:32px;text-align:left}
+.tbar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-bottom:14px}
+.search{flex:1 1 240px;position:relative}
+.search input{width:100%;min-height:48px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);padding:0 18px 0 44px;font-size:16px}
+.search svg{position:absolute;left:16px;top:50%;transform:translateY(-50%);width:19px;height:19px;color:var(--soft)}
+.tbar select{min-height:48px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);padding:0 16px;font-size:15px}
+.ftoggle{display:none}
+.result{margin:0 0 14px;color:var(--soft)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.chips button{border:1px solid var(--line);border-radius:999px;background:var(--card);padding:6px 12px;font-size:14px;cursor:pointer}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:16px}
+.empty{background:var(--card);border-radius:18px;padding:28px;text-align:center;grid-column:1/-1}
+@media(max-width:560px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.grid .pcard h3{font-size:18px}.grid .pcard .info{padding:10px 10px 12px}.grid .price{font-size:16px}.grid .cuo{font-size:11.5px}.grid .pcard .act .btn{font-size:11px;padding:0 8px;letter-spacing:.04em}.grid .badge{font-size:10.5px;padding:3px 8px}}
+@media(max-width:900px){.layout{grid-template-columns:1fr}.filters{position:static;display:none}.filters.open{display:grid}.ftoggle{display:inline-flex}}
+</style>
+<section class="band" id="tienda">
+  <div class="wrap">
+    <div class="sh"><h2>Explorá la <em>colección</em></h2><p>Buscá, filtrá por categoría, energía o precio y abrí cada producto para ver cómo usarlo.</p></div>
+    <div class="layout">
+      <aside class="filters" id="filters" aria-label="Filtros">
+        <div><h3>Filtrar</h3><button type="button" class="clearf" id="clear-filters">Limpiar filtros</button></div>
+        <fieldset><legend>Categoría</legend><div id="f-cat"></div></fieldset>
+        <fieldset><legend>Energía</legend><div id="f-int"></div></fieldset>
+        <div class="range"><label for="f-max">Precio hasta <b id="f-max-out"></b></label><input type="range" id="f-max" min="5000" max="30000" step="1000"></div>
+        <label class="chk"><input type="checkbox" id="f-stock">Solo con stock</label>
+      </aside>
+      <div>
+        <div class="tbar">
+          <div class="search"><label class="sr" for="q">Buscar en la tienda</label><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="q" type="search" placeholder="Buscar: amatista, lavanda, protección…" autocomplete="off"></div>
+          <label class="sr" for="sort">Ordenar</label>
+          <select id="sort"><option value="dest">Destacados</option><option value="asc">Menor precio</option><option value="desc">Mayor precio</option><option value="az">De la A a la Z</option></select>
+          <button type="button" class="btn ghost ftoggle" id="ftoggle" aria-expanded="false" aria-controls="filters">Filtros</button>
+        </div>
+        <div class="chips" id="active"></div>
+        <p class="result" id="result" aria-live="polite"></p>
+        <div class="grid" id="grid"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+.kits{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:18px}
+.kitbig{position:relative;border-radius:22px;overflow:hidden;min-height:520px;color:#fff;display:flex;align-items:flex-end}
+.kitbig img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.kitbig::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(40,22,52,.85),rgba(40,22,52,0) 60%)}
+.kitbig .in{position:relative;z-index:1;padding:28px;display:grid;gap:10px}
+.kitbig h3{font-size:clamp(32px,3.4vw,42px)}
+.kitbig p{margin:0;opacity:.92}
+.kitlist{display:grid;gap:12px}
+.krow{display:grid;grid-template-columns:110px minmax(0,1fr) auto;gap:16px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:10px 16px 10px 10px}
+.krow img{width:110px;height:110px;border-radius:12px;object-fit:cover}
+.krow h3{font-size:22px}
+.krow small{display:block;color:var(--soft);font-size:14px}
+.save{display:inline-block;background:color-mix(in srgb,var(--sage) 16%,transparent);color:var(--sage-d);font-weight:600;font-size:13px;padding:2px 10px;border-radius:999px;margin-top:4px}
+.krow .btn{min-height:42px;padding:0 18px;font-size:12px}
+@media(max-width:900px){.kits{grid-template-columns:1fr}.kitbig{min-height:420px}}
+@media(max-width:560px){.krow{grid-template-columns:84px minmax(0,1fr)}.krow img{width:84px;height:84px}.krow .btn{grid-column:1/-1}}
+</style>
+<section class="band" id="kits" style="background:var(--blush)">
+  <div class="wrap">
+    <div class="sh"><h2>Kits <em>armados</em></h2><p>Combinaciones pensadas por Salomé para cada intención, con guía de uso. Siempre 15% menos que comprar por separado.</p></div>
+    <div class="kits" id="kitwrap"></div>
+  </div>
+</section>
+
+<style>
+.gcs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.gcard{display:grid;gap:14px;text-align:center}
+.gvis{position:relative;aspect-ratio:1.6;border-radius:20px;overflow:hidden;color:#fff;box-shadow:0 18px 40px rgba(46,34,54,.22);text-align:left}
+.gvis img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.gvis::after{content:"";position:absolute;inset:0;background:linear-gradient(135deg,rgba(40,22,52,.78),rgba(40,22,52,.2))}
+.gvis .in{position:relative;z-index:1;height:100%;padding:20px 22px;display:flex;flex-direction:column;justify-content:space-between}
+.gvis .brand{display:flex;align-items:center;gap:8px;font-size:12px;letter-spacing:.2em;text-transform:uppercase}
+.gvis .brand svg{width:26px;height:26px}
+.gvis .t{font:600 clamp(24px,2.6vw,32px)/1.05 var(--serif)}
+.gvis .m{font:italic 500 17px/1.3 var(--serif);opacity:.95;overflow-wrap:anywhere}
+.gvis .b{display:flex;justify-content:space-between;align-items:end;gap:10px;font-size:13px}
+.gvis .b b{font:600 26px var(--serif)}
+.gcard h3{font-size:24px}
+.gcard p{margin:0;color:var(--soft)}
+@media(max-width:900px){.gcs{grid-template-columns:1fr;max-width:460px;margin:0 auto}}
+</style>
+<section class="band" id="giftcards">
+  <div class="wrap">
+    <div class="sh"><h2>Gift <em>cards</em></h2><p>Digitales, con tu mensaje y en el día que elijas. Válidas por 6 meses.</p></div>
+    <div class="gcs" id="gcs"></div>
+  </div>
+</section>
+
+<style>
+.guide{background:var(--plum);color:#F3E8F7}
+.guide .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:center}
+.guide .pic{position:relative}
+.guide .pic img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:22px}
+.guide .pic .book{position:absolute;right:-12px;bottom:-18px;width:44%;aspect-ratio:3/4;border-radius:10px;background:var(--blush);color:#2E2236;box-shadow:0 20px 40px rgba(0,0,0,.35);padding:18px;display:flex;flex-direction:column;justify-content:space-between}
+.guide .pic .book b{font:600 26px/1 var(--serif)}
+.guide .pic .book em{color:var(--lila-d)}
+.guide .pic .book small{font-size:12px;letter-spacing:.14em;text-transform:uppercase}
+.guide h2{color:#fff;margin-bottom:14px}
+.guide ul{margin:0 0 22px;padding-left:20px;display:grid;gap:6px}
+.nl{display:flex;gap:8px;flex-wrap:wrap}
+.nl input{flex:1 1 220px;min-height:50px;border-radius:999px;border:0;padding:0 20px;font-size:16px;background:#fff;color:#2E2236}
+.nl .btn{min-height:50px}
+.nlmsg{margin:10px 0 0;font-weight:500;min-height:1.4em}
+@media(max-width:860px){.guide .wrap{grid-template-columns:1fr}.guide .pic{max-width:460px}}
+</style>
+<section class="band guide" id="guia">
+  <div class="wrap">
+    <div class="pic"><img src="img/banner-vela.webp" alt="Vela encendida junto a cuarzos y un atado de salvia" loading="lazy"><div class="book" aria-hidden="true"><small>Regalo</small><b>Guía de <em>cristales</em></b><small>Consciencia Akasha</small></div></div>
+    <div>
+      <h2>Descargá gratis la <em>Guía de cristales</em></h2>
+      <p>Suscribite y recibí en tu mail una guía con:</p>
+      <ul><li>Qué cristal elegir según lo que estás atravesando</li><li>Cómo limpiarlos y recargarlos</li><li>Un ritual simple para empezar cada semana</li></ul>
+      <form class="nl" id="nl"><label class="sr" for="nl-email">Tu mail</label><input id="nl-email" type="email" placeholder="Tu mail" autocomplete="email"><button class="btn light" type="submit">Quiero la guía</button></form>
+      <p class="nlmsg" id="nlmsg" role="status"></p>
+    </div>
+  </div>
+</section>
+
+<style>
+.tests{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.test{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:26px;display:grid;gap:12px;align-content:start}
+.test .q{font:italic 500 21px/1.35 var(--serif)}
+.test .stars{color:var(--lila-d);letter-spacing:.2em}
+.test small{color:var(--soft)}
+.tnote{text-align:center;color:var(--soft);font-size:14px;margin:18px 0 0}
+@media(max-width:860px){.tests{grid-template-columns:1fr}}
+</style>
+<section class="band">
+  <div class="wrap">
+    <div class="sh"><h2>Lo que dicen de <em>Salomé</em></h2></div>
+    <div class="tests">
+      <div class="test"><div class="stars" aria-hidden="true">✦ ✦ ✦ ✦ ✦</div><p class="q">“Después de la sesión de Reiki esa noche pude dormir de corrido. Hoy me desperté más en calma, más liviana.”</p><small>Clienta · Sesión de Reiki</small></div>
+      <div class="test"><div class="stars" aria-hidden="true">✦ ✦ ✦ ✦ ✦</div><p class="q">“Te juro que hoy me sentí 100% distinta. Hace mucho no me sentía así.”</p><small>Clienta · Limpieza energética</small></div>
+      <div class="test"><div class="stars" aria-hidden="true">✦ ✦ ✦ ✦ ✦</div><p class="q">“Me sirvió para encontrar mi centro, poner en orden prioridades y, sobre todo, mi paz interna.”</p><small>Clienta · Sesión Integral</small></div>
+    </div>
+    <p class="tnote">Fragmentos de testimonios reales publicados en conscienciaakasha.host.</p>
+  </div>
+</section>
+
+<style>
+.ig .sh a{color:var(--lila-d);text-decoration:none;font-weight:500}
+.iggrid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}
+.iggrid a{position:relative;display:block;overflow:hidden;border-radius:12px}
+.iggrid img{width:100%;aspect-ratio:1;object-fit:cover;transition:transform .5s}
+.iggrid a:hover img{transform:scale(1.07)}
+@media(max-width:760px){.iggrid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+</style>
+<section class="band ig" style="padding-top:20px">
+  <div class="wrap">
+    <div class="sh"><h2>Seguinos en <em>Instagram</em></h2><p><a href="https://www.instagram.com/conscienciaakasha/" target="_blank" rel="noopener">@conscienciaakasha ↗</a></p></div>
+    <div class="iggrid" id="iggrid"></div>
+  </div>
+</section>
+
+<style>
+.perks{background:var(--blush)}
+.perks ul{list-style:none;margin:0 auto;padding:34px 20px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+.perks li{display:grid;grid-template-columns:40px minmax(0,1fr);gap:12px;align-items:center}
+.perks svg{width:34px;height:34px;color:var(--lila-d)}
+.perks b{display:block}
+.perks span{font-size:14px;color:var(--soft)}
+@media(max-width:860px){.perks ul{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){.perks ul{grid-template-columns:1fr}}
+.faq{max-width:860px;margin:0 auto;display:grid;gap:10px}
+.faq details{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:0 20px}
+.faq summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:12px;align-items:center;min-height:60px;font:600 21px var(--serif)}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font-size:26px;color:var(--lila-d);transition:transform .2s}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq p{margin:0 0 18px;color:var(--soft)}
+</style>
+<div class="perks">
+  <ul class="wrap">
+    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/></svg><div><b>Envío gratis</b><span>En compras desde $60.000</span></div></li>
+    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M3 10h18M7 15h3"/></svg><div><b>3 cuotas sin interés</b><span>Con tarjeta de crédito</span></div></li>
+    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/><path d="m9 12 2 2 4-4"/></svg><div><b>Compra segura</b><span>Tus datos protegidos</span></div></li>
+    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><div><b>Retiro en Merlo</b><span>Gratis, coordinando por WhatsApp</span></div></li>
+  </ul>
+</div>
+<section class="band" id="ayuda">
+  <div class="wrap">
+    <div class="sh"><h2>Preguntas <em>frecuentes</em></h2></div>
+    <div class="faq">
+      <details><summary>¿Cuánto tarda en llegar mi pedido?</summary><p>En Merlo y alrededores, de 24 a 48 h hábiles. En GBA y CABA, de 2 a 5 días hábiles, y en el interior del país, de 5 a 8 días hábiles. El costo se calcula con tu código postal al finalizar la compra.</p></details>
+      <details><summary>¿Cómo funcionan las gift cards?</summary><p>Elegís el diseño y el monto, escribís tu mensaje y la fecha de envío. Quien la recibe la usa para coordinar su sesión con Salomé o para comprar en la tienda, dentro de los 6 meses.</p></details>
+      <details><summary>¿Cómo limpio y cargo mis cristales?</summary><p>Cada producto trae su guía de uso en la pestaña “Cómo usarlo”. En general: humo de sahumerio o salvia, la luz de la luna llena o una barra de selenita.</p></details>
+      <details><summary>¿Puedo cambiar un producto?</summary><p>Sí, dentro de los 30 días, sin uso y en su empaque original. Escribinos por WhatsApp y lo coordinamos.</p></details>
+    </div>
+  </div>
+</section>
+</main>
+
+<style>
+#view-checkout,#view-done{padding:44px 0 80px}
+.co{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:28px;align-items:start}
+.co h1{font-size:clamp(38px,5vw,54px);margin-bottom:20px}
+.co h1 em,.done h1 em{color:var(--lila-d)}
+.step{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:24px;margin-bottom:16px}
+.step h2{font-size:28px;margin-bottom:14px}
+.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.fields label,.cp label{font-weight:500;display:block;margin-bottom:6px}
+.fields input,.cp input{width:100%;min-height:48px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);padding:0 14px;font-size:16px}
+.opts{display:grid;gap:10px}
+.opt{display:flex;gap:12px;align-items:flex-start;border:1.5px solid var(--line);border-radius:14px;padding:14px 16px;cursor:pointer}
+.opt input{width:18px;height:18px;margin-top:3px;accent-color:var(--lila-d);flex:none}
+.opt>span{flex:1 1 0}
+.opt small{display:block;color:var(--soft)}
+.opt b{flex:none;white-space:nowrap}
+.opt:has(input:checked){border-color:var(--lila-d);background:var(--blush)}
+@media(max-width:560px){.opt{flex-wrap:wrap}.opt b{flex-basis:100%;padding-left:30px}}
+.cp{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.cp>div{flex:1 1 180px}
+.cpmsg{margin:10px 0 0;font-weight:500}
+.err{color:#B3261E;font-weight:500;margin:0 0 12px;min-height:1em}
+:root[data-theme=dark] .err{color:#FFB4AB}
+.sum{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:24px;position:sticky;top:150px}
+.sum h2{font-size:28px;margin-bottom:10px}
+.sline{display:grid;grid-template-columns:56px minmax(0,1fr) auto;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.sline img{width:56px;height:56px;border-radius:10px;object-fit:cover}
+.sline small{display:block;color:var(--soft)}
+.tot{display:grid;gap:6px;margin-top:14px}
+.tot div{display:flex;justify-content:space-between;gap:12px}
+.tot .off{color:var(--sage-d);font-weight:500}
+.tot .grand{font:600 30px var(--serif);border-top:1.5px solid var(--ink);padding-top:10px;margin-top:4px}
+.cuotas{color:var(--soft);font-size:14px;text-align:right}
+.coupon{display:flex;gap:8px;margin-top:14px}
+.coupon input{flex:1;min-height:46px;border-radius:999px;border:1.5px solid var(--line);background:var(--bg);padding:0 16px;text-transform:uppercase}
+.coupon button{min-height:46px;padding:0 18px;border-radius:999px;border:0;background:var(--ink);color:var(--bg);font-weight:500;cursor:pointer}
+.cmsg{font-size:14px;font-weight:500;margin:6px 0 0}
+.cmsg.ok{color:var(--sage-d)}.cmsg.bad{color:#B3261E}
+@media(max-width:900px){.co{grid-template-columns:1fr}.sum{position:static}.fields{grid-template-columns:1fr}}
+.done{max-width:720px;margin:0 auto;text-align:center}
+.done .ok{width:84px;height:84px;border-radius:50%;background:var(--sage);color:#fff;display:grid;place-items:center;margin:0 auto 18px}
+.done .ok svg{width:44px;height:44px}
+.done h1{font-size:clamp(38px,5vw,54px);margin-bottom:10px}
+.receipt{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:24px;margin:26px 0;text-align:left}
+.receipt .num{font:600 28px var(--serif);color:var(--lila-d)}
+</style>
+<section id="view-checkout" hidden>
+  <div class="wrap">
+    <a href="#tienda" class="btn ghost" id="back-shop" style="margin-bottom:20px">← Seguir comprando</a>
+    <div class="co">
+      <form id="checkout" novalidate>
+        <h1>Finalizar <em>compra</em></h1>
+        <div class="step"><h2>1. Tus datos</h2>
+          <div class="fields">
+            <div><label for="c-nombre">Nombre y apellido</label><input id="c-nombre" autocomplete="name"></div>
+            <div><label for="c-email">Mail</label><input id="c-email" type="email" autocomplete="email"></div>
+            <div><label for="c-tel">Celular</label><input id="c-tel" type="tel" autocomplete="tel" inputmode="tel"></div>
+          </div>
+        </div>
+        <div class="step" id="ship-step"><h2>2. Entrega</h2>
+          <div class="opts">
+            <label class="opt"><input type="radio" name="ship" id="s-ret" value="retiro" checked><span>Retiro en Merlo<small>Coordinamos día y dirección por WhatsApp al confirmar</small></span><b>Gratis</b></label>
+            <label class="opt"><input type="radio" name="ship" id="s-env" value="envio"><span>Envío a domicilio<small>Ingresá tu código postal para calcular el costo</small></span><b id="ship-price">—</b></label>
+          </div>
+          <div class="cp" id="cp-box" hidden>
+            <div><label for="c-cp">Código postal</label><input id="c-cp" inputmode="numeric" maxlength="4" placeholder="Ej: 1722"></div>
+            <div style="flex:2 1 220px"><label for="c-dir">Dirección</label><input id="c-dir" autocomplete="street-address" placeholder="Calle, número, piso"></div>
+          </div>
+          <p class="cpmsg" id="cp-msg" aria-live="polite"></p>
+        </div>
+        <div class="step"><h2><span id="pay-n">3</span>. Medio de pago</h2>
+          <div class="opts">
+            <label class="opt"><input type="radio" name="pay" id="p-mp" value="mp" checked><span>Mercado Pago<small>Tarjetas, dinero en cuenta o efectivo</small></span></label>
+            <label class="opt"><input type="radio" name="pay" id="p-card" value="card"><span>Tarjeta de crédito<small>Hasta 3 cuotas sin interés</small></span></label>
+            <label class="opt"><input type="radio" name="pay" id="p-tr" value="transfer"><span>Transferencia bancaria<small>10% de descuento en productos. Te enviamos los datos por mail</small></span><b>−10%</b></label>
+          </div>
+        </div>
+        <p class="err" id="c-err" role="alert"></p>
+        <button class="btn" type="submit" style="width:100%;min-height:56px;font-size:15px">Confirmar compra</button>
+      </form>
+      <aside class="sum"><h2>Tu pedido</h2><div id="sum-lines"></div>
+        <form class="coupon" id="coupon"><label class="sr" for="c-code">Cupón</label><input id="c-code" placeholder="Cupón de descuento" autocomplete="off"><button type="submit">Aplicar</button></form>
+        <p class="cmsg" id="c-msg">Primera compra: probá BIENVENIDA.</p>
+        <div class="tot" id="sum-tot"></div>
+      </aside>
+    </div>
+  </div>
+</section>
+<section id="view-done" hidden>
+  <div class="wrap done">
+    <div class="ok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+    <h1 tabindex="-1" id="done-title">¡Gracias por tu <em>compra</em>!</h1>
+    <p id="done-msg" style="color:var(--soft);font-size:18px;margin:0"></p>
+    <div class="receipt" id="receipt"></div>
+    <p style="color:var(--soft);font-size:14px">Compra simulada: es un prototipo y no se realizó ningún cobro.</p>
+    <a class="btn" href="#inicio" id="done-back">Volver a la tienda</a>
+  </div>
+</section>
+
+<style>
+.foot{background:var(--plum);color:#E7DCEE;padding:60px 0 28px}
+.fcols{display:grid;grid-template-columns:1.3fr 1fr 1fr 1.3fr;gap:30px}
+.foot h3{font-size:22px;color:#fff;margin-bottom:12px}
+.foot ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.foot a{color:#fff;text-decoration:none}
+.foot a:hover{text-decoration:underline}
+.foot .nl input{background:#fff}
+.pays{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.pays span{border:1px solid #5A4568;border-radius:6px;padding:4px 8px;font-size:12px}
+.flegal{border-top:1px solid #4D3A5B;margin-top:34px;padding-top:18px;font-size:13px;color:#CDBFD4;display:grid;gap:6px}
+.wa{position:fixed;right:18px;bottom:18px;z-index:40;width:58px;height:58px;border-radius:50%;background:var(--sage);color:#fff;display:grid;place-items:center;box-shadow:0 10px 26px rgba(0,0,0,.25)}
+.wa svg{width:28px;height:28px}
+@media(max-width:860px){.fcols{grid-template-columns:1fr 1fr}}
+@media(max-width:520px){.fcols{grid-template-columns:1fr}}
+</style>
+<footer class="foot">
+  <div class="wrap">
+    <div class="fcols">
+      <div><h3>Consciencia Akasha</h3><p style="margin:0 0 8px">Volvé a vos.</p><p style="margin:0">Salomé del Río · Merlo, Buenos Aires · envíos a todo el país.</p></div>
+      <div><h3>Tienda</h3><ul><li><a href="#tienda">Todos los productos</a></li><li><a href="#kits">Kits armados</a></li><li><a href="#giftcards">Gift cards</a></li><li><a href="#guia">Guía de cristales</a></li></ul></div>
+      <div><h3>Ayuda</h3><ul><li><a href="#ayuda">Preguntas frecuentes</a></li><li><a href="https://wa.me/5491151359848" target="_blank" rel="noopener">WhatsApp +54 9 11 5135 9848</a></li><li><a href="https://www.instagram.com/conscienciaakasha/" target="_blank" rel="noopener">Instagram @conscienciaakasha</a></li><li><a href="https://conscienciaakasha.host/" target="_blank" rel="noopener">Sesiones con Salomé ↗</a></li></ul></div>
+      <div><h3>Medios de pago</h3><div class="pays"><span>Mercado Pago</span><span>Visa</span><span>Mastercard</span><span>American Express</span><span>Naranja X</span><span>Transferencia</span></div><h3 style="margin-top:22px">Envíos</h3><p style="margin:0">A domicilio a todo el país o retiro gratis en Merlo.</p></div>
+    </div>
+    <div class="flegal"><span>Prototipo de tienda online diseñado y desarrollado por Marilú Alvarez con IA (Claude), como propuesta para Consciencia Akasha. Precios de ejemplo; no se realizan cobros.</span><span>Fotos y video ilustrativos armados con imágenes de Pexels (licencia libre); no corresponden a los productos reales.</span></div>
+  </div>
+</footer>
+<a class="wa" href="https://wa.me/5491151359848" target="_blank" rel="noopener" aria-label="Escribir por WhatsApp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 19z"/><path d="M9 9.5c0 3 2.5 5.5 5.5 5.5l1-1.5-2-1-1 .8a4 4 0 0 1-1.8-1.8l.8-1-1-2z"/></svg></a>
+
+<style>
+.ov{position:fixed;inset:0;background:rgba(30,15,40,.5);z-index:60}
+.ov[hidden],.drawer[hidden],.pd[hidden],.toast[hidden]{display:none}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(440px,100%);background:var(--bg);z-index:61;display:flex;flex-direction:column;box-shadow:-20px 0 50px rgba(30,15,40,.25)}
+.dh{display:flex;justify-content:space-between;align-items:center;padding:18px 20px;border-bottom:1px solid var(--line)}
+.dh h2{font-size:30px}
+.x{width:44px;height:44px;border-radius:50%;border:1.5px solid var(--line);background:var(--card);cursor:pointer;font-size:22px;line-height:1}
+.db{flex:1;overflow:auto;padding:8px 20px}
+.df{padding:18px 20px;border-top:1px solid var(--line);display:grid;gap:10px}
+.shipbar{background:var(--blush);border-radius:14px;padding:12px 14px;font-size:14px;margin:12px 0}
+.shipbar .track2{height:8px;border-radius:99px;background:var(--line);margin-top:8px;overflow:hidden}
+.shipbar .fill{height:100%;background:var(--sage);border-radius:99px}
+.cline{display:grid;grid-template-columns:72px minmax(0,1fr);gap:12px;padding:14px 0;border-bottom:1px solid var(--line)}
+.cline img{width:72px;height:72px;border-radius:12px;object-fit:cover}
+.cline small{display:block;color:var(--soft);overflow-wrap:anywhere}
+.crow{display:flex;align-items:center;gap:6px;margin-top:8px}
+.crow button{width:40px;height:40px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);cursor:pointer;font-size:18px}
+.crow output{min-width:26px;text-align:center;font-weight:600}
+.crow .rm{width:auto;border:0;background:none;color:var(--lila-d);font-weight:500;padding:0 6px}
+.crow .amt{margin-left:auto;font-weight:600}
+.dsub{display:flex;justify-content:space-between;font:600 26px var(--serif)}
+.pd{position:fixed;inset:0;margin:auto;width:min(1000px,calc(100% - 24px));max-height:calc(100% - 24px);overflow:auto;background:var(--bg);border-radius:24px;z-index:62;box-shadow:0 30px 80px rgba(30,15,40,.35)}
+.pd .x{position:sticky;top:14px;float:right;margin:14px 14px 0 0;z-index:2}
+.pdg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;padding:28px}
+.big img{width:100%;aspect-ratio:1;border-radius:18px;object-fit:cover}
+.thumbs{display:flex;gap:10px;margin-top:10px}
+.thumbs button{border:2px solid transparent;border-radius:12px;padding:0;background:none;cursor:pointer;width:76px;overflow:hidden}
+.thumbs button[aria-pressed=true]{border-color:var(--lila-d)}
+.thumbs img{width:100%;aspect-ratio:1;object-fit:cover}
+.pdi h2{font-size:clamp(32px,4vw,44px);margin:6px 0 8px}
+.pdi .price{font-size:26px;margin:6px 0 4px}
+.vars{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 14px}
+.vars button{min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);cursor:pointer}
+.vars button[aria-pressed=true]{border-color:var(--lila-d);background:var(--blush);font-weight:600}
+.vars button:disabled{opacity:.45;text-decoration:line-through;cursor:not-allowed}
+.stock{font-size:14px;font-weight:500;margin:0 0 12px}
+.stock.low{color:#A1572F}.stock.ok{color:var(--sage-d)}.stock.no{color:#B3261E}
+.buy{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.tabs{display:flex;gap:6px;margin-top:20px;border-bottom:1px solid var(--line)}
+.tabs button{border:0;background:none;padding:10px 12px;cursor:pointer;border-bottom:2px solid transparent}
+.tabs button[aria-selected=true]{border-color:var(--lila-d);font-weight:600}
+.tabp{padding:14px 2px;color:var(--soft)}
+.tabp ul{margin:0;padding-left:20px}
+.rel{padding:0 28px 28px}
+.rel h3{font-size:26px;margin-bottom:12px}
+.relg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.relg button{border:1px solid var(--line);background:var(--card);border-radius:14px;padding:0 0 10px;cursor:pointer;text-align:left;overflow:hidden}
+.relg img{width:100%;aspect-ratio:1;object-fit:cover}
+.relg span{display:block;padding:8px 10px 0;font-size:14px;font-weight:500}
+.gform{display:grid;gap:14px}
+.gform label{font-weight:500;display:block;margin-bottom:6px}
+.gform input,.gform textarea{width:100%;min-height:48px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);padding:10px 14px;font-size:16px}
+.gform textarea{min-height:90px;resize:vertical}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.amts{display:flex;flex-wrap:wrap;gap:8px}
+.amts button{min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);cursor:pointer}
+.amts button[aria-pressed=true]{border-color:var(--lila-d);background:var(--blush);font-weight:600}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:999px;z-index:70;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+@media(max-width:760px){.pdg{grid-template-columns:1fr;padding:18px}.relg{grid-template-columns:repeat(2,minmax(0,1fr))}.rel{padding:0 18px 18px}.two{grid-template-columns:1fr}}
+</style>
+<div class="ov" id="ov" hidden></div>
+<aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="drawer-title" hidden>
+  <div class="dh"><h2 id="drawer-title">Tu carrito</h2><button class="x" type="button" id="close-cart" aria-label="Cerrar carrito">×</button></div>
+  <div class="db" id="drawer-body"></div>
+  <div class="df" id="drawer-foot"></div>
+</aside>
+<div class="pd" id="pd" role="dialog" aria-modal="true" aria-labelledby="pd-title" hidden></div>
+<div class="toast" id="toast" role="status" hidden></div>
+
+<script>
+{
+// ================== Datos ==================
+const INTENTS = {
+  calma:{name:'Calma',desc:'Bajar el ruido mental'},
+  amor:{name:'Amor',desc:'Amor propio y vínculos'},
+  proteccion:{name:'Protección',desc:'Cuidar tu energía'},
+  abundancia:{name:'Abundancia',desc:'Abrir caminos'},
+  limpieza:{name:'Limpieza',desc:'Soltar lo que pesa'},
+  intuicion:{name:'Intuición',desc:'Escucharte y conectar'}
+};
+const INTENT_IMG = {calma:'gift',amor:'cuarzo-rosa',proteccion:'turmalina',abundancia:'citrino',limpieza:'salvia',intuicion:'cuarzo-cristal'};
+const LIFE = {calma:'kit-calma',amor:'kit-amor',proteccion:'kit-proteccion',abundancia:'kit-abundancia',limpieza:'kit-limpieza',intuicion:'banner-vela'};
+const CATS = {cristales:'Cristales',sahumerios:'Sahumerios',velas:'Velas',sprays:'Sprays áuricos',kits:'Kits armados'};
+const CAT_IMG = {cristales:'amatista',sahumerios:'palo-santo',velas:'vela-cristal',sprays:'spray-limpieza',kits:'kit-calma'};
+const V3 = (a,b,c,s=[8,6,4]) => [{n:'Chico',p:a,s:s[0]},{n:'Mediano',p:b,s:s[1]},{n:'Grande',p:c,s:s[2]}];
+const P = [
+  {id:'amatista',name:'Amatista en bruto',cat:'cristales',int:['calma','intuicion'],badge:'Más vendido',best:1,v:V3(6500,11000,18500),
+   desc:'Piedra de la calma y la intuición. Ideal para el espacio de meditación o la mesa de luz.',uso:['Sostenela entre las manos durante unos minutos al meditar.','Dejala cerca de la cama para acompañar el descanso.','Limpiala una vez al mes con humo de sahumerio o salvia.']},
+  {id:'cuarzo-rosa',name:'Cuarzo rosa',cat:'cristales',int:['amor'],best:1,v:V3(4500,7500,12000),
+   desc:'La piedra del amor propio y los vínculos. Suave al tacto, para llevar con vos.',uso:['Llevalo en el bolsillo o la cartera.','Usalo en un ritual de autoestima frente al espejo.','Recargalo a la luz de la luna llena.']},
+  {id:'citrino',name:'Citrino en bruto',cat:'cristales',int:['abundancia'],off:15,v:V3(7000,12500,21000,[6,4,2]),
+   desc:'Asociado a la abundancia, la creatividad y la alegría. Un clásico para el lugar de trabajo.',uso:['Ubicalo en tu escritorio o en la zona de la caja.','Escribí una intención y dejala debajo del cristal.']},
+  {id:'turmalina',name:'Turmalina negra',cat:'cristales',int:['proteccion'],best:1,v:V3(5500,9500,16000),
+   desc:'La gran protectora. Se usa en la entrada de la casa o cerca de las pantallas.',uso:['Colocala cerca de la puerta de entrada.','Limpiala seguido: absorbe mucha energía.']},
+  {id:'cuarzo-cristal',name:'Cuarzo cristal',cat:'cristales',int:['limpieza','intuicion'],v:V3(5000,9000,15000),
+   desc:'El amplificador: potencia la intención de los otros cristales y aporta claridad.',uso:['Usalo junto a otros cristales en tu altar.','Programalo sosteniéndolo y diciendo tu intención en voz alta.']},
+  {id:'selenita',name:'Selenita',cat:'cristales',int:['limpieza','calma'],v:[{n:'Barra 15 cm',p:6000,s:0},{n:'Barra 20 cm',p:9500,s:3}],
+   desc:'Limpia y recarga a los demás cristales. No necesita limpieza propia.',uso:['Apoyá tus cristales sobre la selenita durante una noche.','No la mojes: la selenita se disuelve con el agua.']},
+  {id:'ojo-tigre',name:'Ojo de tigre',cat:'cristales',int:['proteccion','abundancia'],v:V3(4500,7500,12000),
+   desc:'Confianza, enfoque y protección para momentos de decisión.',uso:['Llevalo a reuniones o entrevistas importantes.']},
+  {id:'sahumerios',name:'Sahumerios naturales',cat:'sahumerios',int:['limpieza','calma'],v:[{n:'Mirra',p:4800,s:12},{n:'Lavanda',p:4800,s:15},{n:'Copal',p:4800,s:8},{n:'Ruda y romero',p:4800,s:2}],
+   desc:'Caja de 8 varillas de hierbas y resinas, de 1 hora de duración cada una.',uso:['Encendé la punta, dejá que prenda unos segundos y apagá la llama.','Recorré los ambientes de adentro hacia la puerta.','Abrí una ventana para que circule el humo.']},
+  {id:'palo-santo',name:'Palo santo',cat:'sahumerios',int:['limpieza','calma'],off:10,best:1,v:[{n:'Atado x 3',p:5900,s:10},{n:'Atado x 6',p:10500,s:5}],
+   desc:'Madera aromática para armonizar espacios antes de meditar o de una sesión.',uso:['Encendé un extremo, soplá suave y dejá que humee.','Apagalo apoyándolo sobre arena o un cuenco.']},
+  {id:'salvia',name:'Atado de salvia blanca',cat:'sahumerios',int:['limpieza','proteccion'],best:1,v:[{n:'Mediano',p:8900,s:7}],
+   desc:'El atado tradicional para limpiezas energéticas profundas del hogar.',uso:['Encendé la punta y recorré cada rincón con intención.','Ideal después de una mudanza, una discusión o una enfermedad.']},
+  {id:'bombitas',name:'Conos de defumación',cat:'sahumerios',int:['limpieza','abundancia'],badge:'Nuevo',v:[{n:'Abre caminos',p:6200,s:9},{n:'Limpieza áurica',p:6200,s:6}],
+   desc:'Caja de conos que liberan mucho humo: para limpiezas intensas.',uso:['Usalos sobre un recipiente resistente al calor.','Un cono alcanza para un ambiente.']},
+  {id:'vela-intencion',name:'Velas de intención',cat:'velas',int:['abundancia','amor','proteccion','calma'],best:1,v:[{n:'Abundancia',p:7500,s:10},{n:'Amor',p:7500,s:8},{n:'Protección',p:7500,s:6},{n:'Calma',p:7500,s:9}],
+   desc:'Velas de cera natural con hierbas y aceites esenciales para cada intención.',uso:['Escribí tu intención en un papel antes de encenderla.','Encendela en un lugar tranquilo y no la dejes sola.']},
+  {id:'vela-cristal',name:'Vela de soja con cristales',cat:'velas',int:['calma','amor','abundancia'],badge:'Edición limitada',v:[{n:'Cuarzo cristal',p:14900,s:4},{n:'Amatista',p:14900,s:3},{n:'Citrino',p:14900,s:2}],
+   desc:'Vela en frasco de vidrio acompañada de cristales: cuando termina, los cristales son tuyos.',uso:['Encendela por tandas de 2 a 3 horas.','Cuando se consuma, limpiá los cristales con agua tibia.']},
+  {id:'spray-proteccion',name:'Spray áurico Protección',cat:'sprays',int:['proteccion'],badge:'Nuevo',v:[{n:'100 ml',p:9800,s:8}],
+   desc:'Turmalina y romero. Para crear un escudo antes de salir de casa.',uso:['Rociá sobre tu cabeza y alrededor del cuerpo con los ojos cerrados.']},
+  {id:'spray-limpieza',name:'Spray áurico Limpieza',cat:'sprays',int:['limpieza'],best:1,v:[{n:'100 ml',p:9800,s:10}],
+   desc:'Salvia y lima. Una alternativa sin humo para limpiar espacios y el aura.',uso:['Rociá en los rincones de cada ambiente.','Ideal para oficinas o lugares donde no se puede sahumar.']},
+  {id:'spray-calma',name:'Spray áurico Calma',cat:'sprays',int:['calma'],v:[{n:'100 ml',p:9800,s:12}],
+   desc:'Lavanda y amatista. Para la almohada o antes de meditar.',uso:['Rociá sobre la almohada antes de dormir.']},
+  {id:'spray-amor',name:'Spray áurico Amor',cat:'sprays',int:['amor'],v:[{n:'100 ml',p:9800,s:7}],
+   desc:'Rosa y cuarzo rosa. Para rituales de amor propio.',uso:['Rociá frente al espejo diciendo una afirmación.']},
+  {id:'spray-abundancia',name:'Spray áurico Abundancia',cat:'sprays',int:['abundancia'],v:[{n:'100 ml',p:9800,s:5}],
+   desc:'Canela y naranja. Para el lugar de trabajo y los comienzos.',uso:['Rociá en tu escritorio o local al empezar el día.']},
+  {id:'kit-limpieza',name:'Kit Limpieza energética',cat:'kits',int:['limpieza','proteccion'],badge:'Más vendido',best:1,items:[['salvia',0],['palo-santo',0],['turmalina',0],['spray-limpieza',0]],
+   desc:'Todo para una limpieza profunda del hogar, con instructivo paso a paso escrito por Salomé.',uso:['Empezá abriendo ventanas.','Pasá la salvia de adentro hacia afuera y el palo santo para armonizar.','Terminá con el spray y dejá la turmalina en la entrada.']},
+  {id:'kit-calma',name:'Kit Calma y meditación',cat:'kits',int:['calma','intuicion'],items:[['amatista',0],['sahumerios',1],['vela-intencion',3],['spray-calma',0]],
+   desc:'Para armar tu rincón de meditación y crear un ritual nocturno.',uso:['Encendé la vela y el sahumerio de lavanda.','Sostené la amatista durante la respiración consciente.']},
+  {id:'kit-amor',name:'Kit Amor propio',cat:'kits',int:['amor'],items:[['cuarzo-rosa',1],['vela-intencion',1],['spray-amor',0]],
+   desc:'Un ritual de autoestima para regalarte, o para regalar.',uso:['Encendé la vela, rociá el spray y escribí tres cosas que valorás de vos.']},
+  {id:'kit-abundancia',name:'Kit Abundancia',cat:'kits',int:['abundancia'],items:[['citrino',0],['bombitas',0],['vela-intencion',0],['spray-abundancia',0]],
+   desc:'Para empezar un proyecto, un emprendimiento o un nuevo ciclo.',uso:['Defumá con el cono Abre caminos, encendé la vela y ubicá el citrino en tu espacio de trabajo.']},
+  {id:'kit-proteccion',name:'Kit Protección del hogar',cat:'kits',int:['proteccion'],items:[['turmalina',1],['ojo-tigre',0],['salvia',0],['spray-proteccion',0]],
+   desc:'Para cuidar la energía de tu casa y de quienes viven en ella.',uso:['Limpiá con salvia, rociá el spray en la entrada y dejá la turmalina junto a la puerta.']}
+];
+const byId = Object.fromEntries(P.map(p => [p.id, p]));
+// Precio con descuento (si tiene) y precio de los kits: 15% menos que por separado
+const unit = (p, vi) => p.off ? Math.round(p.v[vi].p * (1 - p.off / 100) / 100) * 100 : p.v[vi].p;
+P.filter(p => p.items).forEach(k => {
+  const sep = k.items.reduce((s, [id, vi]) => s + unit(byId[id], vi), 0);
+  k.sep = sep; k.off = 0;
+  k.v = [{n:'Kit completo', p: Math.round(sep * 0.85 / 100) * 100, s: Math.min(...k.items.map(([id, vi]) => byId[id].v[vi].s))}];
+});
+const GIFTS = [
+  {id:'g-integral',name:'Sesión Integral',sub:'Encuentro 1 a 1 de 90 minutos, online o en Merlo',price:90000,img:'banner-vela'},
+  {id:'g-habitarte',name:'Habitarte · 1 mes',sub:'Comunidad mensual por Zoom y WhatsApp',price:10000,img:'banner-gift'},
+  {id:'g-libre',name:'Monto a elección',sub:'Para usar en sesiones o en la tienda',price:0,img:'banner-limpieza',amounts:[15000,25000,40000,60000]}
+];
+const FREE_SHIP = 60000;
+const COUPONS = {BIENVENIDA:0.10};
+
+// ================== Utilidades ==================
+const $ = id => document.getElementById(id);
+const money = n => new Intl.NumberFormat('es-AR',{style:'currency',currency:'ARS',maximumFractionDigits:0}).format(n);
+const esc = t => String(t ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const norm = t => t.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+const photo = (src, alt = '', lazy = true) => `<img src="img/${src}.webp" alt="${esc(alt)}"${lazy ? ' loading="lazy"' : ''}>`;
+const minPrice = p => Math.min(...p.v.map((x, i) => unit(p, i)));
+const minBase = p => Math.min(...p.v.map(x => x.p));
+const totalStock = p => p.v.reduce((s, x) => s + x.s, 0);
+const lotus = '<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M24 10c5 5 5 14 0 22-5-8-5-17 0-22z"/><path d="M24 32c-6-1-11-6-12-14 6 0 11 5 12 14z"/><path d="M24 32c6-1 11-6 12-14-6 0-11 5-12 14z"/></svg>';
+let toastT;
+function toast(msg){ const t = $('toast'); t.textContent = msg; t.hidden = false; clearTimeout(toastT); toastT = setTimeout(() => t.hidden = true, 2600); }
+const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+
+// ================== Barra de anuncios y banner ==================
+{
+  const msgs = [...document.querySelectorAll('#announce p')]; let i = 0;
+  setInterval(() => { if (reduce.matches) return; msgs[i].classList.remove('on'); i = (i + 1) % msgs.length; msgs[i].classList.add('on'); }, 4000);
+  const slides = $('slides'), n = slides.children.length; let s = 0, timer;
+  const go = k => { s = (k + n) % n; slides.style.transform = `translateX(-${s * 100}%)`; $('hcount').textContent = `${s + 1} / ${n}`; [...slides.children].forEach((el, j) => el.setAttribute('aria-hidden', j !== s)); };
+  const auto = () => { clearInterval(timer); if (!reduce.matches) timer = setInterval(() => go(s + 1), 6000); };
+  $('hprev').addEventListener('click', () => { go(s - 1); auto(); });
+  $('hnext').addEventListener('click', () => { go(s + 1); auto(); });
+  $('inicio').addEventListener('mouseenter', () => clearInterval(timer));
+  $('inicio').addEventListener('mouseleave', auto);
+  go(0); auto();
+  // Video de marca: se reproduce solo si la persona no pidió reducir el movimiento
+  const v = $('brandvid'), vb = $('vplay');
+  const setBtn = () => { const playing = !v.paused; vb.setAttribute('aria-label', playing ? 'Pausar video' : 'Reproducir video'); vb.innerHTML = playing ? '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>' : '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg>'; };
+  const tryPlay = () => { if (!reduce.matches) v.play().catch(() => {}).finally(setBtn); else { v.pause(); setBtn(); } };
+  vb.addEventListener('click', () => { v.paused ? v.play().catch(() => {}).finally(setBtn) : (v.pause(), setBtn()); });
+  reduce.addEventListener?.('change', tryPlay);
+  tryPlay();
+  // Menú en celular
+  $('mtoggle').addEventListener('click', () => { const o = $('nav').classList.toggle('open'); $('mtoggle').setAttribute('aria-expanded', o); });
+  $('nav').addEventListener('click', e => { if (e.target.closest('a')) { $('nav').classList.remove('open'); $('mtoggle').setAttribute('aria-expanded', 'false'); if ($('view-shop').hidden) showView('shop'); } });
+}
+
+// ================== Tarjeta de producto ==================
+function cardHTML(p) {
+  const out = totalStock(p) === 0, low = !out && p.v.some(x => x.s > 0 && x.s <= 3);
+  const pct = p.sep ? Math.round((1 - p.v[0].p / p.sep) * 100) : p.off;
+  const badges = [pct ? `<span class="badge off">${pct}% OFF</span>` : '', out ? '<span class="badge out">Sin stock</span>' : p.badge ? `<span class="badge">${p.badge}</span>` : low ? '<span class="badge low">Últimas unidades</span>' : ''].join('');
+  const many = p.v.length > 1 && new Set(p.v.map(x => x.p)).size > 1;
+  const pr = minPrice(p), was = p.sep || (p.off ? minBase(p) : 0);
+  return `<article class="pcard"><div class="badges">${badges}</div>
+    <button class="art" type="button" data-open="${p.id}" aria-label="Ver ${esc(p.name)}">${photo(p.id, p.name)}</button>
+    <div class="info"><div class="meta">${CATS[p.cat]}</div><h3><button type="button" data-open="${p.id}">${p.name}</button></h3>
+    <div class="price">${many ? 'Desde ' : ''}${money(pr)}${was ? `<s>${money(was)}</s>` : ''}</div>
+    <div class="cuo">3 cuotas sin interés de ${money(Math.ceil(pr / 3))}<br><b>${money(Math.round(pr * 0.9))}</b> con transferencia</div>
+    <div class="act">${p.v.length > 1 ? `<button class="btn ghost" type="button" data-open="${p.id}">Ver opciones</button>` : `<button class="btn" type="button" data-add="${p.id}" ${out ? 'disabled' : ''}>${out ? 'Sin stock' : 'Comprar'}</button>`}</div></div>
+  </article>`;
+}
+$('best').innerHTML = P.filter(p => p.best).map(cardHTML).join('');
+document.querySelectorAll('[data-rail]').forEach(b => b.addEventListener('click', () => { const t = $(b.dataset.rail); t.scrollBy({ left: +b.dataset.dir * t.clientWidth * 0.8, behavior: 'smooth' }); }));
+
+// ================== Categorías y energías ==================
+$('cats').innerHTML = Object.entries(CATS).map(([k, n]) => `<button type="button" class="cat" data-cat="${k}">${photo(CAT_IMG[k])}<span><small>${P.filter(p => p.cat === k).length} productos</small><b>${n}</b></span></button>`).join('');
+$('ens').innerHTML = Object.entries(INTENTS).map(([k, i]) => `<button type="button" class="en" data-int="${k}">${photo(INTENT_IMG[k])}<b>${i.name}</b><span>${i.desc}</span></button>`).join('');
+$('cats').addEventListener('click', e => { const b = e.target.closest('[data-cat]'); if (!b) return; F.cats = new Set([b.dataset.cat]); F.ints.clear(); syncFilterInputs(); renderGrid(); $('tienda').scrollIntoView({behavior:'smooth'}); });
+$('ens').addEventListener('click', e => { const b = e.target.closest('[data-int]'); if (!b) return; F.ints = new Set([b.dataset.int]); F.cats.clear(); syncFilterInputs(); renderGrid(); $('tienda').scrollIntoView({behavior:'smooth'}); });
+
+// ================== Tienda con filtros ==================
+const F = { q:'', cats:new Set(), ints:new Set(), max:30000, stock:false, sort:'dest' };
+$('f-cat').innerHTML = Object.entries(CATS).map(([k, n]) => `<label class="chk"><input type="checkbox" value="${k}" data-f="cat">${n}<small>${P.filter(p => p.cat === k).length}</small></label>`).join('');
+$('f-int').innerHTML = Object.entries(INTENTS).map(([k, i]) => `<label class="chk"><input type="checkbox" value="${k}" data-f="int">${i.name}</label>`).join('');
+function syncFilterInputs() {
+  document.querySelectorAll('[data-f=cat]').forEach(i => i.checked = F.cats.has(i.value));
+  document.querySelectorAll('[data-f=int]').forEach(i => i.checked = F.ints.has(i.value));
+  $('f-max').value = F.max; $('f-max-out').textContent = money(F.max);
+  $('f-stock').checked = F.stock; $('q').value = F.q; $('sort').value = F.sort;
+}
+$('filters').addEventListener('change', e => {
+  const t = e.target;
+  if (t.dataset.f === 'cat') t.checked ? F.cats.add(t.value) : F.cats.delete(t.value);
+  if (t.dataset.f === 'int') t.checked ? F.ints.add(t.value) : F.ints.delete(t.value);
+  if (t.id === 'f-stock') F.stock = t.checked;
+  renderGrid();
+});
+$('f-max').addEventListener('input', e => { F.max = +e.target.value; $('f-max-out').textContent = money(F.max); renderGrid(); });
+$('q').addEventListener('input', e => { F.q = e.target.value; renderGrid(); });
+$('sort').addEventListener('change', e => { F.sort = e.target.value; renderGrid(); });
+$('hsearch').addEventListener('submit', e => { e.preventDefault(); F.q = $('hq').value; syncFilterInputs(); renderGrid(); $('tienda').scrollIntoView({behavior:'smooth'}); });
+function clearFilters(){ Object.assign(F, {q:'', max:30000, stock:false}); F.cats.clear(); F.ints.clear(); syncFilterInputs(); renderGrid(); }
+$('clear-filters').addEventListener('click', clearFilters);
+$('ftoggle').addEventListener('click', () => { const o = $('filters').classList.toggle('open'); $('ftoggle').setAttribute('aria-expanded', o); });
+$('active').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  const [k, v] = b.dataset.rm.split(':');
+  if (k === 'cat') F.cats.delete(v); if (k === 'int') F.ints.delete(v); if (k === 'q') F.q = ''; if (k === 'max') F.max = 30000; if (k === 'stock') F.stock = false;
+  syncFilterInputs(); renderGrid();
+});
+function renderGrid() {
+  const q = norm(F.q.trim());
+  let list = P.filter(p =>
+    (!q || norm([p.name, p.desc, CATS[p.cat], ...p.int.map(i => INTENTS[i].name), ...p.v.map(x => x.n)].join(' ')).includes(q)) &&
+    (!F.cats.size || F.cats.has(p.cat)) && (!F.ints.size || p.int.some(i => F.ints.has(i))) &&
+    minPrice(p) <= F.max && (!F.stock || totalStock(p) > 0));
+  const s = F.sort;
+  if (s === 'asc') list.sort((a, b) => minPrice(a) - minPrice(b));
+  if (s === 'desc') list.sort((a, b) => minPrice(b) - minPrice(a));
+  if (s === 'az') list.sort((a, b) => a.name.localeCompare(b.name, 'es'));
+  if (s === 'dest') list.sort((a, b) => (b.best || 0) - (a.best || 0));
+  $('grid').innerHTML = list.length ? list.map(cardHTML).join('') : `<div class="empty"><p>No encontramos productos con esos filtros.</p><button class="btn" type="button" data-clear>Ver todos los productos</button></div>`;
+  $('result').textContent = `${list.length} ${list.length === 1 ? 'producto' : 'productos'}`;
+  const chips = [...F.cats].map(c => [`cat:${c}`, CATS[c]]).concat([...F.ints].map(i => [`int:${i}`, INTENTS[i].name]));
+  if (F.q) chips.push(['q:', `“${F.q}”`]); if (F.max < 30000) chips.push(['max:', `Hasta ${money(F.max)}`]); if (F.stock) chips.push(['stock:', 'Con stock']);
+  $('active').innerHTML = chips.map(([k, n]) => `<button type="button" data-rm="${k}" aria-label="Quitar filtro ${esc(n)}">${esc(n)} ×</button>`).join('');
+}
+
+// ================== Kits ==================
+{
+  const kits = P.filter(p => p.items), k0 = kits[0];
+  $('kitwrap').innerHTML = `<div class="kitbig">${photo('banner-limpieza', 'Kit de limpieza energética')}<div class="in"><span class="badge off" style="justify-self:start">Más vendido · ${Math.round((1 - k0.v[0].p / k0.sep) * 100)}% OFF</span><h3>${k0.name}</h3><p>${k0.desc}</p><p style="font-size:20px"><b>${money(k0.v[0].p)}</b> <s style="opacity:.75">${money(k0.sep)}</s></p><div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn light" type="button" data-add="${k0.id}">Comprar kit</button><button class="btn ghost" type="button" data-open="${k0.id}">Ver qué incluye</button></div></div></div>
+  <div class="kitlist">${kits.slice(1).map(k => `<div class="krow">${photo(k.id, k.name)}<div><h3>${k.name}</h3><small>${k.items.map(([id]) => byId[id].name).join(' · ')}</small><span class="save">Ahorrás ${money(k.sep - k.v[0].p)}</span><div class="price" style="margin-top:4px">${money(k.v[0].p)} <s>${money(k.sep)}</s></div></div><button class="btn" type="button" data-open="${k.id}">Ver kit</button></div>`).join('')}</div>`;
+}
+
+// ================== Gift cards ==================
+const giftVis = (g, d = {}) => `<div class="gvis">${photo(g.img, '', false)}<div class="in"><div class="brand">${lotus}Consciencia Akasha</div><div><div class="t">${esc(g.name)}</div>${d.msg !== undefined ? `<div class="m">${d.msg ? '“' + esc(d.msg) + '”' : 'Tu mensaje va a aparecer acá'}</div>` : ''}</div><div class="b"><span>${d.para !== undefined ? `Para ${esc(d.para || '…')}<br>De ${esc(d.de || '…')}` : 'Gift card digital'}</span><b>${d.monto ? money(d.monto) : g.price ? money(g.price) : 'Desde ' + money(g.amounts[0])}</b></div></div></div>`;
+$('gcs').innerHTML = GIFTS.map(g => `<div class="gcard">${giftVis(g)}<h3>${g.name}</h3><p>${g.sub}</p><div><button class="btn" type="button" data-gift="${g.id}">Regalar</button></div></div>`).join('');
+let G = null;
+function openGift(id) {
+  const g = GIFTS.find(x => x.id === id);
+  G = { g, monto: g.price || g.amounts[1], para:'', de:'', msg:'', email:'', fecha: localISO(new Date()) };
+  lastFocus = document.activeElement; $('ov').hidden = false; $('pd').hidden = false; drawGift(); $('pd').querySelector('.x').focus();
+}
+const pad = n => String(n).padStart(2, '0');
+const localISO = d => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+function drawGift() {
+  const { g } = G;
+  $('pd').innerHTML = `<button class="x" type="button" data-close-pd aria-label="Cerrar">×</button>
+  <div class="pdg"><div><div id="gprev">${giftVis(g, G)}</div><p style="color:var(--soft);font-size:14px;margin:14px 0 0">Así la va a recibir por mail. Vale por 6 meses desde la fecha de envío.</p></div>
+  <form class="gform" id="gform" novalidate><div class="meta">Gift card</div><h2 id="pd-title" style="font-size:40px">${g.name}</h2><p style="margin:0;color:var(--soft)">${g.sub}</p>
+    ${g.amounts ? `<div><label>Monto</label><div class="amts">${g.amounts.map(a => `<button type="button" data-amt="${a}" aria-pressed="${G.monto === a}">${money(a)}</button>`).join('')}</div></div>` : `<div class="price">${money(g.price)}</div>`}
+    <div class="two"><div><label for="g-para">Para</label><input id="g-para" maxlength="40" placeholder="Nombre de quien la recibe" value="${esc(G.para)}"></div><div><label for="g-de">De</label><input id="g-de" maxlength="40" placeholder="Tu nombre" value="${esc(G.de)}"></div></div>
+    <div><label for="g-msg">Mensaje</label><textarea id="g-msg" maxlength="140" placeholder="Para que te regales un momento para vos…">${esc(G.msg)}</textarea></div>
+    <div class="two"><div><label for="g-email">Mail de quien la recibe</label><input id="g-email" type="email" placeholder="nombre@mail.com" value="${esc(G.email)}"></div><div><label for="g-date">Fecha de envío</label><input id="g-date" type="date" min="${localISO(new Date())}" value="${G.fecha}"></div></div>
+    <p class="err" id="g-err" role="alert"></p>
+    <button class="btn" type="submit">Agregar al carrito · ${money(G.monto)}</button>
+  </form></div>`;
+}
+$('gcs').addEventListener('click', e => { const b = e.target.closest('[data-gift]'); if (b) openGift(b.dataset.gift); });
+
+// ================== Carrito ==================
+let cart = [];
+try { cart = JSON.parse(localStorage.getItem('akasha-cart-2') || '[]'); } catch (e) {}
+const saveCart = () => { try { localStorage.setItem('akasha-cart-2', JSON.stringify(cart)); } catch (e) {} };
+function lineInfo(l) {
+  if (l.gift) return { name: `Gift card · ${l.gift.tipo}`, sub: `Para ${l.gift.para}${l.gift.de ? ' · de ' + l.gift.de : ''}`, unit: l.gift.monto, max: 5, img: photo(l.gift.img) };
+  const p = byId[l.id], v = p.v[l.vi];
+  return { name: p.name, sub: p.v.length > 1 || p.cat === 'kits' ? v.n : CATS[p.cat], unit: unit(p, l.vi), max: v.s, img: photo(p.id) };
+}
+function addToCart(id, vi = 0, qty = 1) {
+  const p = byId[id], v = p.v[vi];
+  if (!v || v.s === 0) return toast('Esa opción está sin stock');
+  const line = cart.find(l => l.id === id && l.vi === vi), have = line ? line.qty : 0, n = Math.min(qty, v.s - have);
+  if (n <= 0) return toast(`No hay más stock de ${p.name}`);
+  if (line) line.qty += n; else cart.push({ id, vi, qty: n });
+  saveCart(); renderCart(); toast(`Agregaste ${p.name}${p.v.length > 1 ? ' · ' + v.n : ''}`);
+}
+const merchTotal = () => cart.filter(l => !l.gift).reduce((s, l) => s + lineInfo(l).unit * l.qty, 0);
+const cartTotal = () => cart.reduce((s, l) => s + lineInfo(l).unit * l.qty, 0);
+function renderCart() {
+  const n = cart.reduce((s, l) => s + l.qty, 0);
+  $('cart-count').textContent = n; $('cart-count').hidden = n === 0; $('open-cart').setAttribute('aria-label', `Abrir carrito, ${n} productos`);
+  const merch = merchTotal(), left = FREE_SHIP - merch;
+  const bar = cart.some(l => !l.gift) ? `<div class="shipbar">${left > 0 ? `Te faltan <b>${money(left)}</b> para el envío gratis` : '¡Tenés <b>envío gratis</b>!'}<div class="track2"><div class="fill" style="width:${Math.min(100, merch / FREE_SHIP * 100)}%"></div></div></div>` : '';
+  $('drawer-body').innerHTML = cart.length ? bar + cart.map((l, i) => { const info = lineInfo(l);
+    return `<div class="cline">${info.img}<div><b>${esc(info.name)}</b><small>${esc(info.sub)}</small>
+      <div class="crow"><button type="button" data-dec="${i}" aria-label="Quitar uno">−</button><output>${l.qty}</output><button type="button" data-inc="${i}" aria-label="Sumar uno" ${l.qty >= info.max ? 'disabled' : ''}>+</button><span class="amt">${money(info.unit * l.qty)}</span></div>
+      <div class="crow"><button type="button" class="rm" data-rm-line="${i}">Eliminar</button></div></div></div>`; }).join('')
+    : `<div style="text-align:center;padding:40px 0"><p>Tu carrito está vacío.</p><a class="btn" href="#tienda" data-close>Ver productos</a></div>`;
+  $('drawer-foot').innerHTML = cart.length ? `<div class="dsub"><span>Subtotal</span><span>${money(cartTotal())}</span></div><p style="margin:0;color:var(--soft);font-size:14px">Envío y descuentos se calculan en el siguiente paso.</p><button class="btn" type="button" id="go-checkout">Iniciar compra</button>` : '';
+}
+$('drawer-body').addEventListener('click', e => {
+  const b = e.target.closest('button,[data-close]'); if (!b) return;
+  if (b.hasAttribute('data-close')) return closeCart();
+  const d = b.dataset;
+  if (d.inc !== undefined) { const l = cart[d.inc]; if (l.qty < lineInfo(l).max) l.qty++; }
+  else if (d.dec !== undefined) { const l = cart[d.dec]; l.qty--; if (l.qty <= 0) cart.splice(d.dec, 1); }
+  else if (d.rmLine !== undefined) cart.splice(d.rmLine, 1);
+  else return;
+  saveCart(); renderCart();
+});
+let lastFocus;
+function openCart(){ lastFocus = document.activeElement; renderCart(); $('ov').hidden = false; $('drawer').hidden = false; $('close-cart').focus(); }
+function closeCart(){ $('ov').hidden = true; $('drawer').hidden = true; lastFocus?.focus?.(); }
+$('open-cart').addEventListener('click', openCart);
+$('close-cart').addEventListener('click', closeCart);
+$('drawer-foot').addEventListener('click', e => { if (e.target.id === 'go-checkout') { closeCart(); showView('checkout'); } });
+document.addEventListener('click', e => {
+  if (e.target.closest('#grid [data-clear]')) return clearFilters();
+  const a = e.target.closest('[data-add]'), o = e.target.closest('[data-open]');
+  if (a && !a.closest('#pd')) addToCart(a.dataset.add, 0);
+  else if (o && !o.closest('#pd')) openProduct(o.dataset.open);
+});
+
+// ================== Ficha de producto ==================
+let cur = null;
+function openProduct(id) {
+  const p = byId[id]; if (!p) return;
+  G = null; cur = { p, vi: Math.max(0, p.v.findIndex(x => x.s > 0)), qty: 1, tab: 'desc', view: 0 };
+  if ($('pd').hidden) { lastFocus = document.activeElement; $('ov').hidden = false; $('pd').hidden = false; }
+  drawProduct(); $('pd').scrollTop = 0; $('pd').querySelector('.x').focus();
+}
+function drawProduct() {
+  const { p, vi, qty, tab, view } = cur, v = p.v[vi], pr = unit(p, vi);
+  const views = [...new Set([p.id, LIFE[p.int[0]], p.int[1] ? LIFE[p.int[1]] : null].filter(Boolean))];
+  const st = v.s === 0 ? '<p class="stock no">Sin stock en esta opción</p>' : v.s <= 3 ? `<p class="stock low">¡Últimas ${v.s} unidades!</p>` : '<p class="stock ok">Disponible · Envío en 24 a 72 h hábiles</p>';
+  const tabs = { desc: `<p style="margin:0">${p.desc}</p>${p.items ? `<p style="margin:10px 0 4px;font-weight:600;color:var(--ink)">Incluye:</p><ul>${p.items.map(([i, x]) => `<li>${byId[i].name}${byId[i].v.length > 1 ? ' (' + byId[i].v[x].n + ')' : ''}</li>`).join('')}</ul>` : ''}`,
+    uso: `<ul>${p.uso.map(u => `<li>${u}</li>`).join('')}</ul>`,
+    envio: `<ul><li>Retiro gratis en Merlo, coordinando por WhatsApp.</li><li>Envío a domicilio a todo el país: el costo se calcula con tu código postal.</li><li>Envío gratis en compras desde ${money(FREE_SHIP)}.</li></ul>` };
+  const related = P.filter(x => x.id !== p.id && x.int.some(i => p.int.includes(i))).slice(0, 4);
+  const label = { sahumerios:'Aroma', velas:'Energía', sprays:'Tamaño', cristales:'Tamaño' }[p.cat] || 'Opción';
+  $('pd').innerHTML = `<button class="x" type="button" data-close-pd aria-label="Cerrar">×</button>
+  <div class="pdg"><div><div class="big">${photo(views[view], p.name, false)}</div>
+    ${views.length > 1 ? `<div class="thumbs" role="group" aria-label="Fotos del producto">${views.map((s, i) => `<button type="button" data-view="${i}" aria-pressed="${i === view}" aria-label="Foto ${i + 1}">${photo(s)}</button>`).join('')}</div>` : ''}</div>
+  <div class="pdi"><div class="meta">${CATS[p.cat]} · ${p.int.map(i => INTENTS[i].name).join(' · ')}</div>
+    <h2 id="pd-title">${p.name}</h2>
+    <div class="price">${money(pr)}${p.sep ? ` <s>${money(p.sep)}</s>` : p.off ? ` <s>${money(v.p)}</s> <span class="badge off">${p.off}% OFF</span>` : ''}</div>
+    <div class="cuo" style="margin-bottom:12px">3 cuotas sin interés de ${money(Math.ceil(pr / 3))} · <b>${money(Math.round(pr * 0.9))}</b> con transferencia</div>
+    ${p.sep ? `<span class="save">Ahorrás ${money(p.sep - pr)} frente a comprar por separado</span>` : ''}
+    ${p.v.length > 1 ? `<p style="margin:12px 0 0;font-weight:500">${label}</p><div class="vars">${p.v.map((x, i) => `<button type="button" data-vi="${i}" aria-pressed="${i === vi}" ${x.s === 0 ? 'disabled' : ''}>${x.n}${new Set(p.v.map(y => y.p)).size > 1 ? ' · ' + money(unit(p, i)) : ''}</button>`).join('')}</div>` : '<div style="height:12px"></div>'}
+    ${st}
+    <div class="buy"><div class="crow" style="margin:0"><button type="button" data-q="-1" aria-label="Menos">−</button><output aria-live="polite">${qty}</output><button type="button" data-q="1" aria-label="Más">+</button></div>
+      <button class="btn" type="button" data-pd-add ${v.s === 0 ? 'disabled' : ''} style="flex:1">Agregar al carrito · ${money(pr * qty)}</button></div>
+    <div class="tabs" role="tablist">${[['desc', 'Descripción'], ['uso', 'Cómo usarlo'], ['envio', 'Envío']].map(([k, n]) => `<button type="button" role="tab" data-tab="${k}" aria-selected="${tab === k}">${n}</button>`).join('')}</div>
+    <div class="tabp" role="tabpanel">${tabs[tab]}</div>
+  </div></div>
+  ${related.length ? `<div class="rel"><h3>Combina con</h3><div class="relg">${related.map(r => `<button type="button" data-rel="${r.id}">${photo(r.id)}<span>${r.name}<br>${money(minPrice(r))}</span></button>`).join('')}</div></div>` : ''}`;
+}
+$('pd').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  const d = b.dataset;
+  if (d.closePd !== undefined) return closeProduct();
+  if (G) { if (d.amt) { G.monto = +d.amt; readGift(); drawGift(); $('pd').querySelector(`[data-amt="${d.amt}"]`)?.focus(); } return; }
+  if (d.vi !== undefined) { cur.vi = +d.vi; cur.qty = 1; }
+  else if (d.q) cur.qty = Math.max(1, Math.min(cur.p.v[cur.vi].s || 1, cur.qty + +d.q));
+  else if (d.tab) cur.tab = d.tab;
+  else if (d.view !== undefined) cur.view = +d.view;
+  else if (d.pdAdd !== undefined) { addToCart(cur.p.id, cur.vi, cur.qty); closeProduct(); return; }
+  else if (d.rel) { openProduct(d.rel); return; }
+  else return;
+  const key = Object.keys(d)[0], val = d[key];
+  drawProduct();
+  $('pd').querySelector(`[data-${key.replace(/[A-Z]/g, m => '-' + m.toLowerCase())}="${val}"]`)?.focus();
+});
+function readGift() { if (!G || !$('g-para')) return; G.para = $('g-para').value.trim(); G.de = $('g-de').value.trim(); G.msg = $('g-msg').value.trim(); G.email = $('g-email').value.trim(); G.fecha = $('g-date').value; }
+$('pd').addEventListener('input', () => { if (!G) return; readGift(); $('gprev').innerHTML = giftVis(G.g, G); });
+$('pd').addEventListener('submit', e => {
+  if (e.target.id !== 'gform') return;
+  e.preventDefault(); readGift();
+  const err = $('g-err');
+  if (!G.para) { err.textContent = 'Escribí el nombre de quien la recibe.'; return $('g-para').focus(); }
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(G.email)) { err.textContent = 'Revisá el mail: ahí le llega la gift card.'; return $('g-email').focus(); }
+  cart.push({ qty: 1, gift: { tipo: G.g.name, monto: G.monto, para: G.para, de: G.de, msg: G.msg, email: G.email, fecha: G.fecha, img: G.g.img } });
+  saveCart(); renderCart(); toast(`Gift card para ${G.para} agregada`); closeProduct();
+});
+function closeProduct(){ $('pd').hidden = true; G = null; $('ov').hidden = $('drawer').hidden; lastFocus?.focus?.(); }
+$('ov').addEventListener('click', () => { if (!$('pd').hidden) closeProduct(); else closeCart(); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape') { if (!$('pd').hidden) closeProduct(); else if (!$('drawer').hidden) closeCart(); } });
+
+// ================== Guía y newsletter (simulado) ==================
+$('nl').addEventListener('submit', e => {
+  e.preventDefault();
+  const m = $('nl-email').value.trim();
+  $('nlmsg').textContent = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(m) ? `¡Listo! En el sitio real, la guía llegaría a ${m}.` : 'Revisá tu mail.';
+});
+$('iggrid').innerHTML = ['amatista', 'kit-calma', 'palo-santo', 'vela-cristal', 'cuarzo-rosa', 'kit-limpieza'].map(s => `<a href="https://www.instagram.com/conscienciaakasha/" target="_blank" rel="noopener" aria-label="Ver Instagram de Consciencia Akasha">${photo(s)}</a>`).join('');
+
+// ================== Checkout ==================
+const CO = { ship: 'retiro', zone: null, pay: 'mp', code: '' };
+function zoneFor(cp) {
+  const n = +cp;
+  if ([1716, 1718, 1721, 1722, 1723].includes(n)) return { name: 'Merlo y alrededores', price: 3500, days: '24 a 48 h hábiles' };
+  if (n >= 1000 && n <= 1499) return { name: 'CABA', price: 7500, days: '3 a 5 días hábiles' };
+  if (n >= 1500 && n <= 1999) return { name: 'Gran Buenos Aires', price: 6500, days: '2 a 4 días hábiles' };
+  if (n >= 2000 && n <= 9999) return { name: 'Interior del país', price: 11900, days: '5 a 8 días hábiles' };
+  return null;
+}
+function calc() {
+  const merch = merchTotal(), gifts = cartTotal() - merch;
+  const off = Math.round(merch * (COUPONS[CO.code] || 0));
+  const tr = CO.pay === 'transfer' ? Math.round((merch - off) * 0.10) : 0;
+  const onlyGifts = merch === 0;
+  let ship = 0;
+  if (!onlyGifts && CO.ship === 'envio') ship = CO.zone ? (merch >= FREE_SHIP ? 0 : CO.zone.price) : null;
+  return { merch, gifts, off, tr, ship, total: merch + gifts - off - tr + (ship || 0), onlyGifts };
+}
+function drawSummary() {
+  const c = calc();
+  $('sum-lines').innerHTML = cart.map(l => { const i = lineInfo(l); return `<div class="sline">${i.img}<span><b>${l.qty} × ${esc(i.name)}</b><small>${esc(i.sub)}</small></span><b>${money(i.unit * l.qty)}</b></div>`; }).join('');
+  $('sum-tot').innerHTML = `<div><span>Productos</span><span>${money(c.merch + c.gifts)}</span></div>
+    ${c.off ? `<div class="off"><span>Cupón ${esc(CO.code)}</span><span>−${money(c.off)}</span></div>` : ''}
+    ${c.tr ? `<div class="off"><span>10% por transferencia</span><span>−${money(c.tr)}</span></div>` : ''}
+    ${c.onlyGifts ? '<div><span>Entrega</span><span>Digital, por mail</span></div>' : `<div><span>Envío</span><span>${CO.ship === 'retiro' ? 'Gratis (retiro)' : c.ship === null ? 'Ingresá tu CP' : c.ship === 0 ? 'Gratis' : money(c.ship)}</span></div>`}
+    <div class="grand"><span>Total</span><span>${money(c.total)}</span></div>
+    ${CO.pay === 'card' ? `<div class="cuotas">3 cuotas sin interés de ${money(Math.ceil(c.total / 3))}</div>` : ''}`;
+  $('ship-step').hidden = c.onlyGifts; $('pay-n').textContent = c.onlyGifts ? '2' : '3';
+  $('cp-box').hidden = CO.ship !== 'envio';
+  $('ship-price').textContent = CO.zone ? (c.merch >= FREE_SHIP ? 'Gratis' : money(CO.zone.price)) : '—';
+}
+$('checkout').addEventListener('change', e => { if (e.target.name === 'ship') CO.ship = e.target.value; if (e.target.name === 'pay') CO.pay = e.target.value; drawSummary(); });
+$('c-cp').addEventListener('input', e => {
+  e.target.value = e.target.value.replace(/\D/g, '').slice(0, 4);
+  CO.zone = e.target.value.length === 4 ? zoneFor(e.target.value) : null;
+  $('cp-msg').textContent = e.target.value.length < 4 ? '' : CO.zone ? `${CO.zone.name}: ${merchTotal() >= FREE_SHIP ? 'envío gratis' : money(CO.zone.price)} · llega en ${CO.zone.days}` : 'No encontramos ese código postal. Revisalo.';
+  drawSummary();
+});
+$('coupon').addEventListener('submit', e => {
+  e.preventDefault();
+  const c = $('c-code').value.trim().toUpperCase(), m = $('c-msg');
+  if (COUPONS[c]) { CO.code = c; m.className = 'cmsg ok'; m.textContent = `Cupón ${c} aplicado: ${COUPONS[c] * 100}% en productos.`; }
+  else { CO.code = ''; m.className = 'cmsg bad'; m.textContent = c ? 'Ese cupón no es válido.' : 'Escribí un cupón.'; }
+  drawSummary();
+});
+$('checkout').addEventListener('submit', e => {
+  e.preventDefault();
+  const err = $('c-err'), c = calc();
+  const nombre = $('c-nombre').value.trim(), email = $('c-email').value.trim(), tel = $('c-tel').value.replace(/\D/g, '');
+  if (!cart.length) { err.textContent = 'Tu carrito está vacío.'; return; }
+  if (nombre.length < 3) { err.textContent = 'Escribí tu nombre y apellido.'; return $('c-nombre').focus(); }
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { err.textContent = 'Revisá tu mail.'; return $('c-email').focus(); }
+  if (tel.length < 8) { err.textContent = 'Dejanos un celular para coordinar la entrega.'; return $('c-tel').focus(); }
+  if (!c.onlyGifts && CO.ship === 'envio') {
+    if (!CO.zone) { err.textContent = 'Ingresá un código postal válido para calcular el envío.'; return $('c-cp').focus(); }
+    if ($('c-dir').value.trim().length < 5) { err.textContent = 'Completá la dirección de entrega.'; return $('c-dir').focus(); }
+  }
+  err.textContent = '';
+  const order = 'AK-' + String(Date.now()).slice(-6);
+  const payName = { mp: 'Mercado Pago', card: 'Tarjeta de crédito (3 cuotas sin interés)', transfer: 'Transferencia bancaria (10% off)' }[CO.pay];
+  const ent = c.onlyGifts ? 'Entrega digital por mail' : CO.ship === 'retiro' ? 'Retiro en Merlo: te escribimos por WhatsApp para coordinar' : `Envío a ${esc($('c-dir').value.trim())} (${CO.zone.name}) · llega en ${CO.zone.days}`;
+  $('done-msg').textContent = `Gracias, ${nombre.split(' ')[0]}. Te enviamos el detalle a ${email}.`;
+  $('receipt').innerHTML = `<div class="num">Pedido ${order}</div><p style="margin:6px 0">${ent}</p><p style="margin:0 0 12px;color:var(--soft)">Pago: ${payName}</p>${$('sum-lines').innerHTML}<div class="tot">${$('sum-tot').innerHTML}</div>`;
+  cart = []; saveCart(); renderCart();
+  Object.assign(CO, { code: '', zone: null }); $('checkout').reset(); $('c-code').value = '';
+  showView('done'); $('done-title').focus();
+});
+
+// ================== Vistas ==================
+function showView(v) {
+  $('view-shop').hidden = v !== 'shop'; $('view-checkout').hidden = v !== 'checkout'; $('view-done').hidden = v !== 'done';
+  if (v === 'checkout') { CO.ship = document.querySelector('input[name=ship]:checked')?.value || 'retiro'; drawSummary(); }
+  window.scrollTo(0, 0);
+}
+$('back-shop').addEventListener('click', e => { e.preventDefault(); showView('shop'); $('tienda').scrollIntoView(); });
+$('done-back').addEventListener('click', e => { e.preventDefault(); showView('shop'); });
+document.querySelectorAll('.logo, .foot a[href^="#"]').forEach(a => a.addEventListener('click', () => { if ($('view-shop').hidden) showView('shop'); }));
+
+syncFilterInputs(); renderGrid(); renderCart();
+addEventListener('claude:export', e => e.detail?.setRows?.('#grid', P.map(p => ({ Producto: p.name, Categoría: CATS[p.cat], Energía: p.int.map(i => INTENTS[i].name).join(', '), Precio: money(minPrice(p)) }))));
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('#checkout input').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+<a href="../../index.html" class="mp-back" style="position:fixed;left:14px;bottom:14px;z-index:9999;display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border-radius:999px;background:#1b1530;color:#fff;font:600 13px/1 system-ui,-apple-system,Segoe UI,sans-serif;text-decoration:none;box-shadow:0 6px 18px rgba(0,0,0,.3);cursor:pointer">&larr; Portfolio de Marilú</a>
+</body>
+</html>
