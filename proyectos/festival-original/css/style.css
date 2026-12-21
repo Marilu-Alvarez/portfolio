@@ -1,0 +1,564 @@
+@import url('https://fonts.googleapis.com/css2?family=Alan+Sans:wght@300..900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Ultra&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Anta&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Quicksand:wght@300..700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Goldman:wght@400;700&display=swap');
+
+body {
+    padding: 0 20px;
+    position: relative;
+    z-index: 1;
+}
+
+.imgTitulo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    max-width: 900px;
+    margin: 0 auto;
+
+}
+
+#encabezado {
+    font-family: "Goldam", sans-serif;
+    text-align: center;
+    font-size: 40px;
+    margin-bottom: 5px;
+    color: black;
+    text-shadow: 2px 2px 4px rgba(243, 187, 119, 0.5);
+}
+
+
+.menu-principal summary {
+    font-size: 30px;
+    cursor: pointer;
+    user-select: none;
+    list-style: none;
+}
+
+.Menu {
+
+    display: flex;
+    gap: 100px;
+    font-size: 20px;
+    list-style-image: url(../imagenes/boton-de-play.png);
+    text-align: center;
+}
+
+.Menu li a:hover {
+    background-color: #5056d4;
+    color: white;
+}
+
+.Menu li a {
+    font-size: 30px;
+    font-family: "Ultra", sans-serif;
+    color: #B6F500;
+    text-shadow: 2px 2px 4px rgba(22, 22, 22, 0.5);
+    text-decoration: none;
+}
+
+
+
+a {
+    text-decoration: none;
+    color: black;
+}
+
+.fondo {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: url(../imagenes/fondo.png);
+    background-size: cover;
+    background-repeat: no-repeat;
+    filter: brightness(100%);
+    z-index: -1;
+}
+
+.logoMelodias1 {
+    width: auto;
+    float: right;
+}
+
+h2 {
+    font-family: "Anta", sans-serif;
+    font-size: 40px;
+    margin-bottom: 5px;
+    color: #ff6600;
+    text-shadow: 2px 2px 4px rgba(243, 187, 119, 0.5);
+
+}
+
+h3,
+h4 {
+    font-size: 30px;
+    font-family: "Alan Sans", sans-serif;
+    text-shadow: 2px 2px 4px rgba(243, 187, 119, 0.5);
+}
+
+hr {
+    border: none;
+    box-shadow: 0 5px 5px -5px #333;
+    border-radius: 5px;
+    height: 3px;
+    border-top: 5px dotted #f59f75;
+}
+
+main {
+    max-width: 1200px;
+    margin: 20px auto;
+    padding: 0 20px;
+    background-color: rgba(211, 204, 239, 0.85);
+
+    border-radius: 15px;
+    box-shadow: 0 0 25px rgba(211, 202, 247, 0.2);
+
+}
+
+section {
+    margin-bottom: 50px;
+    padding: 20px;
+    border-radius: 15px;
+    box-shadow: 0 0 20px rgba(102, 255, 204, 0.1);
+}
+
+article {
+    padding: 15px;
+    margin-top: 20px;
+}
+
+p {
+    text-align: justify;
+    font-family: "Quicksand", sans-serif;
+    font-weight: bold;
+    font-size: 20px;
+
+}
+
+/* Estilos de Imágenes y Multimedia */
+.plano-festival {
+    display: grid;
+    grid-template-columns: repeat(2, 2fr);
+    grid-template-rows: repeat(1, 2fr);
+    gap: 30px;
+    padding: 40px;
+}
+
+.Recuerdos {
+    display: grid;
+    grid-template-columns: repeat(2, 2fr);
+    grid-template-rows: repeat(2, 2fr);
+    gap: 30px;
+    padding: 40px;
+    margin-top: 5px;
+    padding-top: 0;
+}
+
+.item-festival {
+    display: flex;
+    flex-direction: column;
+    align-items: center;/
+}
+
+.item-festival img,
+.item-festival2 img {
+    width: 100%;
+    max-height: 300px;
+    border-radius: 5px;
+    padding: 10px;
+    border-bottom: 2px solid #ccc;
+    background: rgba(231, 207, 241, 0.9);
+    box-shadow: 0 0 15px rgba(235, 52, 125, 0.2);
+}
+
+.artistas {
+    display: grid;
+    grid-template-columns: repeat(2, 2fr);
+    grid-template-rows: repeat(2, 2fr);
+    gap: 30px;
+    margin-bottom: 0;
+    padding-bottom: 0;
+}
+
+.item-artistas {
+    display: flex;
+    flex-direction: column;
+    align-items: center;/
+}
+
+.item-artistas h3 {
+    margin-bottom: 5px;
+}
+
+.item-artistas p {
+    margin-bottom: 10px;
+    margin-top: 5px;
+}
+
+.item-artistas img {
+    width: 100%;
+    max-height: 300px;
+    border-radius: 5px;
+    padding: 10px;
+    border-bottom: 2px solid #ccc;
+    background: rgba(231, 207, 241, 0.9);
+    box-shadow: 0 0 15px rgba(235, 52, 125, 0.2);
+    margin-top: 0;
+}
+
+span {
+    color: #ff6600
+}
+
+.titulo-icono {
+    background: url("../imagenes/musica.png") no-repeat left center;
+    padding-left: 35px;
+    background-size: 30px;
+}
+
+.titulo-ubicacion {
+    background: url("../imagenes/ubicacion.png") no-repeat left center;
+    padding-left: 35px;
+    background-size: 30px;
+}
+
+.ubicacion-icono {
+    background: url("../imagenes/alfiler.png") no-repeat left center;
+    padding-left: 35px;
+    background-size: 30px;
+}
+
+.ubicacion-icono a:hover {
+    background-color: #5056d4;
+    color: white;
+
+}
+
+.fecha-icono {
+    background: url("../imagenes/fecha.png") no-repeat left center;
+    padding-left: 35px;
+    background-size: 30px;
+}
+
+.entradas-icono {
+    background: url("../imagenes/boleto.png") no-repeat left center;
+    padding-left: 35px;
+    background-size: 30px;
+}
+
+iframe,
+audio {
+    display: block;
+    width: 100%;
+    border-radius: 10px;
+    margin: 20px 0;
+}
+
+.video_festival {
+    width: 520px;
+    margin-left: auto;
+    margin-right: auto;
+    max-width: 100%;
+    margin-top: 5px;
+    margin-bottom: 5px;
+}
+
+.video_festival h3 {
+    margin-bottom: 0;
+    text-align: center;
+}
+
+
+/* Aside (Barra lateral) */
+aside {
+    float: right;
+    width: 30%;
+    padding: 15px;
+    background-color: rgba(231, 207, 241, 0.9);
+    border-radius: 10px;
+    margin-left: 20px;
+    margin-bottom: 20px;
+    text-align: center;
+    box-shadow: 0 0 15px rgba(235, 52, 125, 0.2);
+}
+
+/* Pie de Página (Footer) */
+footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: #FFDB00;
+    color: black;
+    font-size: 18px;
+    font-family: "Anta", sans-serif;
+    padding-bottom: 5px;
+    padding-top: 10px;
+    border-top: 3px solid black;
+    text-align: right;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+
+}
+
+.textoFooter p {
+    margin-top: 5px;
+    margin-bottom: 5px;
+}
+
+.logoMelodias1 {
+    width: 200px;
+    float: left;
+    height: auto;
+}
+
+.redes-sociales {
+    margin-top: 10px;
+}
+
+.redes-sociales a {
+    margin: 0 5px;
+    display: inline-block;
+}
+
+.redes-sociales a:hover img {
+    transform: scale(1.2);
+    transition: 0.3s;
+}
+
+a img:hover {
+    background: yellow;
+    padding: 5px;
+    border-radius: 6px;
+
+}
+/* =========================
+   📱 RESPONSIVE MOBILE
+========================= */
+@media (max-width: 768px) {
+
+    body {
+        padding: 0 10px;
+    }
+
+    main {
+        padding: 10px;
+    }
+
+    section {
+        padding: 15px 10px;
+    }
+
+    h1 {
+        font-size: 28px;
+    }
+
+    h2 {
+        font-size: 26px;
+    }
+
+    h3, h4 {
+        font-size: 20px;
+    }
+
+    p {
+        font-size: 16px;
+    }
+
+    /* Menú */
+    .Menu {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .Menu li a {
+        font-size: 22px;
+    }
+
+    /* Grillas a una sola columna */
+    .artistas,
+    .plano-festival,
+    .Recuerdos {
+        grid-template-columns: 1fr;
+        padding: 10px;
+        gap: 20px;
+    }
+
+    /* Aside abajo, no al costado */
+    aside {
+        float: none;
+        width: 100%;
+        margin: 20px 0;
+    }
+
+    /* Videos e iframes */
+    iframe,
+    video,
+    audio {
+        width: 100%;
+        height: auto;
+    }
+
+    /* Footer en columna */
+    footer {
+        flex-direction: column;
+        text-align: center;
+        gap: 10px;
+    }
+
+    .logoMelodias1 {
+        width: 150px;
+        margin: 0 auto;
+        float: none;
+    }
+}
+/* =========================
+
+
+/* título siempre negro */
+#encabezado {
+    color: black;
+}
+
+/* Mantener animaciones de scroll existentes */
+.animado {
+    opacity: 0;
+    transform: translateY(100px) rotateX(15deg);
+    transition: all 1s ease-out;
+}
+
+.animado.visible {
+    opacity: 1;
+    transform: translateY(0) rotateX(0);
+}
+
+/* Zoom a imágenes */
+.zoom-hover {
+    transition: transform 0.5s ease, box-shadow 0.5s ease, filter 0.5s ease;
+}
+
+.zoom-hover:hover {
+    transform: scale(1.15) rotate(-2deg);
+    filter: brightness(1.2) saturate(1.3);
+    box-shadow: 0 0 25px rgba(255, 255, 255, 0.9);
+}
+/* ✨ Logo titilante */
+.logoMelodias1 {
+    animation: titilar 2s infinite alternate;
+}
+
+@keyframes titilar {
+    0% { opacity: 0.6; filter: brightness(0.8); }
+    50% { opacity: 1; filter: brightness(1.2) drop-shadow(0 0 8px gold); }
+    100% { opacity: 0.8; filter: brightness(1) drop-shadow(0 0 5px white); }
+}
+/* ✨ Efecto de iluminación solo para h1 */
+h2:hover {
+    color: #ffdd55; /* color cálido tipo luz */
+    text-shadow: 
+        0 0 5px #fff,
+        0 0 10px #fff,
+        0 0 20px #ffdd55,
+        0 0 30px #ffdd55,
+        0 0 40px #ffdd55;
+    transition: all 0.3s ease-in-out;
+    cursor: pointer;
+}
+/* ✨ Animación de entrada para h1 */
+h1 {
+    opacity: 0; /* empieza invisible */
+    transform: scale(0.8) translateY(-30px); /* pequeño zoom y desplazamiento */
+    transition: all 1s ease-out;
+}
+
+h1.visible {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+}
+
+/* Contenedor de luces alrededor del h1 */
+h1 .foco {
+    position: absolute;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #fffacd; /* color de luz amarilla suave */
+    box-shadow: 0 0 8px #fffacd, 0 0 15px #fffacd;
+    pointer-events: none;
+    opacity: 0;
+    animation: destelloFoco 2s infinite;
+    z-index: -1;
+}
+
+
+/* ✨ Efecto flotante real al pasar el mouse */
+.item-artistas img,
+.item-festival img,
+.item-festival2 img {
+    transition: transform 0.5s ease, box-shadow 0.5s ease, filter 0.5s ease;
+    cursor: pointer;
+}
+
+.item-artistas img:hover,
+.item-festival img:hover,
+.item-festival2 img:hover {
+    transform: translateY(-20px) scale(1.1); /* flota hacia arriba */
+    box-shadow: 0 20px 30px rgba(0,0,0,0.3), 0 0 20px rgba(255,255,255,0.6);
+    filter: brightness(1.2) saturate(1.2);
+}
+/* ✨ Título principal llamativo */
+h1 {
+    font-family: "Goldman", sans-serif;
+    font-size: 60px;
+    text-align: center;
+    color: #ffdd55; /* color base dorado */
+    text-shadow: 
+        0 0 10px #fffacd,
+        0 0 20px #ffdd55,
+        0 0 30px #ffc107,
+        0 0 40px #ffeb3b,
+        0 0 50px #fffacd;
+    opacity: 0;
+    transform: scale(0.9) translateY(-20px);
+    transition: all 1s ease-out;
+    animation: pulsarTitulo 2.5s infinite alternate;
+}
+
+/* Cuando el h1 se hace visible */
+h1.visible {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+}
+
+/* Animación de pulsación suave y resplandor */
+@keyframes pulsarTitulo {
+    0% {
+        text-shadow: 
+            0 0 10px #fffacd,
+            0 0 20px #ffdd55,
+            0 0 30px #ffc107,
+            0 0 40px #ffeb3b,
+            0 0 50px #fffacd;
+        transform: scale(1) translateY(0);
+    }
+    50% {
+        text-shadow: 
+            0 0 15px #fffacd,
+            0 0 25px #ffdd55,
+            0 0 35px #ffc107,
+            0 0 50px #ffeb3b,
+            0 0 60px #fffacd;
+        transform: scale(1.05) translateY(-5px);
+    }
+    100% {
+        text-shadow: 
+            0 0 10px #fffacd,
+            0 0 20px #ffdd55,
+            0 0 30px #ffc107,
+            0 0 40px #ffeb3b,
+            0 0 50px #fffacd;
+        transform: scale(1) translateY(0);
+    }
+}

@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <link rel="stylesheet" href="./css/style3.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contacto</title>
+</head>
+
+<body>
+    <div class="fondo"></div>
+    <header>
+        <div class="imgTitulo">
+            <h1 id="tituloFestival">Festival Melodías al Aire
+                <img src="./imagenes/logoFestival.png" alt="logoMelodias1" class="logoMelodias1" height="100">
+            </h1>
+        </div>
+
+        <nav class="menu-principal">
+            <details>
+                <summary>☰Menu</summary>
+                <ol class="Menu">
+                    <li><a href="./index.html" target="_blank">Inicio</a></li>
+                    <li><a href="./programacion.html" target="_blank">Shows y Actividades</a></li>
+                </ol>
+            </details>
+        </nav>
+    </header>
+    <main>
+        <div class="recuadros">
+            <div class="item-recuerdos">
+                <section class="informacion-contacto">
+                    <form action="https://formspree.io/f/xyznjadq" method="post">
+                        <!--campos de texto-->
+
+                        <h2>Datos Personales</h2>
+
+                        <label for="nombre">Nombre completo:</label>
+                        <input id="nombre" type="text" name="nombre">
+                        <label for="correo">Correo Electrónico:</label>
+                        <input id="correo" type="email" name="correo">
+                        <label for="artista">Artista Favorito:</label>
+                        <input list="artistas" id="artista" name="artista">
+                        <datalist id="artistas">
+                            <option value="Banda Los Chinos">
+                            <option value="Benjamín Amadeo">
+                            <option value="Nahuel Pennisi">
+                            <option value="Luciano Pereyra">
+                            <option value="Delio Valdez">
+                            <option value="Luckra">
+                            <option value="Miranda">
+                            <option value="Niki Nicole">
+                            <option value="El Plan de la Mariposa">
+                            <option value="Q Lokura">
+                            <option value="Turf">
+                            <option value="La Vela Puerca">
+                            <option value="Milo J">
+                            <option value="Los Autenticos Decadentes">
+                            <option value="Roze">
+                            <option value="Kapanga">
+                        </datalist>
+                        <label for="fecha">Fecha de Asistencia:</label>
+                        <input id="fecha" type="date" name="fecha">
+                </section>
+            </div>
+            <div class="item-recuerdos">
+                <section class="informacion-contacto">
+
+                    <h2>Tipo de Entradas</h2>
+                    <div class="opcion-formulario"> <input id="rb1" type="radio" name="entradas" value="General">
+                        <label for="rb1">General</label>
+                    </div>
+                    <div class="opcion-formulario">
+                        <input id="rb2" type="radio" name="entradas" value="VIP">
+                        <label for="rb2">VIP</label>
+                    </div>
+                    <div class="opcion-formulario">
+                        <input id="rb3" type="radio" name="entradas" value="Campo Delantero">
+                        <label for="rb3">Campo Delantero</label>
+                    </div>
+                </section>
+                <section class="informacion-contacto">
+                    <h2>Intereses</h2>
+                    <div class="opcion-formulario"> <input id="cbl1" type="checkbox" name="Intereses" value="Camping">
+                        <label for="cbl1">Camping</label>
+                    </div>
+                    <div class="opcion-formulario">
+                        <input id="cbl2" type="checkbox" name="Intereses" value="Merchandising">
+                        <label for="cbl2">Merchandising</label>
+                    </div>
+                    <div class="opcion-formulario">
+                        <input id="cbl3" type="checkbox" name="Intereses" value="Meet & Greet">
+                        <label for="cbl3"> Meet & Greet</label>
+                    </div>
+                </section>
+                <section class="informacion-contacto">
+                    <h2>Género Musical Favorito</h2>
+                    <label for="genero">Género musical favorito:</label>
+                    <input list="generos" id="genero" name="genero">
+
+                    <datalist id="generos">
+                        <option value="Rock">
+                        <option value="Pop">
+                        <option value="Pop Rock">
+                        <option value="Rock Psicodelico">
+                        <option value="Rock Alternativo">
+                        <option value="Cumbia">
+                        <option value="Folklore">
+                        <option value="Trap">
+                        <option value="Cuarteto">
+                        <option value="Electro Pop">
+                    </datalist>
+                </section>
+            </div>
+            <div class="item-recuerdos">
+                <section class="informacion-contacto">
+                    <h2>Comentarios</h2>
+                    <label for="comentarios">Dejá tu comentario:</label><br>
+                    <textarea id="comentarios" name="comentarios" rows="5" cols="40"
+                        placeholder="Escribe aquí tu opinión..."></textarea>
+                    <p><input type="submit" value="Enviar" class="botonEnviar"></p>
+                </section>
+            </div>
+            </form>
+            <div class="item-recuerdos">
+                <section class="informacion-contacto">
+                    <h2>Información de Contacto del Festival</h2>
+
+                    <div class="direccion">
+                        <h3>Dirección</h3>
+                        <p>La sede principal del festival se encuentra en:</p>
+                        <address>
+                            Av. Márquez 700,<br>
+                            San Isidro (1642)<br>
+                            Buenos Aires, Argentina.
+                        </address>
+                    </div>
+
+                    <div class="telefono">
+                        <h3>Teléfono</h3>
+                        <p>Para consultas y reservas, comunicate al siguiente número:</p>
+                        <p><a href="tel:54-11-4006-2800">54-11-4006-2800</a></p>
+                    </div>
+
+                    <div class="horarios-boleteria">
+                        <h3>Horarios de Boletería</h3>
+                        <ul>
+                            <li>Lunes a viernes: 10:00 a 18:00 hs</li>
+                            <li>Sábados: 12:00 a 16:00 hs</li>
+                            <li>Domingos y feriados: Cerrado</li>
+                        </ul>
+                    </div>
+
+                    <div class="correo">
+                        <p>Por cualquier otra consulta, también podés escribirnos a nuestro correo:
+                            <a href="mailto:info@festivalmelodias.ar">info@festivamelodias.ar</a>
+                        </p>
+                    </div>
+                </section>
+            </div>
+        </div>
+    </main>
+    <footer>
+        <div class="textoFooter">
+            <p>Marilú Alvarez</p>
+        </div>
+        <div class="redes-sociales">
+            <a href="https://www.instagram.com/lu__alvarez/" target="_blank">
+                <img src="./imagenes/logotipo-de-instagram.png" alt="instagram" width="30">
+            </a>
+            <a href="https://hipodromosanisidro.com/programas/" target="_blank">
+                <img src="./imagenes/logo_hipodromo.png" alt="hipodromosanisidro" width="50">
+            </a>
+        </div>
+    </footer>
+
+<a href="../../index.html" class="mp-back" style="position:fixed;left:14px;bottom:14px;z-index:9999;display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border-radius:999px;background:#1b1530;color:#fff;font:600 13px/1 system-ui,-apple-system,Segoe UI,sans-serif;text-decoration:none;box-shadow:0 6px 18px rgba(0,0,0,.3);cursor:pointer">&larr; Portfolio de Marilú</a>
+</body>
+
+</html>
